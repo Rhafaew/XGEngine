@@ -1,0 +1,19 @@
+Exploracao - 0.1.0
+
+Abra Jogar.exe. Mantenha game.json e Data junto do executavel.
+Avancar: W
+Recuar: S
+Esquerda: A
+Direita: D
+Pular / subir na agua: Espaco
+Correr: Shift esquerdo
+Agachar: Ctrl esquerdo
+Interagir: F
+Alternar camera: C
+Inventario: Tab
+F6 eventos, Esc ou F8 partidas.
+Setas e Enter navegam no menu e movem itens no inventario; mouse tambem funciona.
+Novo jogo nao apaga partidas. Salvar atualiza a ativa; Salvar como cria outra.
+Carregar permite selecionar e excluir (Delete, com confirmacao).
+Fechar nao salva automaticamente.
+Saves: %LOCALAPPDATA%/FirstEngine/Games/4819641e4edac8e92749e6fc5859c962/Saves

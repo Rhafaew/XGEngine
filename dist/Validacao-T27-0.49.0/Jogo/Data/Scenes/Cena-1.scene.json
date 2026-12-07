@@ -1,0 +1,8286 @@
+{
+  "assets": [
+    {
+      "file": "../Resources/24f1775f86dc429155462a4e348fafa2.glb",
+      "id": "box",
+      "max": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "min": [
+        -0.5,
+        -0.5,
+        -0.5
+      ]
+    },
+    {
+      "file": "../Resources/dfdd4da84a9c9dd123f921dc728d4442.glb",
+      "id": "Arvore",
+      "max": [
+        1.2864121198654175,
+        4.090000152587891,
+        1.1699999570846558
+      ],
+      "min": [
+        -1.3986575603485107,
+        -0.10000000149011612,
+        -1.1043484210968018
+      ]
+    }
+  ],
+  "audio": {
+    "cues": [
+      {
+        "file": "../Resources/b2a01e82061370457547be6c3a21b83d.wav",
+        "volume": 0.30000001192092896
+      },
+      {
+        "file": "../Resources/101d742ea73dcd1c5a7fd9676d62ea7b.wav",
+        "volume": 0.25
+      },
+      {
+        "file": "../Resources/814a52ca6fb17cfdc8e3873986e00cfa.wav",
+        "volume": 0.25
+      },
+      {
+        "file": "../Resources/e19db56adfbf3d0279493f9a5605b3f5.wav",
+        "volume": 0.25
+      },
+      {
+        "file": "../Resources/63b7834a2a03676a8008d808730a6605.wav",
+        "volume": 0.11999999731779099
+      },
+      {
+        "file": "../Resources/13e568171822de07706ca5e449e77682.wav",
+        "volume": 0.3499999940395355
+      },
+      {
+        "file": "../Resources/a342c927e6954099d6c7c38cd87711.wav",
+        "volume": 0.25
+      },
+      {
+        "file": "../Resources/4db946442b473edb95bd198e70009.wav",
+        "volume": 0.20000000298023224
+      }
+    ],
+    "master": 0.6499999761581421,
+    "terrain_surface": 0
+  },
+  "background": [
+    124,
+    160,
+    165
+  ],
+  "blender_file": "",
+  "character": {
+    "foot_ik": true,
+    "ground_offset": 0.0,
+    "height": 1.7999999523162842,
+    "jump_apex": 0.5,
+    "jump_landing": 0.8999999761581421,
+    "jump_takeoff": 0.15000000596046448,
+    "model": "../Resources/574e7ce23b2977253e27e9d3d9b7e128.character.glb",
+    "run_speed": 4.800000190734863,
+    "states": [
+      {
+        "clip": "Idle",
+        "rate": 1.0
+      },
+      {
+        "clip": "Walk",
+        "rate": 1.0
+      },
+      {
+        "clip": "Run",
+        "rate": 1.0
+      },
+      {
+        "clip": "Jump",
+        "rate": 1.0
+      },
+      {
+        "clip": "CrouchIdle",
+        "rate": 1.0
+      },
+      {
+        "clip": "Walk",
+        "rate": 1.0
+      }
+    ],
+    "transition": 0.18000000715255737,
+    "walk_speed": 1.7999999523162842,
+    "yaw": 0.0
+  },
+  "deleted": [],
+  "interface": {
+    "accent": [
+      219,
+      186,
+      119,
+      255
+    ],
+    "crosshair": true,
+    "hud": [
+      {
+        "anchor": 0,
+        "color": [
+          31,
+          39,
+          27,
+          240
+        ],
+        "font_size": 18.0,
+        "id": "base-area",
+        "kind": 1,
+        "offset": [
+          16.0,
+          14.0
+        ],
+        "size": [
+          450.0,
+          76.0
+        ],
+        "text": "",
+        "visible": true
+      },
+      {
+        "anchor": 0,
+        "color": [
+          239,
+          238,
+          226,
+          255
+        ],
+        "font_size": 24.0,
+        "id": "area",
+        "kind": 0,
+        "offset": [
+          32.0,
+          25.0
+        ],
+        "size": [
+          400.0,
+          30.0
+        ],
+        "text": "{scene}",
+        "visible": true
+      },
+      {
+        "anchor": 0,
+        "color": [
+          219,
+          186,
+          119,
+          255
+        ],
+        "font_size": 14.0,
+        "id": "camera",
+        "kind": 0,
+        "offset": [
+          32.0,
+          60.0
+        ],
+        "size": [
+          400.0,
+          22.0
+        ],
+        "text": "{camera} | C trocar câmera",
+        "visible": true
+      },
+      {
+        "anchor": 2,
+        "color": [
+          219,
+          186,
+          119,
+          255
+        ],
+        "font_size": 17.0,
+        "id": "bolsa",
+        "kind": 0,
+        "offset": [
+          -20.0,
+          24.0
+        ],
+        "size": [
+          260.0,
+          28.0
+        ],
+        "text": "Bolsa {used}/{capacity} | livres {free}",
+        "visible": true
+      },
+      {
+        "anchor": 2,
+        "color": [
+          172,
+          196,
+          193,
+          255
+        ],
+        "font_size": 14.0,
+        "id": "volume",
+        "kind": 0,
+        "offset": [
+          -20.0,
+          60.0
+        ],
+        "size": [
+          260.0,
+          24.0
+        ],
+        "text": "Áudio {volume}%",
+        "visible": true
+      },
+      {
+        "anchor": 6,
+        "color": [
+          239,
+          238,
+          226,
+          255
+        ],
+        "font_size": 15.0,
+        "id": "controles",
+        "kind": 0,
+        "offset": [
+          20.0,
+          -20.0
+        ],
+        "size": [
+          780.0,
+          24.0
+        ],
+        "text": "WASD mover | Shift correr | Ctrl agachar | Espaço pular",
+        "visible": true
+      },
+      {
+        "anchor": 6,
+        "color": [
+          219,
+          186,
+          119,
+          255
+        ],
+        "font_size": 15.0,
+        "id": "atalhos",
+        "kind": 0,
+        "offset": [
+          20.0,
+          -50.0
+        ],
+        "size": [
+          620.0,
+          24.0
+        ],
+        "text": "E interagir | Tab inventário | F8 partidas",
+        "visible": true
+      }
+    ],
+    "interaction": true,
+    "inventory_title": "Bolsa do explorador",
+    "menu": [
+      {
+        "action": 0,
+        "label": "Voltar à exploração"
+      },
+      {
+        "action": 1,
+        "label": "Iniciar nova viagem"
+      },
+      {
+        "action": 2,
+        "label": "Salvar viagem"
+      },
+      {
+        "action": 3,
+        "label": "Guardar outra cópia"
+      },
+      {
+        "action": 4,
+        "label": "Retomar viagem salva"
+      },
+      {
+        "action": 5,
+        "label": "Sair do jogo"
+      }
+    ],
+    "menu_title": "Pausa da exploração",
+    "muted": [
+      172,
+      196,
+      193,
+      255
+    ],
+    "notifications": true,
+    "overlay": [
+      9,
+      18,
+      22,
+      190
+    ],
+    "panel": [
+      31,
+      39,
+      27,
+      240
+    ],
+    "scale": 1.0,
+    "text": [
+      239,
+      238,
+      226,
+      255
+    ],
+    "water": true
+  },
+  "lighting": {
+    "ambient_color": [
+      180,
+      200,
+      230
+    ],
+    "ambient_intensity": 0.3499999940395355,
+    "shadow_bias": 0.0005000000237487257,
+    "shadow_distance": 40.0,
+    "shadow_normal_bias": 0.019999999552965164,
+    "shadow_quality": 2,
+    "shadow_strength": 0.8500000238418579,
+    "sun_color": [
+      255,
+      255,
+      255
+    ],
+    "sun_enabled": true,
+    "sun_intensity": 0.550000011920929
+  },
+  "materials": [
+    {
+      "id": "wood",
+      "name": "Madeira do portal",
+      "values": {
+        "color": [
+          145,
+          96,
+          49,
+          255
+        ],
+        "metallic": 0.0,
+        "roughness": 0.8500000238418579,
+        "texture": "",
+        "tiling": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "item-relic",
+      "name": "Reliquia da floresta",
+      "values": {
+        "color": [
+          205,
+          183,
+          128,
+          255
+        ],
+        "metallic": 0.10000000149011612,
+        "roughness": 0.800000011920929,
+        "texture": "",
+        "tiling": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "item-wood",
+      "name": "Madeira",
+      "values": {
+        "color": [
+          154,
+          103,
+          56,
+          255
+        ],
+        "metallic": 0.10000000149011612,
+        "roughness": 0.800000011920929,
+        "texture": "",
+        "tiling": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "item-ore",
+      "name": "Minerio",
+      "values": {
+        "color": [
+          164,
+          175,
+          180,
+          255
+        ],
+        "metallic": 0.10000000149011612,
+        "roughness": 0.800000011920929,
+        "texture": "",
+        "tiling": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "item-herb",
+      "name": "Planta",
+      "values": {
+        "color": [
+          118,
+          181,
+          103,
+          255
+        ],
+        "metallic": 0.10000000149011612,
+        "roughness": 0.800000011920929,
+        "texture": "",
+        "tiling": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "item-crystal",
+      "name": "Cristal",
+      "values": {
+        "color": [
+          100,
+          190,
+          236,
+          255
+        ],
+        "metallic": 0.10000000149011612,
+        "roughness": 0.800000011920929,
+        "texture": "",
+        "tiling": [
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ],
+  "name": "Floresta",
+  "objects": [
+    {
+      "asset_override": false,
+      "collision_override": false,
+      "components": {
+        "entry_point": {},
+        "transform": {
+          "position": [
+            0.0,
+            0.0002500000118743628,
+            4.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "editor": {
+        "hidden": false,
+        "locked": false
+      },
+      "group": false,
+      "id": "forest-entry",
+      "local": true,
+      "name": "Chegada da praia",
+      "name_override": false,
+      "parent": "",
+      "parent_override": false,
+      "transform_override": false
+    },
+    {
+      "asset_override": false,
+      "collision_override": false,
+      "components": {
+        "behavior": {
+          "cooldown": 0.20000000298023224,
+          "enabled": true,
+          "initial_state": false,
+          "interactable": true,
+          "once": false,
+          "player_only": true,
+          "prompt": "Ir para Praia",
+          "reach": 3.0,
+          "rules": [
+            {
+              "actions": [
+                {
+                  "entry": "praia-entry",
+                  "scene": "../Inicial.scene.json",
+                  "target": "",
+                  "type": 8
+                }
+              ],
+              "condition": 0,
+              "enabled": true,
+              "event": 0
+            }
+          ]
+        },
+        "model": {
+          "asset": "box",
+          "enabled": true,
+          "materials": [
+            {
+              "material": "wood",
+              "override": null,
+              "slot": 0
+            }
+          ]
+        },
+        "transform": {
+          "position": [
+            0.0,
+            1.25,
+            1.5
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.7999999523162842,
+            0.699999988079071,
+            0.30000001192092896
+          ]
+        }
+      },
+      "editor": {
+        "hidden": false,
+        "locked": false
+      },
+      "group": false,
+      "id": "portal",
+      "local": true,
+      "name": "Portal para Praia",
+      "name_override": false,
+      "parent": "",
+      "parent_override": false,
+      "transform_override": false
+    },
+    {
+      "asset_override": false,
+      "collision_override": false,
+      "components": {
+        "model": {
+          "asset": "box",
+          "enabled": true,
+          "materials": [
+            {
+              "material": "wood",
+              "override": null,
+              "slot": 0
+            }
+          ]
+        },
+        "transform": {
+          "position": [
+            -1.100000023841858,
+            1.100000023841858,
+            1.5
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            0.20000000298023224,
+            2.200000047683716,
+            0.30000001192092896
+          ]
+        }
+      },
+      "editor": {
+        "hidden": false,
+        "locked": false
+      },
+      "group": false,
+      "id": "post-0",
+      "local": true,
+      "name": "Moldura do portal",
+      "name_override": false,
+      "parent": "",
+      "parent_override": false,
+      "transform_override": false
+    },
+    {
+      "asset_override": false,
+      "collision_override": false,
+      "components": {
+        "model": {
+          "asset": "box",
+          "enabled": true,
+          "materials": [
+            {
+              "material": "wood",
+              "override": null,
+              "slot": 0
+            }
+          ]
+        },
+        "transform": {
+          "position": [
+            1.100000023841858,
+            1.100000023841858,
+            1.5
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            0.20000000298023224,
+            2.200000047683716,
+            0.30000001192092896
+          ]
+        }
+      },
+      "editor": {
+        "hidden": false,
+        "locked": false
+      },
+      "group": false,
+      "id": "post-1",
+      "local": true,
+      "name": "Moldura do portal",
+      "name_override": false,
+      "parent": "",
+      "parent_override": false,
+      "transform_override": false
+    },
+    {
+      "asset_override": false,
+      "collision_override": false,
+      "components": {
+        "model": {
+          "asset": "box",
+          "enabled": true,
+          "materials": [
+            {
+              "material": "wood",
+              "override": null,
+              "slot": 0
+            }
+          ]
+        },
+        "transform": {
+          "position": [
+            0.0,
+            2.299999952316284,
+            1.5
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            2.4000000953674316,
+            0.20000000298023224,
+            0.30000001192092896
+          ]
+        }
+      },
+      "editor": {
+        "hidden": false,
+        "locked": false
+      },
+      "group": false,
+      "id": "post-2",
+      "local": true,
+      "name": "Moldura do portal",
+      "name_override": false,
+      "parent": "",
+      "parent_override": false,
+      "transform_override": false
+    },
+    {
+      "asset_override": false,
+      "collision_override": false,
+      "components": {
+        "model": {
+          "asset": "Arvore",
+          "enabled": true
+        },
+        "transform": {
+          "position": [
+            -4.0,
+            -0.0,
+            -3.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "editor": {
+        "hidden": false,
+        "locked": false
+      },
+      "group": false,
+      "id": "tree-0",
+      "local": true,
+      "name": "Arvore",
+      "name_override": false,
+      "parent": "",
+      "parent_override": false,
+      "transform_override": false
+    },
+    {
+      "asset_override": false,
+      "collision_override": false,
+      "components": {
+        "model": {
+          "asset": "Arvore",
+          "enabled": true
+        },
+        "transform": {
+          "position": [
+            4.0,
+            0.04002999886870384,
+            -4.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "editor": {
+        "hidden": false,
+        "locked": false
+      },
+      "group": false,
+      "id": "tree-1",
+      "local": true,
+      "name": "Arvore",
+      "name_override": false,
+      "parent": "",
+      "parent_override": false,
+      "transform_override": false
+    },
+    {
+      "asset_override": false,
+      "collision_override": false,
+      "components": {
+        "model": {
+          "asset": "Arvore",
+          "enabled": true
+        },
+        "transform": {
+          "position": [
+            -7.0,
+            -0.31755000352859497,
+            2.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "editor": {
+        "hidden": false,
+        "locked": false
+      },
+      "group": false,
+      "id": "tree-2",
+      "local": true,
+      "name": "Arvore",
+      "name_override": false,
+      "parent": "",
+      "parent_override": false,
+      "transform_override": false
+    },
+    {
+      "asset_override": false,
+      "collision_override": false,
+      "components": {
+        "model": {
+          "asset": "Arvore",
+          "enabled": true
+        },
+        "transform": {
+          "position": [
+            7.0,
+            0.3241100013256073,
+            1.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "editor": {
+        "hidden": false,
+        "locked": false
+      },
+      "group": false,
+      "id": "tree-3",
+      "local": true,
+      "name": "Arvore",
+      "name_override": false,
+      "parent": "",
+      "parent_override": false,
+      "transform_override": false
+    },
+    {
+      "asset_override": false,
+      "collision_override": false,
+      "components": {
+        "model": {
+          "asset": "Arvore",
+          "enabled": true
+        },
+        "transform": {
+          "position": [
+            -5.0,
+            0.020500000566244125,
+            6.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "editor": {
+        "hidden": false,
+        "locked": false
+      },
+      "group": false,
+      "id": "tree-4",
+      "local": true,
+      "name": "Arvore",
+      "name_override": false,
+      "parent": "",
+      "parent_override": false,
+      "transform_override": false
+    },
+    {
+      "asset_override": false,
+      "collision_override": false,
+      "components": {
+        "model": {
+          "asset": "Arvore",
+          "enabled": true
+        },
+        "transform": {
+          "position": [
+            6.0,
+            -0.20027999579906464,
+            7.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "editor": {
+        "hidden": false,
+        "locked": false
+      },
+      "group": false,
+      "id": "tree-5",
+      "local": true,
+      "name": "Arvore",
+      "name_override": false,
+      "parent": "",
+      "parent_override": false,
+      "transform_override": false
+    },
+    {
+      "asset_override": false,
+      "collision_override": false,
+      "components": {
+        "model": {
+          "asset": "Arvore",
+          "enabled": true
+        },
+        "transform": {
+          "position": [
+            -1.0,
+            0.024080000817775726,
+            -7.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "editor": {
+        "hidden": false,
+        "locked": false
+      },
+      "group": false,
+      "id": "tree-6",
+      "local": true,
+      "name": "Arvore",
+      "name_override": false,
+      "parent": "",
+      "parent_override": false,
+      "transform_override": false
+    },
+    {
+      "asset_override": false,
+      "collision_override": false,
+      "components": {
+        "model": {
+          "asset": "Arvore",
+          "enabled": true
+        },
+        "transform": {
+          "position": [
+            3.0,
+            -0.20371000468730927,
+            -8.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "editor": {
+        "hidden": false,
+        "locked": false
+      },
+      "group": false,
+      "id": "tree-7",
+      "local": true,
+      "name": "Arvore",
+      "name_override": false,
+      "parent": "",
+      "parent_override": false,
+      "transform_override": false
+    },
+    {
+      "asset_override": false,
+      "collision_override": false,
+      "components": {
+        "audio_source": {
+          "auto_play": false,
+          "enabled": true,
+          "file": "../Resources/814a52ca6fb17cfdc8e3873986e00cfa.wav",
+          "looping": false,
+          "min_distance": 1.0,
+          "range": 12.0,
+          "spatial": true,
+          "volume": 0.4000000059604645
+        },
+        "behavior": {
+          "cooldown": 0.20000000298023224,
+          "enabled": true,
+          "initial_state": false,
+          "interactable": true,
+          "once": false,
+          "player_only": true,
+          "prompt": "Alternar lampada da area",
+          "reach": 3.0,
+          "rules": [
+            {
+              "actions": [
+                {
+                  "target": "lamp",
+                  "type": 1
+                },
+                {
+                  "target": "",
+                  "type": 3
+                },
+                {
+                  "target": "",
+                  "type": 6
+                }
+              ],
+              "condition": 2,
+              "enabled": true,
+              "event": 0
+            },
+            {
+              "actions": [
+                {
+                  "target": "lamp",
+                  "type": 2
+                },
+                {
+                  "target": "",
+                  "type": 3
+                },
+                {
+                  "target": "",
+                  "type": 7
+                }
+              ],
+              "condition": 1,
+              "enabled": true,
+              "event": 0
+            }
+          ]
+        },
+        "box_collider": {
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "enabled": true,
+          "fit_model": true,
+          "shape": "oriented_box",
+          "size": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "model": {
+          "asset": "box",
+          "enabled": true,
+          "materials": [
+            {
+              "material": "wood",
+              "override": null,
+              "slot": 0
+            }
+          ]
+        },
+        "transform": {
+          "position": [
+            -3.0,
+            1.2000000476837158,
+            4.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            0.699999988079071,
+            0.699999988079071,
+            0.4000000059604645
+          ]
+        }
+      },
+      "editor": {
+        "hidden": false,
+        "locked": false
+      },
+      "group": false,
+      "id": "switch",
+      "local": true,
+      "name": "Interruptor de memoria da area",
+      "name_override": false,
+      "parent": "",
+      "parent_override": false,
+      "transform_override": false
+    },
+    {
+      "asset_override": false,
+      "collision_override": false,
+      "components": {
+        "model": {
+          "asset": "box",
+          "enabled": true,
+          "materials": [
+            {
+              "material": "wood",
+              "override": null,
+              "slot": 0
+            }
+          ]
+        },
+        "point_light": {
+          "color": [
+            255,
+            190,
+            80
+          ],
+          "enabled": false,
+          "intensity": 12.0,
+          "range": 9.0
+        },
+        "transform": {
+          "position": [
+            -3.0,
+            2.200000047683716,
+            3.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "editor": {
+        "hidden": false,
+        "locked": false
+      },
+      "group": false,
+      "id": "lamp",
+      "local": true,
+      "name": "Luz amarela do interruptor",
+      "name_override": false,
+      "parent": "",
+      "parent_override": false,
+      "transform_override": false
+    },
+    {
+      "asset_override": false,
+      "collectible_override": true,
+      "collision_override": false,
+      "components": {
+        "collectible": {
+          "color": [
+            205,
+            183,
+            128,
+            255
+          ],
+          "enabled": true,
+          "kind": 0,
+          "name": "Reliquia da floresta",
+          "reach": 2.5
+        },
+        "model": {
+          "asset": "box",
+          "enabled": true,
+          "materials": [
+            {
+              "material": "item-relic",
+              "override": null,
+              "slot": 0
+            }
+          ]
+        },
+        "transform": {
+          "position": [
+            0.6499999761581421,
+            1.2000000476837158,
+            2.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            0.3499999940395355,
+            0.3499999940395355,
+            0.3499999940395355
+          ]
+        }
+      },
+      "editor": {
+        "hidden": false,
+        "locked": false
+      },
+      "group": false,
+      "id": "relic",
+      "local": true,
+      "name": "Reliquia da floresta",
+      "name_override": false,
+      "parent": "",
+      "parent_override": false,
+      "transform_override": false
+    },
+    {
+      "asset_override": false,
+      "collectible_override": true,
+      "collision_override": false,
+      "components": {
+        "collectible": {
+          "color": [
+            154,
+            103,
+            56,
+            255
+          ],
+          "enabled": true,
+          "kind": 1,
+          "name": "Madeira",
+          "reach": 2.5
+        },
+        "model": {
+          "asset": "box",
+          "enabled": true,
+          "materials": [
+            {
+              "material": "item-wood",
+              "override": null,
+              "slot": 0
+            }
+          ]
+        },
+        "transform": {
+          "position": [
+            -1.7999999523162842,
+            0.18000000715255737,
+            2.5
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            0.800000011920929,
+            0.20000000298023224,
+            0.25
+          ]
+        }
+      },
+      "editor": {
+        "hidden": false,
+        "locked": false
+      },
+      "group": false,
+      "id": "wood",
+      "local": true,
+      "name": "Madeira",
+      "name_override": false,
+      "parent": "",
+      "parent_override": false,
+      "transform_override": false
+    },
+    {
+      "asset_override": false,
+      "collectible_override": true,
+      "collision_override": false,
+      "components": {
+        "collectible": {
+          "color": [
+            164,
+            175,
+            180,
+            255
+          ],
+          "enabled": true,
+          "kind": 2,
+          "name": "Minerio",
+          "reach": 2.5
+        },
+        "model": {
+          "asset": "box",
+          "enabled": true,
+          "materials": [
+            {
+              "material": "item-ore",
+              "override": null,
+              "slot": 0
+            }
+          ]
+        },
+        "transform": {
+          "position": [
+            1.7999999523162842,
+            0.18000000715255737,
+            2.700000047683716
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            0.3499999940395355,
+            0.3499999940395355,
+            0.3499999940395355
+          ]
+        }
+      },
+      "editor": {
+        "hidden": false,
+        "locked": false
+      },
+      "group": false,
+      "id": "ore",
+      "local": true,
+      "name": "Minerio",
+      "name_override": false,
+      "parent": "",
+      "parent_override": false,
+      "transform_override": false
+    },
+    {
+      "asset_override": false,
+      "collectible_override": true,
+      "collision_override": false,
+      "components": {
+        "collectible": {
+          "color": [
+            118,
+            181,
+            103,
+            255
+          ],
+          "enabled": true,
+          "kind": 3,
+          "name": "Planta",
+          "reach": 2.5
+        },
+        "model": {
+          "asset": "box",
+          "enabled": true,
+          "materials": [
+            {
+              "material": "item-herb",
+              "override": null,
+              "slot": 0
+            }
+          ]
+        },
+        "transform": {
+          "position": [
+            -2.0999999046325684,
+            0.25,
+            -0.5
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            0.20000000298023224,
+            0.5,
+            0.20000000298023224
+          ]
+        }
+      },
+      "editor": {
+        "hidden": false,
+        "locked": false
+      },
+      "group": false,
+      "id": "herb",
+      "local": true,
+      "name": "Planta",
+      "name_override": false,
+      "parent": "",
+      "parent_override": false,
+      "transform_override": false
+    },
+    {
+      "asset_override": false,
+      "collectible_override": true,
+      "collision_override": false,
+      "components": {
+        "collectible": {
+          "color": [
+            100,
+            190,
+            236,
+            255
+          ],
+          "enabled": true,
+          "kind": 4,
+          "name": "Cristal",
+          "reach": 2.5
+        },
+        "model": {
+          "asset": "box",
+          "enabled": true,
+          "materials": [
+            {
+              "material": "item-crystal",
+              "override": null,
+              "slot": 0
+            }
+          ]
+        },
+        "transform": {
+          "position": [
+            2.0,
+            0.30000001192092896,
+            -0.5
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            0.23999999463558197,
+            0.6000000238418579,
+            0.23999999463558197
+          ]
+        }
+      },
+      "editor": {
+        "hidden": false,
+        "locked": false
+      },
+      "group": false,
+      "id": "crystal",
+      "local": true,
+      "name": "Cristal",
+      "name_override": false,
+      "parent": "",
+      "parent_override": false,
+      "transform_override": false
+    },
+    {
+      "asset_override": false,
+      "collision_override": false,
+      "components": {
+        "box_collider": {
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "enabled": true,
+          "fit_model": true,
+          "layer": 1,
+          "mask": 255,
+          "sensor": false,
+          "shape": "oriented_box",
+          "size": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "model": {
+          "asset": "box",
+          "enabled": true,
+          "materials": [
+            {
+              "material": "wood",
+              "override": null,
+              "slot": 0
+            }
+          ]
+        },
+        "rigid_body": {
+          "angular_damping": 0.05000000074505806,
+          "enabled": true,
+          "friction": 0.6000000238418579,
+          "gravity_scale": 1.0,
+          "linear_damping": 0.05000000074505806,
+          "lock_rotation": false,
+          "mass": 3.0,
+          "restitution": 0.0,
+          "velocity": [
+            0.5,
+            0.0,
+            0.0
+          ]
+        },
+        "transform": {
+          "position": [
+            3.0,
+            3.0,
+            3.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            0.699999988079071,
+            0.699999988079071,
+            0.699999988079071
+          ]
+        }
+      },
+      "editor": {
+        "hidden": false,
+        "locked": false
+      },
+      "group": false,
+      "id": "caixa",
+      "local": true,
+      "name": "Caixa fisica persistente",
+      "name_override": false,
+      "parent": "",
+      "parent_override": false,
+      "transform_override": false
+    },
+    {
+      "asset_override": false,
+      "collision_override": false,
+      "components": {
+        "audio_source": {
+          "auto_play": true,
+          "enabled": true,
+          "file": "../Resources/72b344dc7f6caf7dbd2bad6b0b6dbf1.wav",
+          "looping": true,
+          "min_distance": 2.0,
+          "range": 25.0,
+          "spatial": true,
+          "volume": 0.23999999463558197
+        },
+        "transform": {
+          "position": [
+            -5.0,
+            2.5,
+            1.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "editor": {
+        "hidden": false,
+        "locked": false
+      },
+      "group": false,
+      "id": "audio-birds",
+      "local": true,
+      "name": "Passaros (fonte posicional)",
+      "name_override": false,
+      "parent": "",
+      "parent_override": false,
+      "transform_override": false
+    },
+    {
+      "asset_override": false,
+      "collision_override": false,
+      "components": {
+        "audio_source": {
+          "auto_play": true,
+          "enabled": true,
+          "file": "../Resources/ef0e8d760d94014a3f899d74a8220287.wav",
+          "looping": true,
+          "min_distance": 2.0,
+          "range": 25.0,
+          "spatial": true,
+          "volume": 0.2800000011920929
+        },
+        "transform": {
+          "position": [
+            17.0,
+            0.0,
+            4.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "editor": {
+        "hidden": false,
+        "locked": false
+      },
+      "group": false,
+      "id": "audio-water",
+      "local": true,
+      "name": "Agua (fonte posicional)",
+      "name_override": false,
+      "parent": "",
+      "parent_override": false,
+      "transform_override": false
+    }
+  ],
+  "source": "",
+  "spawn": [
+    0.0,
+    0.0002500000118743628,
+    4.0
+  ],
+  "sun": [
+    0.4000000059604645,
+    1.0,
+    0.30000001192092896
+  ],
+  "terrain": {
+    "cells": 32,
+    "colors": [
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ],
+      [
+        0.27000001072883606,
+        0.4000000059604645,
+        0.23000000417232513
+      ]
+    ],
+    "heights": [
+      -3.1274499893188477,
+      -3.0754499435424805,
+      -3.019469976425171,
+      -2.9624600410461426,
+      -2.907439947128296,
+      -2.8572800159454346,
+      -2.814650058746338,
+      -2.7817800045013428,
+      -2.760390043258667,
+      -2.7516300678253174,
+      -2.7559499740600586,
+      -2.773129940032959,
+      -2.8022499084472656,
+      -2.841779947280884,
+      -2.8896501064300537,
+      -2.9433300495147705,
+      -3.0,
+      -3.0566699504852295,
+      -3.1103498935699463,
+      -3.158220052719116,
+      -3.1977500915527344,
+      -3.226870059967041,
+      -3.2440500259399414,
+      -3.2483699321746826,
+      -3.239609956741333,
+      -3.2182199954986572,
+      -3.185349941253662,
+      -3.1427199840545654,
+      -3.092560052871704,
+      -3.0375399589538574,
+      -2.980530023574829,
+      -2.9245500564575195,
+      -2.8725500106811523,
+      -3.20497989654541,
+      -3.121340036392212,
+      -3.0313100814819336,
+      -2.9396300315856934,
+      -2.8511300086975098,
+      -2.770469903945923,
+      -2.701900005340576,
+      -2.6490299701690674,
+      -2.614650011062622,
+      -2.600559949874878,
+      -2.6075000762939453,
+      -2.6264100074768066,
+      -2.628350019454956,
+      -2.631659984588623,
+      -2.6526200771331787,
+      -2.7003300189971924,
+      -2.777780055999756,
+      -2.8826000690460205,
+      -3.0075600147247314,
+      -3.1405699253082275,
+      -3.264430046081543,
+      -3.3561699390411377,
+      -3.3924999237060547,
+      -3.399440050125122,
+      -3.385349988937378,
+      -3.3509700298309326,
+      -3.298099994659424,
+      -3.229530096054077,
+      -3.1488699913024902,
+      -3.0603699684143066,
+      -2.9686899185180664,
+      -2.878659963607788,
+      -2.79502010345459,
+      -3.267659902572632,
+      -3.158440113067627,
+      -3.0408899784088135,
+      -2.9211699962615967,
+      -2.805619955062866,
+      -2.7002899646759033,
+      -2.610759973526001,
+      -2.541719913482666,
+      -2.4968199729919434,
+      -2.449389934539795,
+      -2.3524699211120605,
+      -2.242609977722168,
+      -2.1493799686431885,
+      -2.0925300121307373,
+      -2.083479881286621,
+      -2.126889944076538,
+      -2.222219944000244,
+      -2.3648900985717773,
+      -2.546950101852417,
+      -2.757050037384033,
+      -2.979949951171875,
+      -3.1954898834228516,
+      -3.3774800300598145,
+      -3.4925498962402344,
+      -3.5031800270080566,
+      -3.458280086517334,
+      -3.389240026473999,
+      -3.2997100353240967,
+      -3.194380044937134,
+      -3.0788300037384033,
+      -2.9591100215911865,
+      -2.841559886932373,
+      -2.732340097427368,
+      -3.3109400272369385,
+      -3.1840600967407227,
+      -3.047499895095825,
+      -2.9084300994873047,
+      -2.7741799354553223,
+      -2.651829957962036,
+      -2.5478100776672363,
+      -2.4589099884033203,
+      -2.2912099361419678,
+      -2.0650100708007812,
+      -1.8294099569320679,
+      -1.6205799579620361,
+      -1.4626200199127197,
+      -1.3691500425338745,
+      -1.3454099893569946,
+      -1.3905600309371948,
+      -1.5,
+      -1.6670399904251099,
+      -1.883810043334961,
+      -2.141129970550537,
+      -2.427500009536743,
+      -2.7275500297546387,
+      -3.0201799869537354,
+      -3.2768499851226807,
+      -3.4603099822998047,
+      -3.5236799716949463,
+      -3.4521899223327637,
+      -3.348170042037964,
+      -3.2258200645446777,
+      -3.0915699005126953,
+      -2.952500104904175,
+      -2.8159399032592773,
+      -2.6890599727630615,
+      -3.3316900730133057,
+      -3.19635009765625,
+      -3.0506699085235596,
+      -2.90231990814209,
+      -2.7591099739074707,
+      -2.6285901069641113,
+      -2.483150005340576,
+      -2.20986008644104,
+      -1.8631900548934937,
+      -1.5032299757003784,
+      -1.1751799583435059,
+      -0.9095699787139893,
+      -0.7233899831771851,
+      -0.6222100257873535,
+      -0.6031100153923035,
+      -0.6581799983978271,
+      -0.7777799963951111,
+      -0.9531199932098389,
+      -1.177459955215454,
+      -1.4457000494003296,
+      -1.7526700496673584,
+      -2.0904300212860107,
+      -2.445420026779175,
+      -2.795949935913086,
+      -3.110300064086914,
+      -3.3456900119781494,
+      -3.4478800296783447,
+      -3.3714098930358887,
+      -3.2408900260925293,
+      -3.09768009185791,
+      -2.9493300914764404,
+      -2.80364990234375,
+      -2.6683099269866943,
+      -3.3284099102020264,
+      -3.1944000720977783,
+      -3.0501599311828613,
+      -2.903280019760132,
+      -2.7614998817443848,
+      -2.5854899883270264,
+      -2.241460084915161,
+      -1.7976700067520142,
+      -1.3276699781417847,
+      -0.8888400197029114,
+      -0.5215299725532532,
+      -0.24911999702453613,
+      -0.07935000211000443,
+      -0.0070500001311302185,
+      -0.018290000036358833,
+      -0.09544999897480011,
+      -0.22222000360488892,
+      -0.387470006942749,
+      -0.5869500041007996,
+      -0.8223900198936462,
+      -1.0984400510787964,
+      -1.418280005455017,
+      -1.779189944267273,
+      -2.168760061264038,
+      -2.5624499320983887,
+      -2.922260046005249,
+      -3.1966400146484375,
+      -3.3209500312805176,
+      -3.2385001182556152,
+      -3.096719980239868,
+      -2.9498400688171387,
+      -2.8055999279022217,
+      -2.6715900897979736,
+      -3.301330089569092,
+      -3.178380012512207,
+      -3.046030044555664,
+      -2.911259889602661,
+      -2.7466700077056885,
+      -2.3816399574279785,
+      -1.8769999742507935,
+      -1.3216899633407593,
+      -0.7884100079536438,
+      -0.33160001039505005,
+      0.014000000432133675,
+      0.23375999927520752,
+      0.33188000321388245,
+      0.3279600143432617,
+      0.25130000710487366,
+      0.13334999978542328,
+      -0.0,
+      -0.1345899999141693,
+      -0.27046999335289,
+      -0.4201599955558777,
+      -0.603190004825592,
+      -0.8389999866485596,
+      -1.1399600505828857,
+      -1.5059900283813477,
+      -1.921370029449463,
+      -2.353559970855713,
+      -2.753429889678955,
+      -3.056459903717041,
+      -3.18435001373291,
+      -3.088740110397339,
+      -2.953969955444336,
+      -2.821619987487793,
+      -2.698669910430908,
+      -3.252419948577881,
+      -3.1494200229644775,
+      -3.038559913635254,
+      -2.9169600009918213,
+      -2.5944600105285645,
+      -2.077320098876953,
+      -1.4705400466918945,
+      -0.8643100261688232,
+      -0.33112001419067383,
+      0.07716000080108643,
+      0.3317300081253052,
+      0.4281899929046631,
+      0.3916400074958801,
+      0.3133400082588196,
+      0.2185399979352951,
+      0.11221999675035477,
+      -0.0,
+      -0.11221999675035477,
+      -0.2185399979352951,
+      -0.3133400082588196,
+      -0.3916400074958801,
+      -0.4704500138759613,
+      -0.6349300146102905,
+      -0.9065999984741211,
+      -1.2801799774169922,
+      -1.7286900281906128,
+      -2.204710006713867,
+      -2.6426100730895996,
+      -2.961090087890625,
+      -3.0656299591064453,
+      -2.961440086364746,
+      -2.8505799770355225,
+      -2.747580051422119,
+      -3.1852099895477295,
+      -3.109639883041382,
+      -3.028290033340454,
+      -2.8212099075317383,
+      -2.3522300720214844,
+      -1.7376699447631836,
+      -1.0855400562286377,
+      -0.4885300099849701,
+      -0.02027999982237816,
+      0.26861000061035156,
+      0.35464999079704285,
+      0.32969000935554504,
+      0.2833699882030487,
+      0.20371000468730927,
+      0.1301400065422058,
+      0.06304000318050385,
+      -0.0,
+      -0.06304000318050385,
+      -0.1301400065422058,
+      -0.20371000468730927,
+      -0.2833699882030487,
+      -0.32969000935554504,
+      -0.35464999079704285,
+      -0.453249990940094,
+      -0.7166699767112732,
+      -1.1227699518203735,
+      -1.6242400407791138,
+      -2.1524500846862793,
+      -2.621259927749634,
+      -2.930310010910034,
+      -2.971709966659546,
+      -2.890360116958618,
+      -2.8147900104522705,
+      -3.1045899391174316,
+      -3.061919927597046,
+      -2.986949920654297,
+      -2.640130043029785,
+      -2.0736300945281982,
+      -1.411679983139038,
+      -0.7666900157928467,
+      -0.2356400042772293,
+      0.10430999845266342,
+      0.20382000505924225,
+      0.20027999579906464,
+      0.16766999661922455,
+      0.12424000352621078,
+      0.08490999788045883,
+      0.0516199991106987,
+      0.024080000817775726,
+      -0.0,
+      -0.024080000817775726,
+      -0.0516199991106987,
+      -0.08490999788045883,
+      -0.12424000352621078,
+      -0.16766999661922455,
+      -0.20027999579906464,
+      -0.20382000505924225,
+      -0.28894999623298645,
+      -0.5938000082969666,
+      -1.0708999633789062,
+      -1.6459200382232666,
+      -2.2255499362945557,
+      -2.7017300128936768,
+      -2.9549999237060547,
+      -2.938080072402954,
+      -2.8954100608825684,
+      -3.016390085220337,
+      -3.009700059890747,
+      -2.8674800395965576,
+      -2.4199700355529785,
+      -1.7983900308609009,
+      -1.1319999694824219,
+      -0.539139986038208,
+      -0.12353000044822693,
+      0.030820000916719437,
+      0.031939998269081116,
+      0.02734999917447567,
+      0.020500000566244125,
+      0.014059999957680702,
+      0.0086899995803833,
+      0.004699999932199717,
+      0.001970000099390745,
+      -0.0,
+      -0.001970000099390745,
+      -0.004699999932199717,
+      -0.0086899995803833,
+      -0.014059999957680702,
+      -0.020500000566244125,
+      -0.02734999917447567,
+      -0.031939998269081116,
+      -0.030820000916719437,
+      -0.17967000603675842,
+      -0.5868200063705444,
+      -1.1687099933624268,
+      -1.8222099542617798,
+      -2.4296200275421143,
+      -2.8624699115753174,
+      -2.990299940109253,
+      -2.983609914779663,
+      -2.9270100593566895,
+      -2.948080062866211,
+      -2.707900047302246,
+      -2.1955599784851074,
+      -1.5530099868774414,
+      -0.915440022945404,
+      -0.4087800085544586,
+      -0.14610999822616577,
+      -0.13722999393939972,
+      -0.12809999287128448,
+      -0.0982000008225441,
+      -0.06728000193834305,
+      -0.039730001240968704,
+      -0.01882000081241131,
+      -0.006089999806135893,
+      -0.0007999999797903001,
+      0.0,
+      0.0007999999797903001,
+      0.006089999806135893,
+      0.01882000081241131,
+      0.039730001240968704,
+      0.06728000193834305,
+      0.0982000008225441,
+      0.12809999287128448,
+      0.13722999393939972,
+      0.10384999960660934,
+      -0.1964700073003769,
+      -0.7519599795341492,
+      -1.4469900131225586,
+      -2.1525700092315674,
+      -2.7302000522613525,
+      -3.0344998836517334,
+      -3.0729899406433105,
+      -2.842910051345825,
+      -2.8533999919891357,
+      -2.5406699180603027,
+      -1.991320013999939,
+      -1.352120041847229,
+      -0.7648000121116638,
+      -0.36410999298095703,
+      -0.2689799964427948,
+      -0.29120999574661255,
+      -0.2343599945306778,
+      -0.16628000140190125,
+      -0.09809000045061111,
+      -0.04002999886870384,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.04002999886870384,
+      0.09809000045061111,
+      0.16628000140190125,
+      0.2343599945306778,
+      0.29120999574661255,
+      0.2689799964427948,
+      0.09279999881982803,
+      -0.412990003824234,
+      -1.1239399909973145,
+      -1.8987900018692017,
+      -2.5886600017547607,
+      -3.0393800735473633,
+      -3.157089948654175,
+      -2.7701900005340576,
+      -2.750080108642578,
+      -2.3896899223327637,
+      -1.8228199481964111,
+      -1.2008600234985352,
+      -0.6720499992370605,
+      -0.38029998540878296,
+      -0.39348000288009644,
+      -0.382779985666275,
+      -0.2928600013256073,
+      -0.1879200041294098,
+      -0.08498000353574753,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.08498000353574753,
+      0.1879200041294098,
+      0.2928600013256073,
+      0.382779985666275,
+      0.39348000288009644,
+      0.28810998797416687,
+      -0.15738999843597412,
+      -0.8670600056648254,
+      -1.687459945678711,
+      -2.45989990234375,
+      -3.022160053253174,
+      -3.2298099994659424,
+      -2.71412992477417,
+      -2.660860061645508,
+      -2.271549940109253,
+      -1.698799967765808,
+      -1.0979000329971313,
+      -0.622730016708374,
+      -0.4253300130367279,
+      -0.4894700050354004,
+      -0.4361500144004822,
+      -0.31755000352859497,
+      -0.18126000463962555,
+      -0.04899999871850014,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.04899999871850014,
+      0.18126000463962555,
+      0.31755000352859497,
+      0.4361500144004822,
+      0.4894700050354004,
+      0.4061500132083893,
+      0.017489999532699585,
+      -0.682669997215271,
+      -1.530419945716858,
+      -2.358880043029785,
+      -2.99931001663208,
+      -3.28587007522583,
+      -2.6787800788879395,
+      -2.6013100147247314,
+      -2.1968300342559814,
+      -1.6233999729156494,
+      -1.0389399528503418,
+      -0.6011499762535095,
+      -0.4677700102329254,
+      -0.550000011920929,
+      -0.4623199999332428,
+      -0.3241100013256073,
+      -0.1665000021457672,
+      -0.014150000177323818,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.014150000177323818,
+      0.1665000021457672,
+      0.3241100013256073,
+      0.4623199999332428,
+      0.550000011920929,
+      0.4665299952030182,
+      0.11823000013828278,
+      -0.5723599791526794,
+      -1.4342000484466553,
+      -2.2949600219726562,
+      -2.9816200733184814,
+      -3.3212199211120605,
+      -2.6666998863220215,
+      -2.5804800987243652,
+      -2.1713099479675293,
+      -1.5981600284576416,
+      -1.0198400020599365,
+      -0.5954300165176392,
+      -0.4847100079059601,
+      -0.5706800222396851,
+      -0.4699400067329407,
+      -0.32475000619888306,
+      -0.1595499962568283,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.1595499962568283,
+      0.32475000619888306,
+      0.4699400067329407,
+      0.5706800222396851,
+      0.4847100079059601,
+      0.15098999440670013,
+      -0.5357199907302856,
+      -1.4018399715423584,
+      -2.273129940032959,
+      -2.9750800132751465,
+      -3.3333001136779785,
+      -2.6787800788879395,
+      -2.6013100147247314,
+      -2.1968300342559814,
+      -1.6233999729156494,
+      -1.0389399528503418,
+      -0.6011499762535095,
+      -0.4677700102329254,
+      -0.550000011920929,
+      -0.4623199999332428,
+      -0.3241100013256073,
+      -0.1665000021457672,
+      -0.014150000177323818,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.014150000177323818,
+      0.1665000021457672,
+      0.3241100013256073,
+      0.4623199999332428,
+      0.550000011920929,
+      0.4665299952030182,
+      0.11823000013828278,
+      -0.5723599791526794,
+      -1.4342000484466553,
+      -2.2949600219726562,
+      -2.9816200733184814,
+      -3.3212199211120605,
+      -2.71412992477417,
+      -2.660860061645508,
+      -2.271549940109253,
+      -1.698799967765808,
+      -1.0979000329971313,
+      -0.622730016708374,
+      -0.4253300130367279,
+      -0.4894700050354004,
+      -0.4361500144004822,
+      -0.31755000352859497,
+      -0.18126000463962555,
+      -0.04899999871850014,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.04899999871850014,
+      0.18126000463962555,
+      0.31755000352859497,
+      0.4361500144004822,
+      0.4894700050354004,
+      0.4061500132083893,
+      0.017489999532699585,
+      -0.682669997215271,
+      -1.530419945716858,
+      -2.358880043029785,
+      -2.99931001663208,
+      -3.28587007522583,
+      -2.7701900005340576,
+      -2.750080108642578,
+      -2.3896899223327637,
+      -1.8228199481964111,
+      -1.2008600234985352,
+      -0.6720499992370605,
+      -0.38029998540878296,
+      -0.39348000288009644,
+      -0.382779985666275,
+      -0.2928600013256073,
+      -0.1879200041294098,
+      -0.08498000353574753,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.08498000353574753,
+      0.1879200041294098,
+      0.2928600013256073,
+      0.382779985666275,
+      0.39348000288009644,
+      0.28810998797416687,
+      -0.15738999843597412,
+      -0.8670600056648254,
+      -1.687459945678711,
+      -2.45989990234375,
+      -3.022160053253174,
+      -3.2298099994659424,
+      -2.842910051345825,
+      -2.8533999919891357,
+      -2.5406699180603027,
+      -1.991320013999939,
+      -1.352120041847229,
+      -0.7648000121116638,
+      -0.36410999298095703,
+      -0.2689799964427948,
+      -0.29120999574661255,
+      -0.2343599945306778,
+      -0.16628000140190125,
+      -0.09809000045061111,
+      -0.04002999886870384,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.04002999886870384,
+      0.09809000045061111,
+      0.16628000140190125,
+      0.2343599945306778,
+      0.29120999574661255,
+      0.2689799964427948,
+      0.09279999881982803,
+      -0.412990003824234,
+      -1.1239399909973145,
+      -1.8987900018692017,
+      -2.5886600017547607,
+      -3.0393800735473633,
+      -3.157089948654175,
+      -2.9270100593566895,
+      -2.948080062866211,
+      -2.707900047302246,
+      -2.1955599784851074,
+      -1.5530099868774414,
+      -0.915440022945404,
+      -0.4087800085544586,
+      -0.14610999822616577,
+      -0.13722999393939972,
+      -0.12809999287128448,
+      -0.0982000008225441,
+      -0.06728000193834305,
+      -0.039730001240968704,
+      -0.01882000081241131,
+      -0.006089999806135893,
+      -0.0007999999797903001,
+      0.0,
+      0.0007999999797903001,
+      0.006089999806135893,
+      0.01882000081241131,
+      0.039730001240968704,
+      0.06728000193834305,
+      0.0982000008225441,
+      0.12809999287128448,
+      0.13722999393939972,
+      0.10384999960660934,
+      -0.1964700073003769,
+      -0.7519599795341492,
+      -1.4469900131225586,
+      -2.1525700092315674,
+      -2.7302000522613525,
+      -3.0344998836517334,
+      -3.0729899406433105,
+      -3.016390085220337,
+      -3.009700059890747,
+      -2.8674800395965576,
+      -2.4199700355529785,
+      -1.7983900308609009,
+      -1.1319999694824219,
+      -0.539139986038208,
+      -0.12353000044822693,
+      0.030820000916719437,
+      0.031939998269081116,
+      0.02734999917447567,
+      0.020500000566244125,
+      0.014059999957680702,
+      0.0086899995803833,
+      0.004699999932199717,
+      0.001970000099390745,
+      -0.0,
+      -0.001970000099390745,
+      -0.004699999932199717,
+      -0.0086899995803833,
+      -0.014059999957680702,
+      -0.020500000566244125,
+      -0.02734999917447567,
+      -0.031939998269081116,
+      -0.030820000916719437,
+      -0.17967000603675842,
+      -0.5868200063705444,
+      -1.1687099933624268,
+      -1.8222099542617798,
+      -2.4296200275421143,
+      -2.8624699115753174,
+      -2.990299940109253,
+      -2.983609914779663,
+      -3.1045899391174316,
+      -3.061919927597046,
+      -2.986949920654297,
+      -2.640130043029785,
+      -2.0736300945281982,
+      -1.411679983139038,
+      -0.7666900157928467,
+      -0.2356400042772293,
+      0.10430999845266342,
+      0.20382000505924225,
+      0.20027999579906464,
+      0.16766999661922455,
+      0.12424000352621078,
+      0.08490999788045883,
+      0.0516199991106987,
+      0.024080000817775726,
+      -0.0,
+      -0.024080000817775726,
+      -0.0516199991106987,
+      -0.08490999788045883,
+      -0.12424000352621078,
+      -0.16766999661922455,
+      -0.20027999579906464,
+      -0.20382000505924225,
+      -0.28894999623298645,
+      -0.5938000082969666,
+      -1.0708999633789062,
+      -1.6459200382232666,
+      -2.2255499362945557,
+      -2.7017300128936768,
+      -2.9549999237060547,
+      -2.938080072402954,
+      -2.8954100608825684,
+      -3.1852099895477295,
+      -3.109639883041382,
+      -3.028290033340454,
+      -2.8212099075317383,
+      -2.3522300720214844,
+      -1.7376699447631836,
+      -1.0855400562286377,
+      -0.4885300099849701,
+      -0.02027999982237816,
+      0.26861000061035156,
+      0.35464999079704285,
+      0.32969000935554504,
+      0.2833699882030487,
+      0.20371000468730927,
+      0.1301400065422058,
+      0.06304000318050385,
+      -0.0,
+      -0.06304000318050385,
+      -0.1301400065422058,
+      -0.20371000468730927,
+      -0.2833699882030487,
+      -0.32969000935554504,
+      -0.35464999079704285,
+      -0.453249990940094,
+      -0.7166699767112732,
+      -1.1227699518203735,
+      -1.6242400407791138,
+      -2.1524500846862793,
+      -2.621259927749634,
+      -2.930310010910034,
+      -2.971709966659546,
+      -2.890360116958618,
+      -2.8147900104522705,
+      -3.252419948577881,
+      -3.1494200229644775,
+      -3.038559913635254,
+      -2.9169600009918213,
+      -2.5944600105285645,
+      -2.077320098876953,
+      -1.4705400466918945,
+      -0.8643100261688232,
+      -0.33112001419067383,
+      0.07716000080108643,
+      0.3317300081253052,
+      0.4281899929046631,
+      0.3916400074958801,
+      0.3133400082588196,
+      0.2185399979352951,
+      0.11221999675035477,
+      -0.0,
+      -0.11221999675035477,
+      -0.2185399979352951,
+      -0.3133400082588196,
+      -0.3916400074958801,
+      -0.4704500138759613,
+      -0.6349300146102905,
+      -0.9065999984741211,
+      -1.2801799774169922,
+      -1.7286900281906128,
+      -2.204710006713867,
+      -2.6426100730895996,
+      -2.961090087890625,
+      -3.0656299591064453,
+      -2.961440086364746,
+      -2.8505799770355225,
+      -2.747580051422119,
+      -3.301330089569092,
+      -3.178380012512207,
+      -3.046030044555664,
+      -2.911259889602661,
+      -2.7466700077056885,
+      -2.3816399574279785,
+      -1.8769999742507935,
+      -1.3216899633407593,
+      -0.7884100079536438,
+      -0.33160001039505005,
+      0.014000000432133675,
+      0.23375999927520752,
+      0.33188000321388245,
+      0.3279600143432617,
+      0.25130000710487366,
+      0.13334999978542328,
+      -0.0,
+      -0.1345899999141693,
+      -0.27046999335289,
+      -0.4201599955558777,
+      -0.603190004825592,
+      -0.8389999866485596,
+      -1.1399600505828857,
+      -1.5059900283813477,
+      -1.921370029449463,
+      -2.353559970855713,
+      -2.753429889678955,
+      -3.056459903717041,
+      -3.18435001373291,
+      -3.088740110397339,
+      -2.953969955444336,
+      -2.821619987487793,
+      -2.698669910430908,
+      -3.3284099102020264,
+      -3.1944000720977783,
+      -3.0501599311828613,
+      -2.903280019760132,
+      -2.7614998817443848,
+      -2.5854899883270264,
+      -2.241460084915161,
+      -1.7976700067520142,
+      -1.3276699781417847,
+      -0.8888400197029114,
+      -0.5215299725532532,
+      -0.24911999702453613,
+      -0.07935000211000443,
+      -0.0070500001311302185,
+      -0.018290000036358833,
+      -0.09544999897480011,
+      -0.22222000360488892,
+      -0.387470006942749,
+      -0.5869500041007996,
+      -0.8223900198936462,
+      -1.0984400510787964,
+      -1.418280005455017,
+      -1.779189944267273,
+      -2.168760061264038,
+      -2.5624499320983887,
+      -2.922260046005249,
+      -3.1966400146484375,
+      -3.3209500312805176,
+      -3.2385001182556152,
+      -3.096719980239868,
+      -2.9498400688171387,
+      -2.8055999279022217,
+      -2.6715900897979736,
+      -3.3316900730133057,
+      -3.19635009765625,
+      -3.0506699085235596,
+      -2.90231990814209,
+      -2.7591099739074707,
+      -2.6285901069641113,
+      -2.483150005340576,
+      -2.20986008644104,
+      -1.8631900548934937,
+      -1.5032299757003784,
+      -1.1751799583435059,
+      -0.9095699787139893,
+      -0.7233899831771851,
+      -0.6222100257873535,
+      -0.6031100153923035,
+      -0.6581799983978271,
+      -0.7777799963951111,
+      -0.9531199932098389,
+      -1.177459955215454,
+      -1.4457000494003296,
+      -1.7526700496673584,
+      -2.0904300212860107,
+      -2.445420026779175,
+      -2.795949935913086,
+      -3.110300064086914,
+      -3.3456900119781494,
+      -3.4478800296783447,
+      -3.3714098930358887,
+      -3.2408900260925293,
+      -3.09768009185791,
+      -2.9493300914764404,
+      -2.80364990234375,
+      -2.6683099269866943,
+      -3.3109400272369385,
+      -3.1840600967407227,
+      -3.047499895095825,
+      -2.9084300994873047,
+      -2.7741799354553223,
+      -2.651829957962036,
+      -2.5478100776672363,
+      -2.4589099884033203,
+      -2.2912099361419678,
+      -2.0650100708007812,
+      -1.8294099569320679,
+      -1.6205799579620361,
+      -1.4626200199127197,
+      -1.3691500425338745,
+      -1.3454099893569946,
+      -1.3905600309371948,
+      -1.5,
+      -1.6670399904251099,
+      -1.883810043334961,
+      -2.141129970550537,
+      -2.427500009536743,
+      -2.7275500297546387,
+      -3.0201799869537354,
+      -3.2768499851226807,
+      -3.4603099822998047,
+      -3.5236799716949463,
+      -3.4521899223327637,
+      -3.348170042037964,
+      -3.2258200645446777,
+      -3.0915699005126953,
+      -2.952500104904175,
+      -2.8159399032592773,
+      -2.6890599727630615,
+      -3.267659902572632,
+      -3.158440113067627,
+      -3.0408899784088135,
+      -2.9211699962615967,
+      -2.805619955062866,
+      -2.7002899646759033,
+      -2.610759973526001,
+      -2.541719913482666,
+      -2.4968199729919434,
+      -2.449389934539795,
+      -2.3524699211120605,
+      -2.242609977722168,
+      -2.1493799686431885,
+      -2.0925300121307373,
+      -2.083479881286621,
+      -2.126889944076538,
+      -2.222219944000244,
+      -2.3648900985717773,
+      -2.546950101852417,
+      -2.757050037384033,
+      -2.979949951171875,
+      -3.1954898834228516,
+      -3.3774800300598145,
+      -3.4925498962402344,
+      -3.5031800270080566,
+      -3.458280086517334,
+      -3.389240026473999,
+      -3.2997100353240967,
+      -3.194380044937134,
+      -3.0788300037384033,
+      -2.9591100215911865,
+      -2.841559886932373,
+      -2.732340097427368,
+      -3.20497989654541,
+      -3.121340036392212,
+      -3.0313100814819336,
+      -2.9396300315856934,
+      -2.8511300086975098,
+      -2.770469903945923,
+      -2.701900005340576,
+      -2.6490299701690674,
+      -2.614650011062622,
+      -2.600559949874878,
+      -2.6075000762939453,
+      -2.6264100074768066,
+      -2.628350019454956,
+      -2.631659984588623,
+      -2.6526200771331787,
+      -2.7003300189971924,
+      -2.777780055999756,
+      -2.8826000690460205,
+      -3.0075600147247314,
+      -3.1405699253082275,
+      -3.264430046081543,
+      -3.3561699390411377,
+      -3.3924999237060547,
+      -3.399440050125122,
+      -3.385349988937378,
+      -3.3509700298309326,
+      -3.298099994659424,
+      -3.229530096054077,
+      -3.1488699913024902,
+      -3.0603699684143066,
+      -2.9686899185180664,
+      -2.878659963607788,
+      -2.79502010345459,
+      -3.1274499893188477,
+      -3.0754499435424805,
+      -3.019469976425171,
+      -2.9624600410461426,
+      -2.907439947128296,
+      -2.8572800159454346,
+      -2.814650058746338,
+      -2.7817800045013428,
+      -2.760390043258667,
+      -2.7516300678253174,
+      -2.7559499740600586,
+      -2.773129940032959,
+      -2.8022499084472656,
+      -2.841779947280884,
+      -2.8896501064300537,
+      -2.9433300495147705,
+      -3.0,
+      -3.0566699504852295,
+      -3.1103498935699463,
+      -3.158220052719116,
+      -3.1977500915527344,
+      -3.226870059967041,
+      -3.2440500259399414,
+      -3.2483699321746826,
+      -3.239609956741333,
+      -3.2182199954986572,
+      -3.185349941253662,
+      -3.1427199840545654,
+      -3.092560052871704,
+      -3.0375399589538574,
+      -2.980530023574829,
+      -2.9245500564575195,
+      -2.8725500106811523
+    ],
+    "origin": [
+      -16.0,
+      0.0,
+      -16.0
+    ],
+    "spacing": 1.0
+  },
+  "version": 16,
+  "water": {
+    "center": [
+      0.0,
+      0.0
+    ],
+    "deep": [
+      22,
+      76,
+      97
+    ],
+    "enabled": true,
+    "fast_swim_speed": 3.200000047683716,
+    "float_depth": 1.0800000429153442,
+    "foam": 0.6000000238418579,
+    "level": -0.6499999761581421,
+    "opacity": 0.8199999928474426,
+    "shallow": [
+      69,
+      147,
+      136
+    ],
+    "size": [
+      96.0,
+      96.0
+    ],
+    "swim_speed": 2.200000047683716,
+    "wade_speed": 2.5,
+    "wave_speed": 1.0,
+    "waves": 1.0
+  }
+}

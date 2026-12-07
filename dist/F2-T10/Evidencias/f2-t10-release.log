@@ -1,0 +1,95 @@
+Test project D:/DEV/GAME/build/Release
+      Start  1: performance_data
+ 1/45 Test  #1: performance_data .................   Passed    0.06 sec
+      Start  2: performance_resources
+ 2/45 Test  #2: performance_resources ............   Passed    0.72 sec
+      Start  3: material_comparison
+ 3/45 Test  #3: material_comparison ..............   Passed    0.67 sec
+      Start  4: editable_water
+ 4/45 Test  #4: editable_water ...................   Passed    0.44 sec
+      Start  5: editable_terrain
+ 5/45 Test  #5: editable_terrain .................   Passed    0.35 sec
+      Start  6: rigid_body_physics
+ 6/45 Test  #6: rigid_body_physics ...............   Passed    0.33 sec
+      Start  7: static_collision
+ 7/45 Test  #7: static_collision .................   Passed    0.37 sec
+      Start  8: engine_behavior
+ 8/45 Test  #8: engine_behavior ..................   Passed    1.14 sec
+      Start  9: compatibility_robustness
+ 9/45 Test  #9: compatibility_robustness .........   Passed    4.25 sec
+      Start 10: distribution_build
+10/45 Test #10: distribution_build ...............   Passed    3.05 sec
+      Start 11: integrated_lifecycle
+11/45 Test #11: integrated_lifecycle .............   Passed   19.97 sec
+      Start 12: scene_editor_behavior
+12/45 Test #12: scene_editor_behavior ............   Passed    0.13 sec
+      Start 13: project_behavior
+13/45 Test #13: project_behavior .................   Passed    0.34 sec
+      Start 14: transform_behavior
+14/45 Test #14: transform_behavior ...............   Passed    0.05 sec
+      Start 15: gizmo_interaction
+15/45 Test #15: gizmo_interaction ................   Passed    0.14 sec
+      Start 16: scene_file_behavior
+16/45 Test #16: scene_file_behavior ..............   Passed   15.24 sec
+      Start 17: editor_workflow
+17/45 Test #17: editor_workflow ..................   Passed   67.53 sec
+      Start 18: project_browser
+18/45 Test #18: project_browser ..................   Passed    0.15 sec
+      Start 19: asset_library
+19/45 Test #19: asset_library ....................   Passed    0.74 sec
+      Start 20: editor_ui
+20/45 Test #20: editor_ui ........................   Passed    0.12 sec
+      Start 21: recent_projects
+21/45 Test #21: recent_projects ..................   Passed    0.57 sec
+      Start 22: recovery_behavior
+22/45 Test #22: recovery_behavior ................   Passed   10.34 sec
+      Start 23: editor_persistence
+23/45 Test #23: editor_persistence ...............   Passed    0.34 sec
+      Start 24: object_selection
+24/45 Test #24: object_selection .................   Passed    0.09 sec
+      Start 25: prefab_behavior
+25/45 Test #25: prefab_behavior ..................   Passed    1.61 sec
+      Start 26: scene_components
+26/45 Test #26: scene_components .................   Passed    0.14 sec
+      Start 27: scene_hierarchy
+27/45 Test #27: scene_hierarchy ..................   Passed    0.10 sec
+      Start 28: scene_materials
+28/45 Test #28: scene_materials ..................   Passed    0.97 sec
+      Start 29: material_rendering
+29/45 Test #29: material_rendering ...............   Passed    1.10 sec
+      Start 30: scene_lighting
+30/45 Test #30: scene_lighting ...................   Passed    0.28 sec
+      Start 31: lighting_rendering
+31/45 Test #31: lighting_rendering ...............   Passed    0.84 sec
+      Start 32: character_rendering
+32/45 Test #32: character_rendering ..............   Passed    3.41 sec
+      Start 33: character_resources
+33/45 Test #33: character_resources ..............   Passed    0.95 sec
+      Start 34: blender_character_bridge
+34/45 Test #34: blender_character_bridge .........   Passed    0.22 sec
+      Start 35: scene_audio
+35/45 Test #35: scene_audio ......................   Passed    1.15 sec
+      Start 36: audio_device
+36/45 Test #36: audio_device .....................   Passed    0.94 sec
+      Start 37: scene_travel
+37/45 Test #37: scene_travel .....................   Passed    2.60 sec
+      Start 38: scene_behaviors
+38/45 Test #38: scene_behaviors ..................   Passed    0.14 sec
+      Start 39: editor_window
+39/45 Test #39: editor_window ....................   Passed    0.17 sec
+      Start 40: native_file_dialog
+40/45 Test #40: native_file_dialog ...............   Passed    7.60 sec
+      Start 41: scene_collectibles
+41/45 Test #41: scene_collectibles ...............   Passed    2.10 sec
+      Start 42: project_progress
+42/45 Test #42: project_progress .................   Passed    3.13 sec
+      Start 43: game_interface
+43/45 Test #43: game_interface ...................   Passed    0.97 sec
+      Start 44: pre_e_consolidation
+44/45 Test #44: pre_e_consolidation ..............   Passed    4.62 sec
+      Start 45: transactional_publication
+45/45 Test #45: transactional_publication ........   Passed    2.34 sec
+
+100% tests passed out of 45
+
+Total Test time (real) = 162.61 sec

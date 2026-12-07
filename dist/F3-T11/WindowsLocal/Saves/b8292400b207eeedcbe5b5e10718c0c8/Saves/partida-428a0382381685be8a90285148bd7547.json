@@ -1,0 +1,123 @@
+{
+  "camera": {
+    "distance": 4.0,
+    "pitch": -0.15000000596046448,
+    "third_person": true,
+    "yaw": 3.1415927410125732
+  },
+  "current_scene": "Scenes/Praia.scene.json",
+  "player": {
+    "air_limit": 1.7999999523162842,
+    "crouched": false,
+    "forward": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "grounded": true,
+    "horizontal_velocity": [
+      0.0,
+      0.0,
+      -0.0
+    ],
+    "jump_cut": false,
+    "position": [
+      0.0,
+      -7.543712854385376e-08,
+      4.0
+    ],
+    "vertical_velocity": 0.0,
+    "volume": 0.25,
+    "water": 0
+  },
+  "project": "b8292400b207eeedcbe5b5e10718c0c8",
+  "saved_at": 1795404010,
+  "signatures": {
+    "Scenes/Floresta.scene.json": "dca7fe62e9c1d7d19ad8493082609737e5fdb7e8669d488f1c3b56e5f02a49e9",
+    "Scenes/Praia.scene.json": "a54a0eaac406b4de72f501315529137624ea7e0496383743f828f33473fc73b4"
+  },
+  "slots": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+      "color": [
+        124,
+        200,
+        240,
+        255
+      ],
+      "id": "pickup",
+      "kind": 4,
+      "name": "Cristal",
+      "origin": "Scenes/Praia.scene.json"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "type": "first-engine-progress",
+  "version": 1,
+  "visits": {
+    "Scenes/Praia.scene.json": {
+      "behavior_time": 1.6000000834465027,
+      "behaviors": {
+        "praia-portal": {
+          "on": false,
+          "ready": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "used": false
+        }
+      },
+      "bodies": {
+        "integration-body": {
+          "angular_velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "position": [
+            4.000030994415283,
+            0.49799978733062744,
+            2.3972206690814346e-05
+          ],
+          "rotation": [
+            -1.0939260164377629e-08,
+            -3.6749996070284396e-05,
+            2.944682364613982e-08,
+            1.0
+          ],
+          "sleeping": true,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "collected": [
+        "pickup"
+      ],
+      "elapsed": 1.599999189376831,
+      "lights": {
+        "lamp": false
+      },
+      "loops": {
+        "audio-birds": true,
+        "audio-water": true
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "assets": [
+    {
+      "file": "../../scenes/resources/primitives/engine-unit-box-v1.glb",
+      "id": "7a4c15d29bdecc202db8b5ade471c86d",
+      "max": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "min": [
+        -0.5,
+        -0.5,
+        -0.5
+      ]
+    }
+  ],
+  "background": [
+    158,
+    187,
+    202
+  ],
+  "blender_file": "",
+  "deleted": [],
+  "name": "Cena inicial",
+  "objects": [
+    {
+      "asset": "7a4c15d29bdecc202db8b5ade471c86d",
+      "asset_override": false,
+      "collision": true,
+      "collision_override": false,
+      "id": "d2beb77b7aa26c0428c5b51779f9e507",
+      "local": true,
+      "name": "Chao",
+      "name_override": false,
+      "position": [
+        0.0,
+        -0.25,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        20.0,
+        0.5,
+        20.0
+      ],
+      "transform_override": false
+    }
+  ],
+  "source": "",
+  "spawn": [
+    0.0,
+    0.0,
+    4.0
+  ],
+  "sun": [
+    0.4000000059604645,
+    1.0,
+    0.30000001192092896
+  ],
+  "version": 1
+}

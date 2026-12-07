@@ -1,0 +1,16 @@
+# Embed baked assets so the one-file Windows executable remains portable.
+function(embed_character_asset symbol filename)
+    set(input "${CMAKE_CURRENT_SOURCE_DIR}/assets/character/${filename}")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${input}")
+    file(READ "${input}" bytes HEX)
+    string(REGEX REPLACE "(..)" "0x\\1," bytes "${bytes}")
+    set(output "${CMAKE_CURRENT_BINARY_DIR}/generated/${symbol}.cpp")
+    set(contents "#include \"game/ExplorerAssets.hpp\"\nnamespace game::assets {\nconst unsigned char ${symbol}[] = {${bytes}};\nconst std::size_t ${symbol}Size = sizeof(${symbol});\n}\n")
+    # Avoid recompiling unchanged resources on every CMake configure.
+    file(GENERATE OUTPUT "${output}" CONTENT "${contents}")
+    target_sources(sandbox_support PRIVATE "${output}")
+endfunction()
+embed_character_asset(explorerMesh mixamo-neutral.mesh)
+embed_character_asset(neutralIdle mixamo-neutral.idle)
+embed_character_asset(mixamoMotions mixamo-motions.anim)
+embed_character_asset(editableCharacter editable-mannequin.character.glb)

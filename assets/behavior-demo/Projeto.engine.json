@@ -1,0 +1,7 @@
+{
+  "type": "first-engine-project",
+  "version": 1,
+  "title": "Interacoes T19",
+  "game_version": "0.41.0",
+  "start_scene": "Interacoes.scene.json"
+}

@@ -1,0 +1,9 @@
+Avaliacao humana - F3-T11
+Data e Windows testado:
+Ambiente (PC fisico ou VM, GPU, driver, resolucao):
+Abriu o jogo sem instalar ferramentas de desenvolvimento?
+Coleta, viagem, inventario e retomada na Floresta:
+Movimento, camera e legibilidade:
+Som ambiente e sincronizacao dos passos:
+Resultado (satisfatorio / precisa de ajuste):
+Falha observada e passos para repetir:

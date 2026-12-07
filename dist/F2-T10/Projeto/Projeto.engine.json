@@ -1,0 +1,15 @@
+{
+  "controls": {
+    "interact": 70
+  },
+  "game_version": "0.1.0",
+  "project_id": "4819641e4edac8e92749e6fc5859c962",
+  "scene_names": {
+    "Scenes/Floresta.scene.json": "Scenes/Floresta.scene.json",
+    "Scenes/Praia.scene.json": "Scenes/Inicial.scene.json"
+  },
+  "start_scene": "Scenes/Inicial.scene.json",
+  "title": "Exploracao",
+  "type": "first-engine-project",
+  "version": 2
+}

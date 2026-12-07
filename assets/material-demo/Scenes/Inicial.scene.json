@@ -1,0 +1,284 @@
+{
+  "assets": [
+    {
+      "file": "../Assets/Primitives/engine-unit-box-v2.glb",
+      "id": "f18266b3cf75dc897b6b136f763bcb97",
+      "max": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "min": [
+        -0.5,
+        -0.5,
+        -0.5
+      ]
+    }
+  ],
+  "background": [
+    158,
+    187,
+    202
+  ],
+  "blender_file": "",
+  "deleted": [],
+  "name": "Oficina de materiais",
+  "objects": [
+    {
+      "asset_override": false,
+      "collision_override": false,
+      "components": {
+        "box_collider": {
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "enabled": true,
+          "fit_model": true,
+          "size": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "model": {
+          "asset": "f18266b3cf75dc897b6b136f763bcb97",
+          "enabled": true,
+          "materials": [
+            {
+              "slot": 0,
+              "material": "bancada",
+              "override": null
+            }
+          ]
+        },
+        "transform": {
+          "position": [
+            0.0,
+            -0.25,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            20.0,
+            0.5,
+            20.0
+          ]
+        }
+      },
+      "editor": {
+        "hidden": false,
+        "locked": false
+      },
+      "group": false,
+      "id": "c746c973ad80d0e851939e2a067d4a97",
+      "local": true,
+      "name": "Chao",
+      "name_override": false,
+      "parent": "",
+      "parent_override": false,
+      "transform_override": false
+    },
+    {
+      "asset_override": false,
+      "collision_override": false,
+      "components": {
+        "box_collider": {
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "enabled": true,
+          "fit_model": true,
+          "size": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "model": {
+          "asset": "f18266b3cf75dc897b6b136f763bcb97",
+          "enabled": true,
+          "materials": [
+            {
+              "slot": 0,
+              "material": "bronze-liso",
+              "override": null
+            }
+          ]
+        },
+        "transform": {
+          "position": [
+            -1.55,
+            0.95,
+            0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            2.35,
+            1.9,
+            1.45
+          ]
+        }
+      },
+      "editor": {
+        "hidden": false,
+        "locked": false
+      },
+      "group": false,
+      "id": "bronze-liso",
+      "local": true,
+      "name": "Amostra lisa",
+      "name_override": false,
+      "parent": "",
+      "parent_override": false,
+      "transform_override": false
+    },
+    {
+      "asset_override": false,
+      "collision_override": false,
+      "components": {
+        "box_collider": {
+          "center": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "enabled": true,
+          "fit_model": true,
+          "size": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "model": {
+          "asset": "f18266b3cf75dc897b6b136f763bcb97",
+          "enabled": true,
+          "materials": [
+            {
+              "slot": 0,
+              "material": "bronze-gravado",
+              "override": null
+            }
+          ]
+        },
+        "transform": {
+          "position": [
+            1.55,
+            0.95,
+            0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "scale": [
+            2.35,
+            1.9,
+            1.45
+          ]
+        }
+      },
+      "editor": {
+        "hidden": false,
+        "locked": false
+      },
+      "group": false,
+      "id": "bronze-gravado",
+      "local": true,
+      "name": "Amostra gravada",
+      "name_override": false,
+      "parent": "",
+      "parent_override": false,
+      "transform_override": false
+    }
+  ],
+  "source": "",
+  "spawn": [
+    0.0,
+    0.0,
+    4.0
+  ],
+  "sun": [
+    0.4000000059604645,
+    1.0,
+    0.30000001192092896
+  ],
+  "version": 17,
+  "materials": [
+    {
+      "id": "bancada",
+      "name": "Ardósia",
+      "values": {
+        "color": [
+          63,
+          72,
+          76,
+          255
+        ],
+        "texture": "",
+        "tiling": [
+          3,
+          3
+        ],
+        "roughness": 0.92,
+        "metallic": 0
+      }
+    },
+    {
+      "id": "bronze-liso",
+      "name": "Bronze liso",
+      "values": {
+        "color": [
+          186,
+          128,
+          76,
+          255
+        ],
+        "texture": "",
+        "tiling": [
+          3,
+          3
+        ],
+        "roughness": 0.73,
+        "metallic": 0.68
+      }
+    },
+    {
+      "id": "bronze-gravado",
+      "name": "Bronze gravado",
+      "values": {
+        "color": [
+          186,
+          128,
+          76,
+          255
+        ],
+        "texture": "",
+        "tiling": [
+          3,
+          3
+        ],
+        "roughness": 0.73,
+        "metallic": 0.68,
+        "normal_map": "../Assets/Textures/Bronze-normal.png",
+        "orm_map": "../Assets/Textures/Bronze-orm.png"
+      }
+    }
+  ]
+}

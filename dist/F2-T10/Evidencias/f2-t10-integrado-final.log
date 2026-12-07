@@ -1,0 +1,8 @@
+[OK] editor-authoring
+[OK] write-process
+[OK] reject-process
+[OK] read-process
+PACKAGE_CHECK_OK: D:\DEV\GAME\.cache\f2-t10-final\PackageReport
+[OK] moved-package-independent-runtime
+[OK] package-check rejects altered license and preserves existing report
+6/6 etapas de integracao entre processos passaram.

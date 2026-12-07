@@ -1,0 +1,473 @@
+{
+  "version": 8,
+  "name": "Laboratorio de colisoes T14",
+  "spawn": [
+    0,
+    0,
+    5
+  ],
+  "sun": [
+    0.4,
+    1,
+    0.3
+  ],
+  "background": [
+    158,
+    187,
+    202
+  ],
+  "assets": [
+    {
+      "id": "caixa",
+      "file": "caixa.glb",
+      "min": [
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "max": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "curvas",
+      "file": "curvas.glb",
+      "min": [
+        0.0,
+        0.10058366837233623,
+        -2.0
+      ],
+      "max": [
+        10.0,
+        0.6992484959812164,
+        2.0
+      ]
+    },
+    {
+      "id": "passagem",
+      "file": "passagem.glb",
+      "min": [
+        -2,
+        0,
+        -0.5
+      ],
+      "max": [
+        2,
+        3,
+        0.5
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "piso",
+      "name": "Piso - caixa orientada",
+      "components": {
+        "transform": {
+          "position": [
+            0,
+            -0.5,
+            0
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ],
+          "scale": [
+            36,
+            1,
+            28
+          ]
+        },
+        "model": {
+          "asset": "caixa",
+          "enabled": true
+        },
+        "box_collider": {
+          "enabled": true,
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "shape": "oriented_box"
+        }
+      }
+    },
+    {
+      "id": "curva",
+      "name": "Relevo curvo - malha real",
+      "components": {
+        "transform": {
+          "position": [
+            -6,
+            0.04,
+            -6
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "model": {
+          "asset": "curvas",
+          "enabled": true
+        },
+        "box_collider": {
+          "enabled": true,
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "shape": "static_mesh"
+        }
+      }
+    },
+    {
+      "id": "passagem",
+      "name": "Passagem aberta - malha real",
+      "components": {
+        "transform": {
+          "position": [
+            0,
+            0,
+            -2
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "model": {
+          "asset": "passagem",
+          "enabled": true
+        },
+        "box_collider": {
+          "enabled": true,
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "shape": "static_mesh"
+        }
+      }
+    },
+    {
+      "id": "girada",
+      "name": "Parede girada - caixa orientada",
+      "components": {
+        "transform": {
+          "position": [
+            7,
+            1.5,
+            1
+          ],
+          "rotation": [
+            0,
+            0.31930878585700095,
+            0,
+            0.9476507264148157
+          ],
+          "scale": [
+            0.4,
+            3,
+            5
+          ]
+        },
+        "model": {
+          "asset": "caixa",
+          "enabled": true
+        },
+        "box_collider": {
+          "enabled": true,
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "shape": "oriented_box"
+        }
+      }
+    },
+    {
+      "id": "degrau0",
+      "name": "Bloco 0.25 m",
+      "components": {
+        "transform": {
+          "position": [
+            -6.0,
+            0.125,
+            3
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ],
+          "scale": [
+            1.7,
+            0.25,
+            2
+          ]
+        },
+        "model": {
+          "asset": "caixa",
+          "enabled": true
+        },
+        "box_collider": {
+          "enabled": true,
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "shape": "oriented_box"
+        }
+      }
+    },
+    {
+      "id": "degrau1",
+      "name": "Bloco 0.5 m",
+      "components": {
+        "transform": {
+          "position": [
+            -3.6,
+            0.25,
+            3
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ],
+          "scale": [
+            1.7,
+            0.5,
+            2
+          ]
+        },
+        "model": {
+          "asset": "caixa",
+          "enabled": true
+        },
+        "box_collider": {
+          "enabled": true,
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "shape": "oriented_box"
+        }
+      }
+    },
+    {
+      "id": "degrau2",
+      "name": "Bloco 0.75 m",
+      "components": {
+        "transform": {
+          "position": [
+            -1.2000000000000002,
+            0.375,
+            3
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ],
+          "scale": [
+            1.7,
+            0.75,
+            2
+          ]
+        },
+        "model": {
+          "asset": "caixa",
+          "enabled": true
+        },
+        "box_collider": {
+          "enabled": true,
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "shape": "oriented_box"
+        }
+      }
+    },
+    {
+      "id": "degrau3",
+      "name": "Bloco 1.25 m",
+      "components": {
+        "transform": {
+          "position": [
+            1.1999999999999993,
+            0.625,
+            3
+          ],
+          "rotation": [
+            0,
+            0.0,
+            0,
+            1.0
+          ],
+          "scale": [
+            1.7,
+            1.25,
+            2
+          ]
+        },
+        "model": {
+          "asset": "caixa",
+          "enabled": true
+        },
+        "box_collider": {
+          "enabled": true,
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "shape": "oriented_box"
+        }
+      }
+    },
+    {
+      "id": "rampa",
+      "name": "Rampa 30 graus - caixa orientada",
+      "components": {
+        "transform": {
+          "position": [
+            -9,
+            1.5,
+            -1
+          ],
+          "rotation": [
+            0,
+            0,
+            0.25881904510252074,
+            0.9659258262890683
+          ],
+          "scale": [
+            6,
+            0.18,
+            3
+          ]
+        },
+        "model": {
+          "asset": "caixa",
+          "enabled": true
+        },
+        "box_collider": {
+          "enabled": true,
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "shape": "oriented_box"
+        }
+      }
+    }
+  ],
+  "deleted": [],
+  "lighting": {
+    "sun_enabled": true,
+    "sun_color": [
+      255,
+      247,
+      226
+    ],
+    "ambient_color": [
+      208,
+      227,
+      245
+    ],
+    "sun_intensity": 0.7,
+    "ambient_intensity": 0.45,
+    "shadow_quality": 2,
+    "shadow_distance": 40,
+    "shadow_bias": 0.0005,
+    "shadow_normal_bias": 0.02,
+    "shadow_strength": 0.8
+  }
+}

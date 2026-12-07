@@ -1,0 +1,242 @@
+{
+  "version": 1,
+  "name": "Clareira - integracao Blender",
+  "source": "",
+  "blender_file": "clareira.blend",
+  "spawn": [
+    0.0,
+    0.0,
+    4.0
+  ],
+  "background": [
+    158,
+    187,
+    202
+  ],
+  "sun": [
+    0.4,
+    1,
+    0.3
+  ],
+  "assets": [
+    {
+      "id": "mesh-054cb82ad5ae4cad9d2c0005054d01e7",
+      "file": "blender-assets/054cb82ad5ae4cad9d2c0005054d01e7-ee84af674ffdea1a.glb",
+      "min": [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "max": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "mesh-5049a3b132874155b9557f76ff078a1e",
+      "file": "blender-assets/5049a3b132874155b9557f76ff078a1e-dc485552ebc03636.glb",
+      "min": [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "max": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "mesh-17239a0cc699482b9f2f3c3b362e1668",
+      "file": "blender-assets/17239a0cc699482b9f2f3c3b362e1668-dc485552ebc03636.glb",
+      "min": [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "max": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "mesh-81894ae9c91544c098de1cc161c0a838",
+      "file": "blender-assets/81894ae9c91544c098de1cc161c0a838-0e140ce61f985d41.glb",
+      "min": [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "max": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "mesh-71fa8bcae0314b769792d7664633e808",
+      "file": "blender-assets/71fa8bcae0314b769792d7664633e808-d83914bdd4d2ca2b.glb",
+      "min": [
+        -1.350000023841858,
+        -1.100000023841858,
+        -1.350000023841858
+      ],
+      "max": [
+        1.5000001192092896,
+        2.75,
+        1.350000023841858
+      ]
+    },
+    {
+      "id": "mesh-51f021aea27149248985e9cbcc85976f",
+      "file": "blender-assets/51f021aea27149248985e9cbcc85976f-2ca5fae9961ae9cf.glb",
+      "min": [
+        -1.350000023841858,
+        -1.100000023841858,
+        -1.350000023841858
+      ],
+      "max": [
+        1.5000001192092896,
+        2.75,
+        1.350000023841858
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "054cb82ad5ae4cad9d2c0005054d01e7",
+      "name": "Chao",
+      "asset": "mesh-054cb82ad5ae4cad9d2c0005054d01e7",
+      "position": [
+        0.0,
+        -0.18000000715255737,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        12.0,
+        0.18000000715255737,
+        12.0
+      ],
+      "collision": true
+    },
+    {
+      "id": "5049a3b132874155b9557f76ff078a1e",
+      "name": "Plataforma 50 cm",
+      "asset": "mesh-5049a3b132874155b9557f76ff078a1e",
+      "position": [
+        3.0,
+        0.25,
+        -1.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.2000000476837158,
+        0.25,
+        1.2000000476837158
+      ],
+      "collision": true
+    },
+    {
+      "id": "17239a0cc699482b9f2f3c3b362e1668",
+      "name": "Plataforma 1,25 m",
+      "asset": "mesh-17239a0cc699482b9f2f3c3b362e1668",
+      "position": [
+        -3.0,
+        0.625,
+        -1.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.2000000476837158,
+        0.625,
+        1.2000000476837158
+      ],
+      "collision": true
+    },
+    {
+      "id": "81894ae9c91544c098de1cc161c0a838",
+      "name": "Banco",
+      "asset": "mesh-81894ae9c91544c098de1cc161c0a838",
+      "position": [
+        0.0,
+        0.3499999940395355,
+        -5.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.5,
+        0.3499999940395355,
+        0.44999998807907104
+      ],
+      "collision": true
+    },
+    {
+      "id": "71fa8bcae0314b769792d7664633e808",
+      "name": "Arvore 1",
+      "asset": "mesh-71fa8bcae0314b769792d7664633e808",
+      "position": [
+        -5.0,
+        1.100000023841858,
+        -5.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "collision": false
+    },
+    {
+      "id": "51f021aea27149248985e9cbcc85976f",
+      "name": "Arvore 2",
+      "asset": "mesh-51f021aea27149248985e9cbcc85976f",
+      "position": [
+        5.0,
+        1.100000023841858,
+        -5.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "collision": false
+    }
+  ],
+  "deleted": []
+}

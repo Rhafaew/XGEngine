@@ -1,0 +1,110 @@
+{
+  "camera": {
+    "distance": 4.0,
+    "pitch": -0.15000000596046448,
+    "third_person": false,
+    "yaw": 3.1415927410125732
+  },
+  "current_scene": "Scenes/Praia.scene.json",
+  "player": {
+    "air_limit": 1.7999999523162842,
+    "crouched": false,
+    "forward": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "grounded": true,
+    "horizontal_velocity": [
+      0.0,
+      0.0,
+      -0.0
+    ],
+    "jump_cut": false,
+    "position": [
+      0.0,
+      -7.536436896771193e-08,
+      4.0
+    ],
+    "vertical_velocity": 0.0,
+    "volume": 0.25,
+    "water": 0
+  },
+  "project": "45a978fe51c853cc7e13fbcae72f6d9f",
+  "saved_at": 1795441392,
+  "signatures": {
+    "Scenes/Floresta.scene.json": "9967b5aedc83d8074896c6458b4717088bc49d0e873c13d9a11b18bba90d4a41",
+    "Scenes/Praia.scene.json": "7e1c85df9d17901f65eeb3dc612cb75b8abf072e4a9dfdd6e6975e5eecca6bf7"
+  },
+  "slots": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "type": "first-engine-progress",
+  "version": 1,
+  "visits": {
+    "Scenes/Praia.scene.json": {
+      "behavior_time": 1.6937600020319223,
+      "behaviors": {
+        "praia-portal": {
+          "on": false,
+          "ready": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "used": false
+        }
+      },
+      "bodies": {
+        "integration-body": {
+          "angular_velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "position": [
+            4.000030994415283,
+            0.49799978733062744,
+            2.3972206690814346e-05
+          ],
+          "rotation": [
+            -1.0939260164377629e-08,
+            -3.6749996070284396e-05,
+            2.944682364613982e-08,
+            1.0
+          ],
+          "sleeping": true,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "collected": [],
+      "elapsed": 1.6937601566314697,
+      "lights": {
+        "lamp": false
+      },
+      "loops": {
+        "audio-birds": true,
+        "audio-water": true
+      }
+    }
+  }
+}

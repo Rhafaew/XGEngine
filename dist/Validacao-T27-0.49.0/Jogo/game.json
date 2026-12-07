@@ -1,0 +1,12 @@
+{
+  "game_version": "0.46.1",
+  "project_id": "demo-engine-pre-e-20261119",
+  "scene_names": {
+    "scenes/floresta.scene.json": "Data/Scenes/Cena-1.scene.json",
+    "scenes/praia.scene.json": "Data/Inicial.scene.json"
+  },
+  "start_scene": "Data/Inicial.scene.json",
+  "title": "Exploração — demonstração integrada",
+  "type": "first-engine-project",
+  "version": 2
+}

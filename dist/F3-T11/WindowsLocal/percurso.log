@@ -1,0 +1,313 @@
+INFO: Initializing raylib 6.2
+INFO: Platform backend: DESKTOP (GLFW)
+INFO: Supported raylib modules:
+INFO:     > rcore:..... loaded (mandatory)
+INFO:     > rlgl:...... loaded (mandatory)
+INFO:     > rshapes:... loaded (optional)
+INFO:     > rtextures:. loaded (optional)
+INFO:     > rtext:..... loaded (optional)
+INFO:     > rmodels:... loaded (optional)
+INFO:     > raudio:.... loaded (optional)
+INFO: DISPLAY: Device initialized successfully 
+INFO:     > Display size: 2560 x 1080
+INFO:     > Screen size:  320 x 180
+INFO:     > Render size:  320 x 180
+INFO:     > Viewport offsets: 0, 0
+INFO: GLAD: OpenGL extensions loaded successfully
+INFO: GL: Supported extensions count: 404
+INFO: GL: OpenGL device information:
+INFO:     > Vendor:   NVIDIA Corporation
+INFO:     > Renderer: NVIDIA GeForce RTX 5060/PCIe/SSE2
+INFO:     > Version:  3.3.0 NVIDIA 617.14
+INFO:     > GLSL:     3.30 NVIDIA via Cg compiler
+INFO: GL: VAO extension detected, VAO functions loaded successfully
+INFO: GL: NPOT textures extension detected, full NPOT textures supported
+INFO: GL: DXT compressed textures supported
+INFO: GL: ETC2/EAC compressed textures supported
+INFO: PLATFORM: DESKTOP (GLFW - Win32): Initialized successfully
+INFO: TEXTURE: [ID 1] Texture loaded successfully (1x1 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 1] Default texture loaded successfully
+INFO: SHADER: [ID 1] Vertex shader compiled successfully
+INFO: SHADER: [ID 2] Fragment shader compiled successfully
+INFO: SHADER: [ID 3] Program shader loaded successfully
+INFO: SHADER: [ID 3] Default shader loaded successfully
+INFO: RLGL: Render batch vertex buffers loaded successfully in RAM (CPU)
+INFO: RLGL: Render batch vertex buffers loaded successfully in VRAM (GPU)
+INFO: RLGL: Default OpenGL state initialized successfully
+INFO: TEXTURE: [ID 2] Texture loaded successfully (128x128 | GRAY_ALPHA | 1 mipmaps)
+INFO: FONT: Default font loaded successfully (224 glyphs)
+INFO: SYSTEM: Working Directory: D:\DEV\GAME\dist\F3-T11\WindowsLocal
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 2
+INFO:     > Materials count: 2 (+1 default)
+INFO: VAO: [ID 2] Mesh uploaded successfully to VRAM (GPU)
+INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Idle | Frames: 527 | Duration: 8.766666s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Walk | Frames: 63 | Duration: 1.033333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Run | Frames: 44 | Duration: 0.716667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Jump | Frames: 131 | Duration: 2.166667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchIdle | Frames: 401 | Duration: 6.666667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchDown | Frames: 39 | Duration: 0.633333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchUp | Frames: 155 | Duration: 2.566667s
+INFO: VAO: [ID 2] Unloaded vertex array data from VRAM (GPU)
+INFO: VAO: [ID 3] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 2
+INFO:     > Materials count: 2 (+1 default)
+INFO: VAO: [ID 2] Mesh uploaded successfully to VRAM (GPU)
+INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Idle | Frames: 527 | Duration: 8.766666s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Walk | Frames: 63 | Duration: 1.033333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Run | Frames: 44 | Duration: 0.716667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Jump | Frames: 131 | Duration: 2.166667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchIdle | Frames: 401 | Duration: 6.666667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchDown | Frames: 39 | Duration: 0.633333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchUp | Frames: 155 | Duration: 2.566667s
+INFO: VAO: [ID 2] Unloaded vertex array data from VRAM (GPU)
+INFO: VAO: [ID 3] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 2
+INFO:     > Materials count: 2 (+1 default)
+INFO: VAO: [ID 2] Mesh uploaded successfully to VRAM (GPU)
+INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Idle | Frames: 527 | Duration: 8.766666s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Walk | Frames: 63 | Duration: 1.033333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Run | Frames: 44 | Duration: 0.716667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Jump | Frames: 131 | Duration: 2.166667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchIdle | Frames: 401 | Duration: 6.666667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchDown | Frames: 39 | Duration: 0.633333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchUp | Frames: 155 | Duration: 2.566667s
+INFO: VAO: [ID 2] Unloaded vertex array data from VRAM (GPU)
+INFO: VAO: [ID 3] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+OK step fps=60 end=-1.86495e-07,0.5,0.471174 apex=0.500241
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 2
+INFO:     > Materials count: 2 (+1 default)
+INFO: VAO: [ID 2] Mesh uploaded successfully to VRAM (GPU)
+INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Idle | Frames: 527 | Duration: 8.766666s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Walk | Frames: 63 | Duration: 1.033333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Run | Frames: 44 | Duration: 0.716667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Jump | Frames: 131 | Duration: 2.166667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchIdle | Frames: 401 | Duration: 6.666667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchDown | Frames: 39 | Duration: 0.633333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchUp | Frames: 155 | Duration: 2.566667s
+INFO: VAO: [ID 2] Unloaded vertex array data from VRAM (GPU)
+INFO: VAO: [ID 3] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+OK step fps=30 end=-1.86495e-07,0.5,0.471174 apex=0.500241
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 2
+INFO:     > Materials count: 2 (+1 default)
+INFO: VAO: [ID 2] Mesh uploaded successfully to VRAM (GPU)
+INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Idle | Frames: 527 | Duration: 8.766666s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Walk | Frames: 63 | Duration: 1.033333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Run | Frames: 44 | Duration: 0.716667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Jump | Frames: 131 | Duration: 2.166667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchIdle | Frames: 401 | Duration: 6.666667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchDown | Frames: 39 | Duration: 0.633333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchUp | Frames: 155 | Duration: 2.566667s
+INFO: VAO: [ID 2] Unloaded vertex array data from VRAM (GPU)
+INFO: VAO: [ID 3] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+OK step fps=144 end=-2.16252e-07,0.5,0.359249 apex=0.500238
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 2
+INFO:     > Materials count: 2 (+1 default)
+INFO: VAO: [ID 2] Mesh uploaded successfully to VRAM (GPU)
+INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Idle | Frames: 527 | Duration: 8.766666s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Walk | Frames: 63 | Duration: 1.033333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Run | Frames: 44 | Duration: 0.716667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Jump | Frames: 131 | Duration: 2.166667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchIdle | Frames: 401 | Duration: 6.666667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchDown | Frames: 39 | Duration: 0.633333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchUp | Frames: 155 | Duration: 2.566667s
+INFO: VAO: [ID 2] Unloaded vertex array data from VRAM (GPU)
+INFO: VAO: [ID 3] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+OK block fps=60 end=-4,1.25,0.688054 apex=1.49052
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 2
+INFO:     > Materials count: 2 (+1 default)
+INFO: VAO: [ID 2] Mesh uploaded successfully to VRAM (GPU)
+INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Idle | Frames: 527 | Duration: 8.766666s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Walk | Frames: 63 | Duration: 1.033333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Run | Frames: 44 | Duration: 0.716667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Jump | Frames: 131 | Duration: 2.166667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchIdle | Frames: 401 | Duration: 6.666667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchDown | Frames: 39 | Duration: 0.633333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchUp | Frames: 155 | Duration: 2.566667s
+INFO: VAO: [ID 2] Unloaded vertex array data from VRAM (GPU)
+INFO: VAO: [ID 3] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+OK block fps=30 end=-4,1.25,0.688054 apex=1.48903
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 2
+INFO:     > Materials count: 2 (+1 default)
+INFO: VAO: [ID 2] Mesh uploaded successfully to VRAM (GPU)
+INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Idle | Frames: 527 | Duration: 8.766666s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Walk | Frames: 63 | Duration: 1.033333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Run | Frames: 44 | Duration: 0.716667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Jump | Frames: 131 | Duration: 2.166667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchIdle | Frames: 401 | Duration: 6.666667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchDown | Frames: 39 | Duration: 0.633333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchUp | Frames: 155 | Duration: 2.566667s
+INFO: VAO: [ID 2] Unloaded vertex array data from VRAM (GPU)
+INFO: VAO: [ID 3] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+OK block fps=144 end=-4,1.25,0.681696 apex=1.49051
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 2
+INFO:     > Materials count: 2 (+1 default)
+INFO: VAO: [ID 2] Mesh uploaded successfully to VRAM (GPU)
+INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Idle | Frames: 527 | Duration: 8.766666s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Walk | Frames: 63 | Duration: 1.033333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Run | Frames: 44 | Duration: 0.716667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Jump | Frames: 131 | Duration: 2.166667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchIdle | Frames: 401 | Duration: 6.666667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchDown | Frames: 39 | Duration: 0.633333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchUp | Frames: 155 | Duration: 2.566667s
+INFO: VAO: [ID 2] Unloaded vertex array data from VRAM (GPU)
+INFO: VAO: [ID 3] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+OK roof fps=60 end=4,4.28421e-08,-3.95334 apex=1.24797e-07
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 2
+INFO:     > Materials count: 2 (+1 default)
+INFO: VAO: [ID 2] Mesh uploaded successfully to VRAM (GPU)
+INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Idle | Frames: 527 | Duration: 8.766666s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Walk | Frames: 63 | Duration: 1.033333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Run | Frames: 44 | Duration: 0.716667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Jump | Frames: 131 | Duration: 2.166667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchIdle | Frames: 401 | Duration: 6.666667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchDown | Frames: 39 | Duration: 0.633333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchUp | Frames: 155 | Duration: 2.566667s
+INFO: VAO: [ID 2] Unloaded vertex array data from VRAM (GPU)
+INFO: VAO: [ID 3] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+OK roof fps=30 end=4,4.28421e-08,-3.95334 apex=1.24797e-07
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 2
+INFO:     > Materials count: 2 (+1 default)
+INFO: VAO: [ID 2] Mesh uploaded successfully to VRAM (GPU)
+INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Idle | Frames: 527 | Duration: 8.766666s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Walk | Frames: 63 | Duration: 1.033333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Run | Frames: 44 | Duration: 0.716667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Jump | Frames: 131 | Duration: 2.166667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchIdle | Frames: 401 | Duration: 6.666667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchDown | Frames: 39 | Duration: 0.633333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchUp | Frames: 155 | Duration: 2.566667s
+INFO: VAO: [ID 2] Unloaded vertex array data from VRAM (GPU)
+INFO: VAO: [ID 3] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+OK roof fps=144 end=4,-3.25942e-09,-3.95555 apex=1.0198e-07
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 2
+INFO:     > Materials count: 2 (+1 default)
+INFO: VAO: [ID 2] Mesh uploaded successfully to VRAM (GPU)
+INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Idle | Frames: 527 | Duration: 8.766666s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Walk | Frames: 63 | Duration: 1.033333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Run | Frames: 44 | Duration: 0.716667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Jump | Frames: 131 | Duration: 2.166667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchIdle | Frames: 401 | Duration: 6.666667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchDown | Frames: 39 | Duration: 0.633333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchUp | Frames: 155 | Duration: 2.566667s
+INFO: VAO: [ID 2] Unloaded vertex array data from VRAM (GPU)
+INFO: VAO: [ID 3] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+OK curve fps=60 end=-6.2219,1.32051,-3.64565 apex=1.35931
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 2
+INFO:     > Materials count: 2 (+1 default)
+INFO: VAO: [ID 2] Mesh uploaded successfully to VRAM (GPU)
+INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Idle | Frames: 527 | Duration: 8.766666s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Walk | Frames: 63 | Duration: 1.033333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Run | Frames: 44 | Duration: 0.716667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Jump | Frames: 131 | Duration: 2.166667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchIdle | Frames: 401 | Duration: 6.666667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchDown | Frames: 39 | Duration: 0.633333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchUp | Frames: 155 | Duration: 2.566667s
+INFO: VAO: [ID 2] Unloaded vertex array data from VRAM (GPU)
+INFO: VAO: [ID 3] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+OK curve fps=30 end=-6.19617,1.30551,-3.64065 apex=1.34687
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 2
+INFO:     > Materials count: 2 (+1 default)
+INFO: VAO: [ID 2] Mesh uploaded successfully to VRAM (GPU)
+INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Idle | Frames: 527 | Duration: 8.766666s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Walk | Frames: 63 | Duration: 1.033333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Run | Frames: 44 | Duration: 0.716667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Jump | Frames: 131 | Duration: 2.166667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchIdle | Frames: 401 | Duration: 6.666667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchDown | Frames: 39 | Duration: 0.633333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchUp | Frames: 155 | Duration: 2.566667s
+INFO: VAO: [ID 2] Unloaded vertex array data from VRAM (GPU)
+INFO: VAO: [ID 3] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+OK curve fps=144 end=-6.24508,1.32545,-3.6395 apex=1.36664
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 2
+INFO:     > Materials count: 2 (+1 default)
+INFO: VAO: [ID 2] Mesh uploaded successfully to VRAM (GPU)
+INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Idle | Frames: 527 | Duration: 8.766666s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Walk | Frames: 63 | Duration: 1.033333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Run | Frames: 44 | Duration: 0.716667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Jump | Frames: 131 | Duration: 2.166667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchIdle | Frames: 401 | Duration: 6.666667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchDown | Frames: 39 | Duration: 0.633333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchUp | Frames: 155 | Duration: 2.566667s
+INFO: VAO: [ID 2] Unloaded vertex array data from VRAM (GPU)
+INFO: VAO: [ID 3] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+OK water fps=60 end=9,1.20141e-07,8.02914 apex=0.141319
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 2
+INFO:     > Materials count: 2 (+1 default)
+INFO: VAO: [ID 2] Mesh uploaded successfully to VRAM (GPU)
+INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Idle | Frames: 527 | Duration: 8.766666s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Walk | Frames: 63 | Duration: 1.033333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Run | Frames: 44 | Duration: 0.716667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Jump | Frames: 131 | Duration: 2.166667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchIdle | Frames: 401 | Duration: 6.666667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchDown | Frames: 39 | Duration: 0.633333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchUp | Frames: 155 | Duration: 2.566667s
+INFO: VAO: [ID 2] Unloaded vertex array data from VRAM (GPU)
+INFO: VAO: [ID 3] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+OK water fps=30 end=9,3.9116e-08,8.0715 apex=0.13902
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 2
+INFO:     > Materials count: 2 (+1 default)
+INFO: VAO: [ID 2] Mesh uploaded successfully to VRAM (GPU)
+INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Idle | Frames: 527 | Duration: 8.766666s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Walk | Frames: 63 | Duration: 1.033333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Run | Frames: 44 | Duration: 0.716667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: Jump | Frames: 131 | Duration: 2.166667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchIdle | Frames: 401 | Duration: 6.666667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchDown | Frames: 39 | Duration: 0.633333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Percurso\Resources\Manequim.character.glb] Loaded animation: CrouchUp | Frames: 155 | Duration: 2.566667s
+INFO: VAO: [ID 2] Unloaded vertex array data from VRAM (GPU)
+INFO: VAO: [ID 3] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+OK water fps=144 end=9,-5.30854e-08,7.99859 apex=0.140969
+INFO: TEXTURE: [ID 2] Unloaded texture data from VRAM (GPU)
+INFO: SHADER: [ID 3] Default shader unloaded successfully
+INFO: TEXTURE: [ID 1] Default texture unloaded successfully
+INFO: Window closed successfully

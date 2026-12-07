@@ -1,0 +1,7 @@
+{
+  "type": "first-engine-project",
+  "version": 1,
+  "title": "Laboratorio de fisica T15",
+  "game_version": "0.36.0",
+  "start_scene": "Fisica.scene.json"
+}

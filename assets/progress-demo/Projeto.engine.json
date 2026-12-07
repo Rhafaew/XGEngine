@@ -1,0 +1,8 @@
+{
+  "type": "first-engine-project",
+  "version": 2,
+  "title": "Exploracao e partidas T22",
+  "game_version": "0.44.0",
+  "start_scene": "Scenes/Praia.scene.json",
+  "project_id": "demo-progress-t22-20261119"
+}

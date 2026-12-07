@@ -1,0 +1,7 @@
+{
+  "type": "first-engine-project",
+  "version": 1,
+  "title": "Paisagem sonora T18",
+  "game_version": "0.39.0",
+  "start_scene": "Paisagem.scene.json"
+}

@@ -1,0 +1,173 @@
+{
+  "camera": {
+    "distance": 4.0,
+    "pitch": -0.15000000596046448,
+    "third_person": true,
+    "yaw": 3.1415927410125732
+  },
+  "current_scene": "Scenes/Floresta.scene.json",
+  "player": {
+    "air_limit": 1.7999999523162842,
+    "crouched": false,
+    "forward": [
+      -8.742277657347586e-08,
+      0.0,
+      -1.0
+    ],
+    "grounded": true,
+    "horizontal_velocity": [
+      0.0,
+      0.0,
+      -0.0
+    ],
+    "jump_cut": false,
+    "position": [
+      0.0,
+      -1.050739228958264e-08,
+      4.0
+    ],
+    "vertical_velocity": 0.0,
+    "volume": 0.25,
+    "water": 0
+  },
+  "project": "45a978fe51c853cc7e13fbcae72f6d9f",
+  "saved_at": 1795441394,
+  "signatures": {
+    "Scenes/Floresta.scene.json": "9967b5aedc83d8074896c6458b4717088bc49d0e873c13d9a11b18bba90d4a41",
+    "Scenes/Praia.scene.json": "7e1c85df9d17901f65eeb3dc612cb75b8abf072e4a9dfdd6e6975e5eecca6bf7"
+  },
+  "slots": [
+    {
+      "color": [
+        124,
+        200,
+        240,
+        255
+      ],
+      "definition": "chave_porto",
+      "id": "pickup",
+      "kind": 4,
+      "name": "Chave do porto",
+      "origin": "Scenes/Praia.scene.json"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "type": "first-engine-progress",
+  "version": 1,
+  "visits": {
+    "Scenes/Floresta.scene.json": {
+      "behavior_time": 0.5519332000985742,
+      "behaviors": {
+        "forest-portal": {
+          "on": false,
+          "ready": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "used": false
+        }
+      },
+      "bodies": {
+        "integration-body": {
+          "angular_velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "position": [
+            4.0,
+            2.508396863937378,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "sleeping": false,
+          "velocity": [
+            0.0,
+            -5.319043159484863,
+            0.0
+          ]
+        }
+      },
+      "collected": [],
+      "elapsed": 0.551933228969574,
+      "lights": {
+        "lamp": false
+      },
+      "loops": {
+        "audio-birds": true,
+        "audio-water": true
+      }
+    },
+    "Scenes/Praia.scene.json": {
+      "behavior_time": 2.3029031986370683,
+      "behaviors": {
+        "praia-portal": {
+          "on": true,
+          "ready": [
+            2.5029032016173005,
+            0.0,
+            0.0
+          ],
+          "used": true
+        }
+      },
+      "bodies": {
+        "integration-body": {
+          "angular_velocity": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "position": [
+            4.000030994415283,
+            0.49799978733062744,
+            2.3972206690814346e-05
+          ],
+          "rotation": [
+            -1.0939260164377629e-08,
+            -3.6749996070284396e-05,
+            2.944682364613982e-08,
+            1.0
+          ],
+          "sleeping": true,
+          "velocity": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "collected": [
+        "pickup"
+      ],
+      "elapsed": 2.3029043674468994,
+      "lights": {
+        "lamp": true
+      },
+      "loops": {
+        "audio-birds": true,
+        "audio-water": true
+      }
+    }
+  }
+}

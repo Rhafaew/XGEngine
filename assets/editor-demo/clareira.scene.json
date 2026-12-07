@@ -1,0 +1,272 @@
+{
+  "assets": [
+    {
+      "file": "blender-assets/054cb82ad5ae4cad9d2c0005054d01e7-ee84af674ffdea1a.glb",
+      "id": "mesh-054cb82ad5ae4cad9d2c0005054d01e7",
+      "max": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "min": [
+        -1.0,
+        -1.0,
+        -1.0
+      ]
+    },
+    {
+      "file": "blender-assets/5049a3b132874155b9557f76ff078a1e-dc485552ebc03636.glb",
+      "id": "mesh-5049a3b132874155b9557f76ff078a1e",
+      "max": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "min": [
+        -1.0,
+        -1.0,
+        -1.0
+      ]
+    },
+    {
+      "file": "blender-assets/17239a0cc699482b9f2f3c3b362e1668-dc485552ebc03636.glb",
+      "id": "mesh-17239a0cc699482b9f2f3c3b362e1668",
+      "max": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "min": [
+        -1.0,
+        -1.0,
+        -1.0
+      ]
+    },
+    {
+      "file": "blender-assets/81894ae9c91544c098de1cc161c0a838-0e140ce61f985d41.glb",
+      "id": "mesh-81894ae9c91544c098de1cc161c0a838",
+      "max": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "min": [
+        -1.0,
+        -1.0,
+        -1.0
+      ]
+    },
+    {
+      "file": "blender-assets/71fa8bcae0314b769792d7664633e808-d83914bdd4d2ca2b.glb",
+      "id": "mesh-71fa8bcae0314b769792d7664633e808",
+      "max": [
+        1.5000001192092896,
+        2.75,
+        1.350000023841858
+      ],
+      "min": [
+        -1.350000023841858,
+        -1.100000023841858,
+        -1.350000023841858
+      ]
+    },
+    {
+      "file": "blender-assets/51f021aea27149248985e9cbcc85976f-2ca5fae9961ae9cf.glb",
+      "id": "mesh-51f021aea27149248985e9cbcc85976f",
+      "max": [
+        1.5000001192092896,
+        2.75,
+        1.350000023841858
+      ],
+      "min": [
+        -1.350000023841858,
+        -1.100000023841858,
+        -1.350000023841858
+      ]
+    }
+  ],
+  "background": [
+    158,
+    187,
+    202
+  ],
+  "blender_file": "clareira.blend",
+  "deleted": [],
+  "name": "Clareira - integracao Blender",
+  "objects": [
+    {
+      "asset": "mesh-054cb82ad5ae4cad9d2c0005054d01e7",
+      "asset_override": false,
+      "collision": true,
+      "collision_override": false,
+      "id": "054cb82ad5ae4cad9d2c0005054d01e7",
+      "local": false,
+      "name": "Chao",
+      "name_override": false,
+      "position": [
+        0.0,
+        -0.18000000715255737,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        12.0,
+        0.18000000715255737,
+        12.0
+      ],
+      "transform_override": false
+    },
+    {
+      "asset": "mesh-5049a3b132874155b9557f76ff078a1e",
+      "asset_override": false,
+      "collision": true,
+      "collision_override": false,
+      "id": "5049a3b132874155b9557f76ff078a1e",
+      "local": false,
+      "name": "Plataforma 50 cm",
+      "name_override": false,
+      "position": [
+        3.0,
+        0.25,
+        -1.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.2000000476837158,
+        0.25,
+        1.2000000476837158
+      ],
+      "transform_override": false
+    },
+    {
+      "asset": "mesh-17239a0cc699482b9f2f3c3b362e1668",
+      "asset_override": false,
+      "collision": true,
+      "collision_override": false,
+      "id": "17239a0cc699482b9f2f3c3b362e1668",
+      "local": false,
+      "name": "Plataforma 1,25 m",
+      "name_override": false,
+      "position": [
+        -3.0,
+        0.625,
+        -1.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.2000000476837158,
+        0.625,
+        1.2000000476837158
+      ],
+      "transform_override": false
+    },
+    {
+      "asset": "mesh-81894ae9c91544c098de1cc161c0a838",
+      "asset_override": false,
+      "collision": true,
+      "collision_override": false,
+      "id": "81894ae9c91544c098de1cc161c0a838",
+      "local": false,
+      "name": "Banco",
+      "name_override": false,
+      "position": [
+        0.0,
+        0.3499999940395355,
+        -5.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.5,
+        0.3499999940395355,
+        0.44999998807907104
+      ],
+      "transform_override": false
+    },
+    {
+      "asset": "mesh-71fa8bcae0314b769792d7664633e808",
+      "asset_override": false,
+      "collision": false,
+      "collision_override": false,
+      "id": "71fa8bcae0314b769792d7664633e808",
+      "local": false,
+      "name": "Arvore 1",
+      "name_override": false,
+      "position": [
+        -5.0,
+        1.100000023841858,
+        -5.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_override": false
+    },
+    {
+      "asset": "mesh-51f021aea27149248985e9cbcc85976f",
+      "asset_override": false,
+      "collision": false,
+      "collision_override": false,
+      "id": "51f021aea27149248985e9cbcc85976f",
+      "local": false,
+      "name": "Arvore 2",
+      "name_override": false,
+      "position": [
+        5.0,
+        1.100000023841858,
+        -5.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "transform_override": false
+    }
+  ],
+  "source": "clareira.blender.json",
+  "spawn": [
+    0.0,
+    0.0,
+    4.0
+  ],
+  "sun": [
+    0.4000000059604645,
+    1.0,
+    0.30000001192092896
+  ],
+  "version": 1
+}

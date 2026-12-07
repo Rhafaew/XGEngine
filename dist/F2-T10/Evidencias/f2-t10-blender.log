@@ -1,0 +1,22 @@
+00:08.125  reports          | WARNING Path 'C:\Program Files\Blender Foundation\Blender 5.3\5.3\datafiles\assets\brushes\essentials_brushes-gp_draw.blend' cannot be made relative for Material 'Dots Stroke'
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+00:08.125  reports          | WARNING Path 'C:\Program Files\Blender Foundation\Blender 5.3\5.3\datafiles\assets\brushes\essentials_brushes-gp_draw.blend' cannot be made relative for Material 'Material'
+Info: Saved as "bridge.blend"
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+13:04:35 | INFO: Starting glTF 2.0 export
+13:04:35 | INFO: Extracting primitive: Cube.001
+13:04:35 | INFO: Primitives created: 1
+13:04:35 | INFO: Finished glTF 2.0 export in 0.16260075569152832 s
+
+Info: Saved as "bridge.blend"
+Info: Cena exportada. Use Reimportar no editor da engine.
+13:04:35 | INFO: Starting glTF 2.0 export
+13:04:35 | INFO: Extracting primitive: Cube.001
+13:04:35 | INFO: Primitives created: 1
+13:04:35 | INFO: Finished glTF 2.0 export in 0.01713728904724121 s
+
+Info: Saved as "bridge.blend"
+Info: Cena exportada. Use Reimportar no editor da engine.
+
+Blender quit

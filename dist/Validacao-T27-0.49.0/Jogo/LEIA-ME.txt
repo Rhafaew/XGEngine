@@ -1,0 +1,9 @@
+Exploração — demonstração integrada - 0.46.1
+
+Abra Jogar.exe. Mantenha game.json e Data junto do executavel.
+WASD mover, Shift correr, Ctrl agachar, Espaco pular, C camera, E interagir, F6 eventos, Tab inventario, Esc ou F8 partidas.
+Setas e Enter navegam no menu e movem itens no inventario; mouse tambem funciona.
+Novo jogo nao apaga partidas. Salvar atualiza a ativa; Salvar como cria outra.
+Carregar permite selecionar e excluir (Delete, com confirmacao).
+Fechar nao salva automaticamente.
+Saves: %LOCALAPPDATA%/FirstEngine/Games/demo-engine-pre-e-20261119/Saves

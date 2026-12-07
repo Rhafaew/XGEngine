@@ -1,0 +1,7 @@
+{
+  "type": "first-engine-project",
+  "version": 1,
+  "title": "Margens e agua T17",
+  "game_version": "0.38.0",
+  "start_scene": "Margens.scene.json"
+}

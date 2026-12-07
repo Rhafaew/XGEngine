@@ -1,0 +1,24 @@
+{
+  "assets": [],
+  "background": [
+    158,
+    187,
+    202
+  ],
+  "blender_file": "",
+  "deleted": [],
+  "name": "Cena sem titulo",
+  "objects": [],
+  "source": "",
+  "spawn": [
+    0.0,
+    0.0,
+    4.0
+  ],
+  "sun": [
+    0.4000000059604645,
+    1.0,
+    0.30000001192092896
+  ],
+  "version": 1
+}

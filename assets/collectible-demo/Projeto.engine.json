@@ -1,0 +1,7 @@
+{
+  "type": "first-engine-project",
+  "version": 1,
+  "title": "Coleta e inventario T21",
+  "game_version": "0.43.0",
+  "start_scene": "Scenes/Praia.scene.json"
+}

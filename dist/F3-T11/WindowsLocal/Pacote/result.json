@@ -1,0 +1,19 @@
+﻿{
+    "type":  "first-engine-package-check",
+    "version":  1,
+    "passed":  true,
+    "package":  "C:\\Users\\rhafa\\AppData\\Local\\Temp\\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\\Jogo",
+    "utc":  "2026-11-23T03:19:56.8314658Z",
+    "os":  "Microsoft Windows NT 10.0.26300.0",
+    "machine":  "RHAFAEW",
+    "architecture":  "AMD64",
+    "frames":  240,
+    "scope":  "Local package smoke; not proof of a clean Windows installation or human acceptance.",
+    "error":  "",
+    "engine":  "0.50.0",
+    "renderer":  [
+                     "INFO:     \u003e Vendor:   NVIDIA Corporation",
+                     "INFO:     \u003e Renderer: NVIDIA GeForce RTX 5060/PCIe/SSE2",
+                     "INFO:     \u003e Version:  3.3.0 NVIDIA 617.14"
+                 ]
+}

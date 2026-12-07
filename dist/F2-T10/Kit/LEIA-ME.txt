@@ -1,0 +1,7 @@
+Fase 2 — Validação de exploração
+
+Extraia a pasta inteira em um segundo Windows x64. Execute Validar.cmd. Ao terminar, o verificador indica a pasta do relatório. Guarde result.json, game.png e o CSV. Registre a versão do Windows e se havia ferramentas de desenvolvimento instaladas.
+
+Abra Jogo/Jogar.exe e escolha Continuar. Na Praia, pressione F para coletar o item e F novamente para atravessar o portal. Na Floresta, recolha o segundo item. Tab abre a bolsa. Use o menu de pausa para salvar em outro slot. Feche, abra novamente e carregue esse slot. Confira a cena, a bolsa, a posição e a câmera.
+
+Use C para observar o personagem em terceira pessoa. Caminhe, corra em curva, pule e agache. Observe o apoio dos pés, a aterrissagem e a resposta dos passos. Compare o volume dos passos com o som ambiente e confirme se o aviso no canto inferior direito está legível. Anote o local, a ação e o que percebeu.

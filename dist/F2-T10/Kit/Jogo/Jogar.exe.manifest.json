@@ -1,0 +1,19 @@
+{
+  "configuration": "Release",
+  "engine_version": "0.50.0",
+  "licenses": {
+    "Demo-audio.md": "98e48f62e39a4de7abd61b38c61a84411f48de3145509a0af9e17c393121f152",
+    "Jolt-MIT.txt": "800abe35d64ad9defd636ff1ee8c961e06f0ebca3ef8d10083e8aa0e8ef86ac3",
+    "Mixamo-personagem.md": "0762bbd6b4c739e31491b03ecb99b14f7d88ed6ce27f882d6f86c1f2aff50896",
+    "json-MIT.txt": "d64d1b4d948aa7751cfb613c02dc246aab7b358d760053e6580f01affe946906",
+    "miniaudio.txt": "320488f92cb0b2d098ad240095100583e7a8718deae03f81030c77a8ce7f7053",
+    "raylib.txt": "882a5a819cf562aa3583aae3af3f2211dda15c63de9fc8cc4b399a2f9e78d799"
+  },
+  "progress_max": 1,
+  "project_max": 2,
+  "scene_max": 17,
+  "scene_min": 1,
+  "sha256": "cfa9e004485222b110330ab7bee92e3722fdc2c7522bec3556634e06868b9385",
+  "type": "first-engine-runtime",
+  "version": 1
+}

@@ -1,0 +1,8 @@
+{
+  "type": "first-engine-project",
+  "version": 2,
+  "title": "Interface de exploracao T23",
+  "game_version": "0.45.0",
+  "start_scene": "Scenes/Praia.scene.json",
+  "project_id": "demo-interface-t23-20261119"
+}

@@ -1,0 +1,308 @@
+INFO: Initializing raylib 6.2
+INFO: Platform backend: DESKTOP (GLFW)
+INFO: Supported raylib modules:
+INFO:     > rcore:..... loaded (mandatory)
+INFO:     > rlgl:...... loaded (mandatory)
+INFO:     > rshapes:... loaded (optional)
+INFO:     > rtextures:. loaded (optional)
+INFO:     > rtext:..... loaded (optional)
+INFO:     > rmodels:... loaded (optional)
+INFO:     > raudio:.... loaded (optional)
+INFO: DISPLAY: Device initialized successfully 
+INFO:     > Display size: 2560 x 1080
+INFO:     > Screen size:  1100 x 700
+INFO:     > Render size:  1100 x 700
+INFO:     > Viewport offsets: 0, 0
+INFO: GLAD: OpenGL extensions loaded successfully
+INFO: GL: Supported extensions count: 404
+INFO: GL: OpenGL device information:
+INFO:     > Vendor:   NVIDIA Corporation
+INFO:     > Renderer: NVIDIA GeForce RTX 5060/PCIe/SSE2
+INFO:     > Version:  3.3.0 NVIDIA 617.14
+INFO:     > GLSL:     3.30 NVIDIA via Cg compiler
+INFO: GL: VAO extension detected, VAO functions loaded successfully
+INFO: GL: NPOT textures extension detected, full NPOT textures supported
+INFO: GL: DXT compressed textures supported
+INFO: GL: ETC2/EAC compressed textures supported
+INFO: PLATFORM: DESKTOP (GLFW - Win32): Initialized successfully
+INFO: TEXTURE: [ID 1] Texture loaded successfully (1x1 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 1] Default texture loaded successfully
+INFO: SHADER: [ID 1] Vertex shader compiled successfully
+INFO: SHADER: [ID 2] Fragment shader compiled successfully
+INFO: SHADER: [ID 3] Program shader loaded successfully
+INFO: SHADER: [ID 3] Default shader loaded successfully
+INFO: RLGL: Render batch vertex buffers loaded successfully in RAM (CPU)
+INFO: RLGL: Render batch vertex buffers loaded successfully in VRAM (GPU)
+INFO: RLGL: Default OpenGL state initialized successfully
+INFO: TEXTURE: [ID 2] Texture loaded successfully (128x128 | GRAY_ALPHA | 1 mipmaps)
+INFO: FONT: Default font loaded successfully (224 glyphs)
+INFO: SYSTEM: Working Directory: D:\DEV\GAME\dist\F3-T11\WindowsLocal
+INFO: SHADER: [ID 4] Vertex shader compiled successfully
+INFO: SHADER: [ID 5] Fragment shader compiled successfully
+INFO: SHADER: [ID 6] Program shader loaded successfully
+INFO: SHADER: [ID 4] Vertex shader compiled successfully
+INFO: SHADER: [ID 5] Fragment shader compiled successfully
+INFO: SHADER: [ID 7] Program shader loaded successfully
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Jogo\Data\Resources\a145b56b9f8b3ac1d142ef26557acfa0.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 1
+INFO:     > Materials count: 1 (+1 default)
+INFO: VAO: [ID 2] Mesh uploaded successfully to VRAM (GPU)
+INFO: IMAGE: Data loaded successfully (1536x1024 | R8G8B8 | 1 mipmaps)
+INFO: TEXTURE: [ID 3] Texture loaded successfully (1536x1024 | R8G8B8 | 1 mipmaps)
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Jogo\Data\Resources\4dc8c7e8e7e5258461442a3ad0b8de76.character.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 2
+INFO:     > Materials count: 2 (+1 default)
+INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
+INFO: VAO: [ID 4] Mesh uploaded successfully to VRAM (GPU)
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Jogo\Data\Resources\4dc8c7e8e7e5258461442a3ad0b8de76.character.glb] Loaded animation: Idle | Frames: 527 | Duration: 8.766666s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Jogo\Data\Resources\4dc8c7e8e7e5258461442a3ad0b8de76.character.glb] Loaded animation: Walk | Frames: 63 | Duration: 1.033333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Jogo\Data\Resources\4dc8c7e8e7e5258461442a3ad0b8de76.character.glb] Loaded animation: Run | Frames: 44 | Duration: 0.716667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Jogo\Data\Resources\4dc8c7e8e7e5258461442a3ad0b8de76.character.glb] Loaded animation: Jump | Frames: 131 | Duration: 2.166667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Jogo\Data\Resources\4dc8c7e8e7e5258461442a3ad0b8de76.character.glb] Loaded animation: CrouchIdle | Frames: 401 | Duration: 6.666667s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Jogo\Data\Resources\4dc8c7e8e7e5258461442a3ad0b8de76.character.glb] Loaded animation: CrouchDown | Frames: 39 | Duration: 0.633333s
+INFO: MODEL: [C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Jogo\Data\Resources\4dc8c7e8e7e5258461442a3ad0b8de76.character.glb] Loaded animation: CrouchUp | Frames: 155 | Duration: 2.566667s
+INFO: AUDIO: Device initialized successfully
+INFO:     > Backend:       miniaudio | WASAPI
+INFO:     > Format:        32-bit IEEE Floating Point -> 32-bit IEEE Floating Point
+INFO:     > Channels:      2 -> 2
+INFO:     > Sample rate:   48000 -> 48000
+INFO:     > Periods size:  1440
+INFO: STREAM: Initialized successfully (48000 Hz, 32 bit, Stereo)
+INFO: TEXTURE: Depth texture loaded successfully
+INFO: VAO: [ID 5] Mesh uploaded successfully to VRAM (GPU)
+INFO: SHADER: [ID 4] Vertex shader compiled successfully
+INFO: SHADER: [ID 5] Fragment shader compiled successfully
+INFO: SHADER: [ID 8] Program shader loaded successfully
+INFO: TEXTURE: [ID 5] Texture loaded successfully (9x9 | R32 | 1 mipmaps)
+WARNING: FONT: Requested codepoints glyphs found: [191/224]
+INFO: TEXTURE: [ID 6] Texture loaded successfully (1024x512 | GRAY_ALPHA | 1 mipmaps)
+INFO: FONT: Data loaded successfully (48 pixel size | 191 glyphs)
+WARNING: FONT: Requested codepoints glyphs found: [191/224]
+INFO: TEXTURE: [ID 7] Texture loaded successfully (1024x1024 | GRAY_ALPHA | 1 mipmaps)
+INFO: FONT: Data loaded successfully (64 pixel size | 191 glyphs)
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 2 | Event parameters: 264, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 1 | Event parameters: 264, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 2 | Event parameters: 264, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 1 | Event parameters: 264, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 2 | Event parameters: 264, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 1 | Event parameters: 264, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 2 | Event parameters: 264, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 1 | Event parameters: 264, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 2 | Event parameters: 257, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 1 | Event parameters: 257, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 2 | Event parameters: 264, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 1 | Event parameters: 264, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 2 | Event parameters: 257, 0, 0
+INFO: SHADER: [ID 4] Vertex shader compiled successfully
+INFO: SHADER: [ID 5] Fragment shader compiled successfully
+INFO: SHADER: [ID 9] Program shader loaded successfully
+INFO: SHADER: [ID 4] Vertex shader compiled successfully
+INFO: SHADER: [ID 5] Fragment shader compiled successfully
+INFO: SHADER: [ID 10] Program shader loaded successfully
+INFO: MODEL: [c:\users\rhafa\appdata\local\temp\f3-t11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\jogo\data\Resources\83e9d639a10cdec718eefa4de4c4e82f.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 1
+INFO:     > Materials count: 1 (+1 default)
+INFO: VAO: [ID 6] Mesh uploaded successfully to VRAM (GPU)
+INFO: IMAGE: Data loaded successfully (1536x1024 | R8G8B8 | 1 mipmaps)
+INFO: TEXTURE: [ID 8] Texture loaded successfully (1536x1024 | R8G8B8 | 1 mipmaps)
+INFO: MODEL: [c:\users\rhafa\appdata\local\temp\f3-t11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\jogo\data\Resources\eb9b0158166c0b4eadff08005b9545c4.character.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 2
+INFO:     > Materials count: 2 (+1 default)
+INFO: VAO: [ID 7] Mesh uploaded successfully to VRAM (GPU)
+INFO: VAO: [ID 8] Mesh uploaded successfully to VRAM (GPU)
+INFO: MODEL: [c:\users\rhafa\appdata\local\temp\f3-t11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\jogo\data\Resources\eb9b0158166c0b4eadff08005b9545c4.character.glb] Loaded animation: Idle | Frames: 527 | Duration: 8.766666s
+INFO: MODEL: [c:\users\rhafa\appdata\local\temp\f3-t11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\jogo\data\Resources\eb9b0158166c0b4eadff08005b9545c4.character.glb] Loaded animation: Walk | Frames: 63 | Duration: 1.033333s
+INFO: MODEL: [c:\users\rhafa\appdata\local\temp\f3-t11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\jogo\data\Resources\eb9b0158166c0b4eadff08005b9545c4.character.glb] Loaded animation: Run | Frames: 44 | Duration: 0.716667s
+INFO: MODEL: [c:\users\rhafa\appdata\local\temp\f3-t11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\jogo\data\Resources\eb9b0158166c0b4eadff08005b9545c4.character.glb] Loaded animation: Jump | Frames: 131 | Duration: 2.166667s
+INFO: MODEL: [c:\users\rhafa\appdata\local\temp\f3-t11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\jogo\data\Resources\eb9b0158166c0b4eadff08005b9545c4.character.glb] Loaded animation: CrouchIdle | Frames: 401 | Duration: 6.666667s
+INFO: MODEL: [c:\users\rhafa\appdata\local\temp\f3-t11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\jogo\data\Resources\eb9b0158166c0b4eadff08005b9545c4.character.glb] Loaded animation: CrouchDown | Frames: 39 | Duration: 0.633333s
+INFO: MODEL: [c:\users\rhafa\appdata\local\temp\f3-t11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\jogo\data\Resources\eb9b0158166c0b4eadff08005b9545c4.character.glb] Loaded animation: CrouchUp | Frames: 155 | Duration: 2.566667s
+INFO: STREAM: Unloaded audio stream data from RAM
+INFO: AUDIO: Device closed successfully
+INFO: VAO: [ID 3] Unloaded vertex array data from VRAM (GPU)
+INFO: VAO: [ID 4] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+INFO: AUDIO: Device initialized successfully
+INFO:     > Backend:       miniaudio | WASAPI
+INFO:     > Format:        32-bit IEEE Floating Point -> 32-bit IEEE Floating Point
+INFO:     > Channels:      2 -> 2
+INFO:     > Sample rate:   48000 -> 48000
+INFO:     > Periods size:  1440
+INFO: STREAM: Initialized successfully (48000 Hz, 32 bit, Stereo)
+INFO: TEXTURE: Depth texture loaded successfully
+INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
+INFO: SHADER: [ID 4] Vertex shader compiled successfully
+INFO: SHADER: [ID 5] Fragment shader compiled successfully
+INFO: SHADER: [ID 11] Program shader loaded successfully
+INFO: TEXTURE: [ID 10] Texture loaded successfully (9x9 | R32 | 1 mipmaps)
+WARNING: FONT: Requested codepoints glyphs found: [191/224]
+INFO: TEXTURE: [ID 11] Texture loaded successfully (1024x512 | GRAY_ALPHA | 1 mipmaps)
+INFO: FONT: Data loaded successfully (48 pixel size | 191 glyphs)
+WARNING: FONT: Requested codepoints glyphs found: [191/224]
+INFO: TEXTURE: [ID 12] Texture loaded successfully (1024x1024 | GRAY_ALPHA | 1 mipmaps)
+INFO: FONT: Data loaded successfully (64 pixel size | 191 glyphs)
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 1 | Event parameters: 257, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 2 | Event parameters: 70, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 1 | Event parameters: 70, 0, 0
+INFO: SHADER: [ID 4] Vertex shader compiled successfully
+INFO: SHADER: [ID 5] Fragment shader compiled successfully
+INFO: SHADER: [ID 12] Program shader loaded successfully
+INFO: SHADER: [ID 4] Vertex shader compiled successfully
+INFO: SHADER: [ID 5] Fragment shader compiled successfully
+INFO: SHADER: [ID 13] Program shader loaded successfully
+INFO: MODEL: [c:\users\rhafa\appdata\local\temp\f3-t11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\jogo\data\Resources\a145b56b9f8b3ac1d142ef26557acfa0.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 1
+INFO:     > Materials count: 1 (+1 default)
+INFO: VAO: [ID 4] Mesh uploaded successfully to VRAM (GPU)
+INFO: IMAGE: Data loaded successfully (1536x1024 | R8G8B8 | 1 mipmaps)
+INFO: TEXTURE: [ID 13] Texture loaded successfully (1536x1024 | R8G8B8 | 1 mipmaps)
+INFO: MODEL: [c:\users\rhafa\appdata\local\temp\f3-t11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\jogo\data\Resources\4dc8c7e8e7e5258461442a3ad0b8de76.character.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 2
+INFO:     > Materials count: 2 (+1 default)
+INFO: VAO: [ID 9] Mesh uploaded successfully to VRAM (GPU)
+INFO: VAO: [ID 10] Mesh uploaded successfully to VRAM (GPU)
+INFO: MODEL: [c:\users\rhafa\appdata\local\temp\f3-t11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\jogo\data\Resources\4dc8c7e8e7e5258461442a3ad0b8de76.character.glb] Loaded animation: Idle | Frames: 527 | Duration: 8.766666s
+INFO: MODEL: [c:\users\rhafa\appdata\local\temp\f3-t11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\jogo\data\Resources\4dc8c7e8e7e5258461442a3ad0b8de76.character.glb] Loaded animation: Walk | Frames: 63 | Duration: 1.033333s
+INFO: MODEL: [c:\users\rhafa\appdata\local\temp\f3-t11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\jogo\data\Resources\4dc8c7e8e7e5258461442a3ad0b8de76.character.glb] Loaded animation: Run | Frames: 44 | Duration: 0.716667s
+INFO: MODEL: [c:\users\rhafa\appdata\local\temp\f3-t11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\jogo\data\Resources\4dc8c7e8e7e5258461442a3ad0b8de76.character.glb] Loaded animation: Jump | Frames: 131 | Duration: 2.166667s
+INFO: MODEL: [c:\users\rhafa\appdata\local\temp\f3-t11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\jogo\data\Resources\4dc8c7e8e7e5258461442a3ad0b8de76.character.glb] Loaded animation: CrouchIdle | Frames: 401 | Duration: 6.666667s
+INFO: MODEL: [c:\users\rhafa\appdata\local\temp\f3-t11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\jogo\data\Resources\4dc8c7e8e7e5258461442a3ad0b8de76.character.glb] Loaded animation: CrouchDown | Frames: 39 | Duration: 0.633333s
+INFO: MODEL: [c:\users\rhafa\appdata\local\temp\f3-t11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\jogo\data\Resources\4dc8c7e8e7e5258461442a3ad0b8de76.character.glb] Loaded animation: CrouchUp | Frames: 155 | Duration: 2.566667s
+INFO: STREAM: Unloaded audio stream data from RAM
+INFO: AUDIO: Device closed successfully
+INFO: VAO: [ID 7] Unloaded vertex array data from VRAM (GPU)
+INFO: VAO: [ID 8] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+INFO: AUDIO: Device initialized successfully
+INFO:     > Backend:       miniaudio | WASAPI
+INFO:     > Format:        32-bit IEEE Floating Point -> 32-bit IEEE Floating Point
+INFO:     > Channels:      2 -> 2
+INFO:     > Sample rate:   48000 -> 48000
+INFO:     > Periods size:  1440
+INFO: STREAM: Initialized successfully (48000 Hz, 32 bit, Stereo)
+INFO: TEXTURE: [ID 8] Unloaded texture data from VRAM (GPU)
+INFO: VAO: [ID 6] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+INFO: FBO: [ID 2] Unloaded framebuffer from VRAM (GPU)
+INFO: SHADER: [ID 10] Unloaded shader program data from VRAM (GPU)
+INFO: SHADER: [ID 9] Unloaded shader program data from VRAM (GPU)
+INFO: TEXTURE: [ID 10] Unloaded texture data from VRAM (GPU)
+INFO: SHADER: [ID 11] Unloaded shader program data from VRAM (GPU)
+INFO: VAO: [ID 3] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+INFO: TEXTURE: Depth texture loaded successfully
+INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
+INFO: SHADER: [ID 4] Vertex shader compiled successfully
+INFO: SHADER: [ID 5] Fragment shader compiled successfully
+INFO: SHADER: [ID 9] Program shader loaded successfully
+INFO: TEXTURE: [ID 9] Texture loaded successfully (9x9 | R32 | 1 mipmaps)
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 2 | Event parameters: 70, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 1 | Event parameters: 70, 0, 0
+INFO: SHADER: [ID 4] Vertex shader compiled successfully
+INFO: SHADER: [ID 5] Fragment shader compiled successfully
+INFO: SHADER: [ID 10] Program shader loaded successfully
+INFO: SHADER: [ID 4] Vertex shader compiled successfully
+INFO: SHADER: [ID 5] Fragment shader compiled successfully
+INFO: SHADER: [ID 11] Program shader loaded successfully
+INFO: MODEL: [c:\users\rhafa\appdata\local\temp\f3-t11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\jogo\data\Resources\83e9d639a10cdec718eefa4de4c4e82f.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 1
+INFO:     > Materials count: 1 (+1 default)
+INFO: VAO: [ID 6] Mesh uploaded successfully to VRAM (GPU)
+INFO: IMAGE: Data loaded successfully (1536x1024 | R8G8B8 | 1 mipmaps)
+INFO: TEXTURE: [ID 10] Texture loaded successfully (1536x1024 | R8G8B8 | 1 mipmaps)
+INFO: MODEL: [c:\users\rhafa\appdata\local\temp\f3-t11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\jogo\data\Resources\eb9b0158166c0b4eadff08005b9545c4.character.glb] Model basic data (glb) loaded successfully
+INFO:     > Meshes count: 2
+INFO:     > Materials count: 2 (+1 default)
+INFO: VAO: [ID 7] Mesh uploaded successfully to VRAM (GPU)
+INFO: VAO: [ID 8] Mesh uploaded successfully to VRAM (GPU)
+INFO: MODEL: [c:\users\rhafa\appdata\local\temp\f3-t11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\jogo\data\Resources\eb9b0158166c0b4eadff08005b9545c4.character.glb] Loaded animation: Idle | Frames: 527 | Duration: 8.766666s
+INFO: MODEL: [c:\users\rhafa\appdata\local\temp\f3-t11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\jogo\data\Resources\eb9b0158166c0b4eadff08005b9545c4.character.glb] Loaded animation: Walk | Frames: 63 | Duration: 1.033333s
+INFO: MODEL: [c:\users\rhafa\appdata\local\temp\f3-t11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\jogo\data\Resources\eb9b0158166c0b4eadff08005b9545c4.character.glb] Loaded animation: Run | Frames: 44 | Duration: 0.716667s
+INFO: MODEL: [c:\users\rhafa\appdata\local\temp\f3-t11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\jogo\data\Resources\eb9b0158166c0b4eadff08005b9545c4.character.glb] Loaded animation: Jump | Frames: 131 | Duration: 2.166667s
+INFO: MODEL: [c:\users\rhafa\appdata\local\temp\f3-t11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\jogo\data\Resources\eb9b0158166c0b4eadff08005b9545c4.character.glb] Loaded animation: CrouchIdle | Frames: 401 | Duration: 6.666667s
+INFO: MODEL: [c:\users\rhafa\appdata\local\temp\f3-t11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\jogo\data\Resources\eb9b0158166c0b4eadff08005b9545c4.character.glb] Loaded animation: CrouchDown | Frames: 39 | Duration: 0.633333s
+INFO: MODEL: [c:\users\rhafa\appdata\local\temp\f3-t11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\jogo\data\Resources\eb9b0158166c0b4eadff08005b9545c4.character.glb] Loaded animation: CrouchUp | Frames: 155 | Duration: 2.566667s
+INFO: STREAM: Unloaded audio stream data from RAM
+INFO: AUDIO: Device closed successfully
+INFO: VAO: [ID 9] Unloaded vertex array data from VRAM (GPU)
+INFO: VAO: [ID 10] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+INFO: AUDIO: Device initialized successfully
+INFO:     > Backend:       miniaudio | WASAPI
+INFO:     > Format:        32-bit IEEE Floating Point -> 32-bit IEEE Floating Point
+INFO:     > Channels:      2 -> 2
+INFO:     > Sample rate:   48000 -> 48000
+INFO:     > Periods size:  1440
+INFO: STREAM: Initialized successfully (48000 Hz, 32 bit, Stereo)
+INFO: TEXTURE: [ID 13] Unloaded texture data from VRAM (GPU)
+INFO: VAO: [ID 4] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+INFO: FBO: [ID 2] Unloaded framebuffer from VRAM (GPU)
+INFO: SHADER: [ID 13] Unloaded shader program data from VRAM (GPU)
+INFO: SHADER: [ID 12] Unloaded shader program data from VRAM (GPU)
+INFO: TEXTURE: [ID 9] Unloaded texture data from VRAM (GPU)
+INFO: SHADER: [ID 9] Unloaded shader program data from VRAM (GPU)
+INFO: VAO: [ID 3] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+INFO: TEXTURE: Depth texture loaded successfully
+INFO: VAO: [ID 3] Mesh uploaded successfully to VRAM (GPU)
+INFO: SHADER: [ID 4] Vertex shader compiled successfully
+INFO: SHADER: [ID 5] Fragment shader compiled successfully
+INFO: SHADER: [ID 9] Program shader loaded successfully
+INFO: TEXTURE: [ID 9] Texture loaded successfully (9x9 | R32 | 1 mipmaps)
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 2 | Event parameters: 256, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 1 | Event parameters: 256, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 2 | Event parameters: 264, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 1 | Event parameters: 264, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 2 | Event parameters: 264, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 1 | Event parameters: 264, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 2 | Event parameters: 264, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 1 | Event parameters: 264, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 2 | Event parameters: 264, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 1 | Event parameters: 264, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 2 | Event parameters: 257, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 1 | Event parameters: 257, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 2 | Event parameters: 261, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 1 | Event parameters: 261, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 2 | Event parameters: 257, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 1 | Event parameters: 257, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 2 | Event parameters: 261, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 1 | Event parameters: 261, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 2 | Event parameters: 264, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 1 | Event parameters: 264, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 2 | Event parameters: 257, 0, 0
+INFO: AUTOMATION PLAY: Frame: 0 | Event type: 1 | Event parameters: 257, 0, 0
+[OK] T27 retomada entre processos: posicao, corpo, bolsa, visitas, luz e exclusao
+INFO: TEXTURE: [ID 6] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 7] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 10] Unloaded texture data from VRAM (GPU)
+INFO: VAO: [ID 6] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+INFO: FBO: [ID 2] Unloaded framebuffer from VRAM (GPU)
+INFO: SHADER: [ID 11] Unloaded shader program data from VRAM (GPU)
+INFO: SHADER: [ID 10] Unloaded shader program data from VRAM (GPU)
+INFO: TEXTURE: [ID 9] Unloaded texture data from VRAM (GPU)
+INFO: SHADER: [ID 9] Unloaded shader program data from VRAM (GPU)
+INFO: VAO: [ID 3] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+INFO: VAO: [ID 7] Unloaded vertex array data from VRAM (GPU)
+INFO: VAO: [ID 8] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+INFO: STREAM: Unloaded audio stream data from RAM
+INFO: AUDIO: Device closed successfully
+INFO: TEXTURE: [ID 11] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 12] Unloaded texture data from VRAM (GPU)
+INFO: TEXTURE: [ID 3] Unloaded texture data from VRAM (GPU)
+INFO: VAO: [ID 2] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+INFO: FBO: [ID 1] Unloaded framebuffer from VRAM (GPU)
+INFO: SHADER: [ID 7] Unloaded shader program data from VRAM (GPU)
+INFO: SHADER: [ID 6] Unloaded shader program data from VRAM (GPU)
+INFO: TEXTURE: [ID 5] Unloaded texture data from VRAM (GPU)
+INFO: SHADER: [ID 8] Unloaded shader program data from VRAM (GPU)
+INFO: VAO: [ID 5] Unloaded vertex array data from VRAM (GPU)
+INFO: MODEL: Unloaded model (and meshes) from RAM and VRAM
+INFO: TEXTURE: [ID 2] Unloaded texture data from VRAM (GPU)
+INFO: SHADER: [ID 3] Default shader unloaded successfully
+INFO: TEXTURE: [ID 1] Default texture unloaded successfully
+INFO: Window closed successfully

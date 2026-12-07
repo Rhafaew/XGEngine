@@ -1,0 +1,7 @@
+{
+  "type": "first-engine-project",
+  "version": 1,
+  "title": "Terreno editavel T16",
+  "game_version": "0.37.0",
+  "start_scene": "Terreno.scene.json"
+}

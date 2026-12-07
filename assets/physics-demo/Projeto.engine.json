@@ -1,0 +1,7 @@
+{
+  "type": "first-engine-project",
+  "version": 1,
+  "title": "Laboratorio de colisoes T14",
+  "game_version": "0.35.0",
+  "start_scene": "Colisoes.scene.json"
+}

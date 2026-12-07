@@ -1,0 +1,127 @@
+{
+  "sources": {
+    "fantozzi/Fantozzi-footsteps/flac/Fantozzi-SandL2.flac": "9bb57478cc96e1410cae27d926aa8d77d5f2d368d9776822f63cf0b37c6d2faf",
+    "fantozzi/Fantozzi-footsteps/flac/Fantozzi-StoneL2.flac": "dcbd6be44af4b3206daa36c5398035ca527bb057c51ce00482b9ca6356be2468",
+    "tinyworlds/wood02.ogg": "588bb121bd3db005b4c2a5b55c1cf39b8ec620f820c2123ac1f62748d132dac2",
+    "fantozzi/Fantozzi-footsteps/flac/Fantozzi-SandR1.flac": "3514d12f3369297233e915814364ed02902003d4103b010371c2ac15c2aa48fe",
+    "fantozzi/Fantozzi-footsteps/flac/Fantozzi-StoneR3.flac": "b98f2c4b932242739ce8687206f7eb3313ce30afd4af7b7e148507c5cbd26787",
+    "splash1_0.wav": "e45d466f7e63e5d566f8a822a7a1a3f7d5131319d17ca0436dcc615b251e9277",
+    "splash2_0.wav": "ad9472b711666de2d43c3b102d155a5d1118b1fcd0ecd29cb63177256ab63f31",
+    "park_birds.wav": "dc1a5ac34b89cab7f8f261b53a23da7c1c5e3cc895aae4cb6fb4a1a04001b2af",
+    "park_river.wav": "da0c0c9b1249a83a1611cc116d5737b0864a8db9f45f1ae8dcc079d0f7c0bbbf"
+  },
+  "outputs": {
+    "Grama.wav": {
+      "sha256": "09f888e706fcee954ea46ea957e37ab137e223cccf122c2a6174c996bb2c601e",
+      "seconds": 0.3143310657596372,
+      "sample_rate": 44100,
+      "channels": 1,
+      "rms": 0.0367825648809555,
+      "peak": 0.55,
+      "gain": 0.556506151042639,
+      "source": "fantozzi/Fantozzi-footsteps/flac/Fantozzi-SandL2.flac",
+      "trim_start_seconds": 0.00526077097505669
+    },
+    "Pedra.wav": {
+      "sha256": "1b29c528c1dcb18a1284c9185c91782d58a153da85532959e3075cbdef759183",
+      "seconds": 0.28,
+      "sample_rate": 44100,
+      "channels": 1,
+      "rms": 0.06271514919058142,
+      "peak": 0.55,
+      "gain": 0.550726110560629,
+      "source": "fantozzi/Fantozzi-footsteps/flac/Fantozzi-StoneL2.flac",
+      "trim_start_seconds": 0.004149659863945578
+    },
+    "Madeira.wav": {
+      "sha256": "b336309cd983c62bb4b4747864bb275f53d6082e70dc9995984b58f6269a932c",
+      "seconds": 0.21891156462585035,
+      "sample_rate": 44100,
+      "channels": 1,
+      "rms": 0.075,
+      "peak": 0.37874446474607226,
+      "gain": 7.729801310498446,
+      "source": "tinyworlds/wood02.ogg",
+      "trim_start_seconds": 0.02564625850340136
+    },
+    "Salto.wav": {
+      "sha256": "cc89b84fdf05f8e747d75a9c2b80385b29a103735a4bbd0513eac75e77b50d74",
+      "seconds": 0.23,
+      "sample_rate": 44100,
+      "channels": 1,
+      "rms": 0.041550420403078596,
+      "peak": 0.4,
+      "gain": 0.6568614551686641,
+      "source": "fantozzi/Fantozzi-footsteps/flac/Fantozzi-SandR1.flac",
+      "trim_start_seconds": 0.012471655328798186
+    },
+    "Pouso.wav": {
+      "sha256": "b2e0978bd64abd4be6dbbb68f50f2e7dc9cc0820a8d017ac27aeac1eadcf5bb4",
+      "seconds": 0.3986394557823129,
+      "sample_rate": 37485,
+      "channels": 1,
+      "rms": 0.06520522999089567,
+      "peak": 0.6,
+      "gain": 0.6286319909399101,
+      "source": "fantozzi/Fantozzi-footsteps/flac/Fantozzi-StoneR3.flac",
+      "trim_start_seconds": 0.003219954648526077
+    },
+    "PassoAgua.wav": {
+      "sha256": "c002af0603851598a62f3411bcda2d29e59ad9b54ff6b9c5c61d4ec91a254d19",
+      "seconds": 0.38,
+      "sample_rate": 44100,
+      "channels": 1,
+      "rms": 0.034578386268170454,
+      "peak": 0.49999999999999994,
+      "gain": 0.7143355517377985,
+      "source": "splash1_0.wav",
+      "trim_start_seconds": 0.552562358276644
+    },
+    "EntradaAgua.wav": {
+      "sha256": "2addf45644555012db2dfca76346a25c46e90f25a2ff67a680364c6eb8850b58",
+      "seconds": 0.9,
+      "sample_rate": 44100,
+      "channels": 1,
+      "rms": 0.018969803787456708,
+      "peak": 0.55,
+      "gain": 0.5795542149059557,
+      "source": "splash2_0.wav",
+      "trim_start_seconds": 0.6746485260770975
+    },
+    "Natacao.wav": {
+      "sha256": "647b72ac5e21c629a333a3c1bb61b604a64f75ed170d04f49d65e48ba6b9fa68",
+      "seconds": 0.6666666666666666,
+      "sample_rate": 39690,
+      "channels": 1,
+      "rms": 0.025921329633185008,
+      "peak": 0.45,
+      "gain": 0.6429021038581745,
+      "source": "splash1_0.wav",
+      "trim_start_seconds": 0.552562358276644
+    },
+    "Passaros.wav": {
+      "sha256": "683232749c8a14b80a68ca2ec9a77116e33148c64762ef23d4fb5622d8f8b2ed",
+      "seconds": 28.5,
+      "sample_rate": 48000,
+      "channels": 2,
+      "rms": 0.05240684500886777,
+      "peak": 0.45,
+      "gain": 14.242853814337078,
+      "source": "park_birds.wav",
+      "excerpt_start": 45,
+      "crossfade": 1.5
+    },
+    "Agua.wav": {
+      "sha256": "07bc0423b2cb1f9e4ea124aa5f6523c0bf709b2f4a5411a3f8a3d879d511f765",
+      "seconds": 28.5,
+      "sample_rate": 48000,
+      "channels": 2,
+      "rms": 0.055,
+      "peak": 0.4028518530041081,
+      "gain": 7.630524643327891,
+      "source": "park_river.wav",
+      "excerpt_start": 60,
+      "crossfade": 1.5
+    }
+  }
+}

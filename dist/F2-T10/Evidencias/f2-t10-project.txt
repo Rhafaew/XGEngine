@@ -1,0 +1,24 @@
+FIRST ENGINE 0.50.0 - VERIFICACAO DE PROJETO
+D:\DEV\GAME\dist\F2-T10\Projeto\Projeto.engine.json
+2 cenas | 0 prefabs | 13 recursos distintos
+0 erros | 0 avisos
+
+INFO [formato-projeto] dist/F2-T10/Projeto/Projeto.engine.json
+Projeto v2; leitura v1-v2. Identidade: 4819641e4edac8e92749e6fc5859c962
+
+INFO [formato-cena] D:\DEV\GAME\dist\F2-T10\Projeto\Scenes\Floresta.scene.json
+Lido v16; gravador atual gera v16 conforme os componentes.
+
+INFO [formato-cena] D:\DEV\GAME\dist\F2-T10\Projeto\Scenes\Inicial.scene.json
+Lido v16; gravador atual gera v16 conforme os componentes.
+
+INFO [cenas-jogaveis] D:\DEV\GAME\dist\F2-T10\Projeto\Scenes\Inicial.scene.json
+2 cenas alcancaveis a partir da inicial.
+
+INFO [runtime] 
+Contrato do runtime nao solicitado nesta verificacao de dados.
+
+INFO [creditos] D:\DEV\GAME\dist\F2-T10\Projeto
+Licencas do runtime nao cobrem automaticamente os modelos/texturas/sons do autor. Preserve os creditos e licencas desses recursos; esta verificacao nao comprova seus direitos de uso.
+
+Verificacao CPU, em disco. Nao substitui validacao grafica, teste do jogo ou conferenca humana das licencas de recursos externos. Nenhum arquivo do projeto foi alterado.

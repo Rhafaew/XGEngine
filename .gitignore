@@ -1,0 +1,15 @@
+/build/
+/.tools/
+/.cache/
+/.vs/
+/CMakeUserPresets.json
+*.user
+/Jogar.exe
+
+/Editor.exe
+*.blend1
+/scripts/blender_addon/__pycache__/
+
+/tools/runtime/
+/Projetos/
+/Exports/

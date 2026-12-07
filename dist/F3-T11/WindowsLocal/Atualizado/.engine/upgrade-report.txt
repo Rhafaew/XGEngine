@@ -1,0 +1,4 @@
+Atualizado com First Engine 0.50.0
+Origem: C:\Users\rhafa\AppData\Local\Temp\F3-T11 verificado 999e3d8e-0679-4e5e-b7cc-fa73c07ccd42\Projeto
+Identidade preservada: b8292400b207eeedcbe5b5e10718c0c8
+Projeto original nao foi alterado. Caches/recuperacoes nao copiados.

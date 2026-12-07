@@ -1,0 +1,850 @@
+{
+  "version": 16,
+  "sun": [
+    0.4,
+    1,
+    0.3
+  ],
+  "background": [
+    150,
+    188,
+    206
+  ],
+  "lighting": {
+    "sun_enabled": true,
+    "sun_color": [
+      255,
+      255,
+      255
+    ],
+    "sun_intensity": 0.55,
+    "ambient_color": [
+      180,
+      200,
+      230
+    ],
+    "ambient_intensity": 0.35,
+    "shadow_quality": 2,
+    "shadow_distance": 40,
+    "shadow_bias": 0.0005,
+    "shadow_normal_bias": 0.02,
+    "shadow_strength": 0.85
+  },
+  "character": {
+    "model": "../Resources/Manequim.character.glb",
+    "height": 1.8,
+    "yaw": 0,
+    "ground_offset": 0,
+    "transition": 0.18,
+    "walk_speed": 1.8,
+    "run_speed": 4.8,
+    "foot_ik": true,
+    "jump_takeoff": 0.15,
+    "jump_apex": 0.5,
+    "jump_landing": 0.9,
+    "states": [
+      {
+        "clip": "Idle",
+        "rate": 1
+      },
+      {
+        "clip": "Walk",
+        "rate": 1
+      },
+      {
+        "clip": "Run",
+        "rate": 1
+      },
+      {
+        "clip": "Jump",
+        "rate": 1
+      },
+      {
+        "clip": "CrouchIdle",
+        "rate": 1
+      },
+      {
+        "clip": "Walk",
+        "rate": 1
+      }
+    ]
+  },
+  "water": {
+    "enabled": true,
+    "level": -0.12,
+    "center": [
+      9,
+      -5
+    ],
+    "size": [
+      4,
+      12
+    ],
+    "float_depth": 1.08,
+    "wade_speed": 2.5,
+    "swim_speed": 2.2,
+    "fast_swim_speed": 3.2,
+    "shallow": [
+      69,
+      147,
+      136
+    ],
+    "deep": [
+      22,
+      76,
+      97
+    ],
+    "opacity": 0.82,
+    "waves": 1,
+    "wave_speed": 1,
+    "foam": 0.6
+  },
+  "name": "Percurso de locomoção",
+  "spawn": [
+    0,
+    0.03,
+    5
+  ],
+  "assets": [
+    {
+      "id": "box",
+      "file": "../Resources/Box.glb",
+      "min": [
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "max": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "pista",
+      "name": "Pista seca",
+      "local": true,
+      "components": {
+        "transform": {
+          "position": [
+            -3,
+            -0.25,
+            -2
+          ],
+          "rotation": [
+            0.0,
+            0,
+            0,
+            1.0
+          ],
+          "scale": [
+            18,
+            0.5,
+            20
+          ]
+        },
+        "model": {
+          "asset": "box",
+          "enabled": true,
+          "materials": [
+            {
+              "slot": 0,
+              "material": "piso",
+              "override": null
+            }
+          ]
+        },
+        "box_collider": {
+          "enabled": true,
+          "shape": "oriented_box",
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "entrada",
+      "name": "Acesso à margem",
+      "local": true,
+      "components": {
+        "transform": {
+          "position": [
+            8,
+            -0.25,
+            5
+          ],
+          "rotation": [
+            0.0,
+            0,
+            0,
+            1.0
+          ],
+          "scale": [
+            4,
+            0.5,
+            10
+          ]
+        },
+        "model": {
+          "asset": "box",
+          "enabled": true,
+          "materials": [
+            {
+              "slot": 0,
+              "material": "piso",
+              "override": null
+            }
+          ]
+        },
+        "box_collider": {
+          "enabled": true,
+          "shape": "oriented_box",
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "degrau",
+      "name": "Degrau de 50 cm",
+      "local": true,
+      "components": {
+        "transform": {
+          "position": [
+            0,
+            0.25,
+            0
+          ],
+          "rotation": [
+            0.0,
+            0,
+            0,
+            1.0
+          ],
+          "scale": [
+            3,
+            0.5,
+            3
+          ]
+        },
+        "model": {
+          "asset": "box",
+          "enabled": true,
+          "materials": [
+            {
+              "slot": 0,
+              "material": "verde",
+              "override": null
+            }
+          ]
+        },
+        "box_collider": {
+          "enabled": true,
+          "shape": "oriented_box",
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "bloco",
+      "name": "Bloco de 1,25 m",
+      "local": true,
+      "components": {
+        "transform": {
+          "position": [
+            -4,
+            0.625,
+            0
+          ],
+          "rotation": [
+            0.0,
+            0,
+            0,
+            1.0
+          ],
+          "scale": [
+            3,
+            1.25,
+            3
+          ]
+        },
+        "model": {
+          "asset": "box",
+          "enabled": true,
+          "materials": [
+            {
+              "slot": 0,
+              "material": "ocre",
+              "override": null
+            }
+          ]
+        },
+        "box_collider": {
+          "enabled": true,
+          "shape": "oriented_box",
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "teto",
+      "name": "Túnel de 1,45 m",
+      "local": true,
+      "components": {
+        "transform": {
+          "position": [
+            4,
+            1.6,
+            0
+          ],
+          "rotation": [
+            0.0,
+            0,
+            0,
+            1.0
+          ],
+          "scale": [
+            2,
+            0.3,
+            3
+          ]
+        },
+        "model": {
+          "asset": "box",
+          "enabled": true,
+          "materials": [
+            {
+              "slot": 0,
+              "material": "azul",
+              "override": null
+            }
+          ]
+        },
+        "box_collider": {
+          "enabled": true,
+          "shape": "oriented_box",
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "rampa",
+      "name": "Rampa lateral",
+      "local": true,
+      "components": {
+        "transform": {
+          "position": [
+            -8,
+            0.77,
+            -2
+          ],
+          "rotation": [
+            0.15643446504023087,
+            0,
+            0,
+            0.9876883405951378
+          ],
+          "scale": [
+            3,
+            0.25,
+            6
+          ]
+        },
+        "model": {
+          "asset": "box",
+          "enabled": true,
+          "materials": [
+            {
+              "slot": 0,
+              "material": "rampa",
+              "override": null
+            }
+          ]
+        },
+        "box_collider": {
+          "enabled": true,
+          "shape": "oriented_box",
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "margem",
+      "name": "Margem inclinada",
+      "local": true,
+      "components": {
+        "transform": {
+          "position": [
+            9,
+            -1.09,
+            -3
+          ],
+          "rotation": [
+            -0.17364817766693033,
+            0,
+            0,
+            0.984807753012208
+          ],
+          "scale": [
+            4,
+            0.25,
+            6.5
+          ]
+        },
+        "model": {
+          "asset": "box",
+          "enabled": true,
+          "materials": [
+            {
+              "slot": 0,
+              "material": "areia",
+              "override": null
+            }
+          ]
+        },
+        "box_collider": {
+          "enabled": true,
+          "shape": "oriented_box",
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "fundo",
+      "name": "Fundo da piscina",
+      "local": true,
+      "components": {
+        "transform": {
+          "position": [
+            9,
+            -2.35,
+            -8
+          ],
+          "rotation": [
+            0.0,
+            0,
+            0,
+            1.0
+          ],
+          "scale": [
+            4,
+            0.5,
+            5
+          ]
+        },
+        "model": {
+          "asset": "box",
+          "enabled": true,
+          "materials": [
+            {
+              "slot": 0,
+              "material": "areia",
+              "override": null
+            }
+          ]
+        },
+        "box_collider": {
+          "enabled": true,
+          "shape": "oriented_box",
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "parede-camera",
+      "name": "Parede para testar a câmera",
+      "local": true,
+      "components": {
+        "transform": {
+          "position": [
+            0,
+            1.5,
+            6
+          ],
+          "rotation": [
+            0.0,
+            0,
+            0,
+            1.0
+          ],
+          "scale": [
+            3,
+            3,
+            0.25
+          ]
+        },
+        "model": {
+          "asset": "box",
+          "enabled": true,
+          "materials": [
+            {
+              "slot": 0,
+              "material": "azul",
+              "override": null
+            }
+          ]
+        },
+        "box_collider": {
+          "enabled": true,
+          "shape": "oriented_box",
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    }
+  ],
+  "materials": [
+    {
+      "id": "piso",
+      "name": "Piso",
+      "values": {
+        "color": [
+          150,
+          146,
+          136,
+          255
+        ],
+        "texture": "",
+        "tiling": [
+          1,
+          1
+        ],
+        "roughness": 0.85,
+        "metallic": 0
+      }
+    },
+    {
+      "id": "areia",
+      "name": "Margem",
+      "values": {
+        "color": [
+          198,
+          170,
+          115,
+          255
+        ],
+        "texture": "",
+        "tiling": [
+          1,
+          1
+        ],
+        "roughness": 0.85,
+        "metallic": 0
+      }
+    },
+    {
+      "id": "verde",
+      "name": "Degrau",
+      "values": {
+        "color": [
+          102,
+          166,
+          116,
+          255
+        ],
+        "texture": "",
+        "tiling": [
+          1,
+          1
+        ],
+        "roughness": 0.85,
+        "metallic": 0
+      }
+    },
+    {
+      "id": "ocre",
+      "name": "Salto",
+      "values": {
+        "color": [
+          210,
+          149,
+          85,
+          255
+        ],
+        "texture": "",
+        "tiling": [
+          1,
+          1
+        ],
+        "roughness": 0.85,
+        "metallic": 0
+      }
+    },
+    {
+      "id": "azul",
+      "name": "Túnel",
+      "values": {
+        "color": [
+          121,
+          156,
+          187,
+          255
+        ],
+        "texture": "",
+        "tiling": [
+          1,
+          1
+        ],
+        "roughness": 0.85,
+        "metallic": 0
+      }
+    },
+    {
+      "id": "rampa",
+      "name": "Rampa",
+      "values": {
+        "color": [
+          167,
+          141,
+          179,
+          255
+        ],
+        "texture": "",
+        "tiling": [
+          1,
+          1
+        ],
+        "roughness": 0.85,
+        "metallic": 0
+      }
+    }
+  ],
+  "interface": {
+    "scale": 1,
+    "text": [
+      239,
+      238,
+      226,
+      255
+    ],
+    "muted": [
+      172,
+      196,
+      193,
+      255
+    ],
+    "accent": [
+      123,
+      202,
+      214,
+      255
+    ],
+    "panel": [
+      20,
+      38,
+      43,
+      240
+    ],
+    "overlay": [
+      9,
+      18,
+      22,
+      190
+    ],
+    "menu_title": "Pausa da exploração",
+    "inventory_title": "Bolsa do explorador",
+    "crosshair": true,
+    "interaction": true,
+    "notifications": true,
+    "water": true,
+    "menu": [
+      {
+        "action": 0,
+        "label": "Voltar à exploração"
+      },
+      {
+        "action": 1,
+        "label": "Iniciar nova viagem"
+      },
+      {
+        "action": 2,
+        "label": "Salvar viagem"
+      },
+      {
+        "action": 3,
+        "label": "Guardar outra cópia"
+      },
+      {
+        "action": 4,
+        "label": "Retomar viagem salva"
+      },
+      {
+        "action": 5,
+        "label": "Sair do jogo"
+      }
+    ],
+    "hud": [
+      {
+        "id": "area",
+        "text": "{scene}",
+        "kind": 0,
+        "anchor": 0,
+        "offset": [
+          32,
+          25
+        ],
+        "size": [
+          400,
+          30
+        ],
+        "font_size": 24,
+        "color": [
+          239,
+          238,
+          226,
+          255
+        ],
+        "visible": true
+      },
+      {
+        "id": "atalhos",
+        "text": "Rampa | Salto | Degrau | Túnel | Água",
+        "kind": 0,
+        "anchor": 6,
+        "offset": [
+          20,
+          -50
+        ],
+        "size": [
+          650,
+          24
+        ],
+        "font_size": 15,
+        "color": [
+          123,
+          202,
+          214,
+          255
+        ],
+        "visible": true
+      }
+    ]
+  },
+  "audio": {
+    "master": 0.65,
+    "terrain_surface": 0,
+    "cues": [
+      {
+        "file": "../Resources/Sounds/Grama.wav",
+        "volume": 0.3
+      },
+      {
+        "file": "../Resources/Sounds/Pedra.wav",
+        "volume": 0.25
+      },
+      {
+        "file": "../Resources/Sounds/Madeira.wav",
+        "volume": 0.25
+      },
+      {
+        "file": "../Resources/Sounds/PassoAgua.wav",
+        "volume": 0.25
+      },
+      {
+        "file": "../Resources/Sounds/Salto.wav",
+        "volume": 0.12
+      },
+      {
+        "file": "../Resources/Sounds/Pouso.wav",
+        "volume": 0.35
+      },
+      {
+        "file": "../Resources/Sounds/EntradaAgua.wav",
+        "volume": 0.25
+      },
+      {
+        "file": "../Resources/Sounds/Natacao.wav",
+        "volume": 0.2
+      }
+    ]
+  }
+}

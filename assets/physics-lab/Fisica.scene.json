@@ -1,0 +1,801 @@
+{
+  "version": 9,
+  "name": "Laboratorio de fisica T15",
+  "spawn": [
+    0,
+    0,
+    6
+  ],
+  "sun": [
+    0.4,
+    1,
+    0.3
+  ],
+  "background": [
+    158,
+    187,
+    202
+  ],
+  "assets": [
+    {
+      "id": "neutro",
+      "file": "Resources/neutro.glb",
+      "min": [
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "max": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "leve",
+      "file": "Resources/leve.glb",
+      "min": [
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "max": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "pesado",
+      "file": "Resources/pesado.glb",
+      "min": [
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "max": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "quique",
+      "file": "Resources/quique.glb",
+      "min": [
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "max": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "filtro",
+      "file": "Resources/filtro.glb",
+      "min": [
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "max": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "floor",
+      "name": "Piso estatico",
+      "components": {
+        "transform": {
+          "position": [
+            0,
+            -0.5,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            30,
+            1,
+            28
+          ]
+        },
+        "model": {
+          "asset": "neutro",
+          "enabled": true
+        },
+        "box_collider": {
+          "enabled": true,
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "shape": "oriented_box",
+          "sensor": false,
+          "layer": 0,
+          "mask": 255
+        }
+      }
+    },
+    {
+      "id": "light",
+      "name": "Caixa leve - 2 kg",
+      "components": {
+        "transform": {
+          "position": [
+            -2,
+            3.5,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "model": {
+          "asset": "leve",
+          "enabled": true
+        },
+        "box_collider": {
+          "enabled": true,
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "shape": "oriented_box",
+          "sensor": false,
+          "layer": 1,
+          "mask": 255
+        },
+        "rigid_body": {
+          "enabled": true,
+          "lock_rotation": false,
+          "mass": 2,
+          "gravity_scale": 1,
+          "friction": 0.6,
+          "restitution": 0,
+          "linear_damping": 0.05,
+          "angular_damping": 0.05,
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "heavy",
+      "name": "Caixa pesada - 80 kg",
+      "components": {
+        "transform": {
+          "position": [
+            2,
+            0.5,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "model": {
+          "asset": "pesado",
+          "enabled": true
+        },
+        "box_collider": {
+          "enabled": true,
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "shape": "oriented_box",
+          "sensor": false,
+          "layer": 1,
+          "mask": 255
+        },
+        "rigid_body": {
+          "enabled": true,
+          "lock_rotation": false,
+          "mass": 80,
+          "gravity_scale": 1,
+          "friction": 0.6,
+          "restitution": 0,
+          "linear_damping": 0.05,
+          "angular_damping": 0.05,
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "bounce",
+      "name": "Caixa com quique",
+      "components": {
+        "transform": {
+          "position": [
+            -6,
+            4,
+            3
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "model": {
+          "asset": "quique",
+          "enabled": true
+        },
+        "box_collider": {
+          "enabled": true,
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "shape": "oriented_box",
+          "sensor": false,
+          "layer": 1,
+          "mask": 255
+        },
+        "rigid_body": {
+          "enabled": true,
+          "lock_rotation": false,
+          "mass": 1,
+          "gravity_scale": 1,
+          "friction": 0.6,
+          "restitution": 0.8,
+          "linear_damping": 0.05,
+          "angular_damping": 0.05,
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "ghost",
+      "name": "Camada 4 - atravessa jogador",
+      "components": {
+        "transform": {
+          "position": [
+            4,
+            2,
+            3
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "model": {
+          "asset": "filtro",
+          "enabled": true
+        },
+        "box_collider": {
+          "enabled": true,
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "shape": "oriented_box",
+          "sensor": false,
+          "layer": 4,
+          "mask": 3
+        },
+        "rigid_body": {
+          "enabled": true,
+          "lock_rotation": false,
+          "mass": 2,
+          "gravity_scale": 1,
+          "friction": 0.6,
+          "restitution": 0,
+          "linear_damping": 0.05,
+          "angular_damping": 0.05,
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "zero",
+      "name": "Gravidade zero",
+      "components": {
+        "transform": {
+          "position": [
+            6,
+            2,
+            -3
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "model": {
+          "asset": "leve",
+          "enabled": true
+        },
+        "box_collider": {
+          "enabled": true,
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "shape": "oriented_box",
+          "sensor": false,
+          "layer": 1,
+          "mask": 255
+        },
+        "rigid_body": {
+          "enabled": true,
+          "lock_rotation": false,
+          "mass": 2,
+          "gravity_scale": 0,
+          "friction": 0.6,
+          "restitution": 0,
+          "linear_damping": 0.05,
+          "angular_damping": 0.05,
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "fall",
+      "name": "Caixa na area de teste",
+      "components": {
+        "transform": {
+          "position": [
+            -6,
+            5,
+            -3
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "model": {
+          "asset": "quique",
+          "enabled": true
+        },
+        "box_collider": {
+          "enabled": true,
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "shape": "oriented_box",
+          "sensor": false,
+          "layer": 1,
+          "mask": 255
+        },
+        "rigid_body": {
+          "enabled": true,
+          "lock_rotation": false,
+          "mass": 2,
+          "gravity_scale": 1,
+          "friction": 0.6,
+          "restitution": 0,
+          "linear_damping": 0.05,
+          "angular_damping": 0.05,
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "zone",
+      "name": "Area de passagem",
+      "components": {
+        "transform": {
+          "position": [
+            0,
+            1.1,
+            2
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            6,
+            2.2,
+            2.5
+          ]
+        },
+        "model": {
+          "asset": "neutro",
+          "enabled": false
+        },
+        "box_collider": {
+          "enabled": true,
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "shape": "oriented_box",
+          "sensor": true,
+          "layer": 3,
+          "mask": 6
+        }
+      }
+    },
+    {
+      "id": "dropzone",
+      "name": "Area da caixa em queda",
+      "components": {
+        "transform": {
+          "position": [
+            -6,
+            1.5,
+            -3
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            3,
+            3,
+            3
+          ]
+        },
+        "model": {
+          "asset": "neutro",
+          "enabled": false
+        },
+        "box_collider": {
+          "enabled": true,
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "shape": "oriented_box",
+          "sensor": true,
+          "layer": 3,
+          "mask": 6
+        }
+      }
+    },
+    {
+      "id": "stack0",
+      "name": "Pilha 1",
+      "components": {
+        "transform": {
+          "position": [
+            4,
+            0.6,
+            -6
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "model": {
+          "asset": "pesado",
+          "enabled": true
+        },
+        "box_collider": {
+          "enabled": true,
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "shape": "oriented_box",
+          "sensor": false,
+          "layer": 1,
+          "mask": 255
+        },
+        "rigid_body": {
+          "enabled": true,
+          "lock_rotation": false,
+          "mass": 2,
+          "gravity_scale": 1,
+          "friction": 0.6,
+          "restitution": 0,
+          "linear_damping": 0.05,
+          "angular_damping": 0.05,
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "stack1",
+      "name": "Pilha 2",
+      "components": {
+        "transform": {
+          "position": [
+            4,
+            1.7000000000000002,
+            -6
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "model": {
+          "asset": "pesado",
+          "enabled": true
+        },
+        "box_collider": {
+          "enabled": true,
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "shape": "oriented_box",
+          "sensor": false,
+          "layer": 1,
+          "mask": 255
+        },
+        "rigid_body": {
+          "enabled": true,
+          "lock_rotation": false,
+          "mass": 2,
+          "gravity_scale": 1,
+          "friction": 0.6,
+          "restitution": 0,
+          "linear_damping": 0.05,
+          "angular_damping": 0.05,
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "stack2",
+      "name": "Pilha 3",
+      "components": {
+        "transform": {
+          "position": [
+            4,
+            2.8000000000000003,
+            -6
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "model": {
+          "asset": "pesado",
+          "enabled": true
+        },
+        "box_collider": {
+          "enabled": true,
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "shape": "oriented_box",
+          "sensor": false,
+          "layer": 1,
+          "mask": 255
+        },
+        "rigid_body": {
+          "enabled": true,
+          "lock_rotation": false,
+          "mass": 2,
+          "gravity_scale": 1,
+          "friction": 0.6,
+          "restitution": 0,
+          "linear_damping": 0.05,
+          "angular_damping": 0.05,
+          "velocity": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  ],
+  "deleted": [],
+  "lighting": {
+    "sun_enabled": true,
+    "sun_color": [
+      255,
+      247,
+      226
+    ],
+    "ambient_color": [
+      208,
+      227,
+      245
+    ],
+    "sun_intensity": 0.7,
+    "ambient_intensity": 0.45,
+    "shadow_quality": 2,
+    "shadow_distance": 40,
+    "shadow_bias": 0.0005,
+    "shadow_normal_bias": 0.02,
+    "shadow_strength": 0.8
+  }
+}

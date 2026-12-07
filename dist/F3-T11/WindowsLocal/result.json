@@ -1,0 +1,22 @@
+﻿{
+    "task":  "F3-T11",
+    "passed":  true,
+    "machine":  "RHAFAEW",
+    "os":  "Microsoft Windows NT 10.0.26300.0",
+    "renderer":  [
+                     "INFO:     \u003e Vendor:   NVIDIA Corporation",
+                     "INFO:     \u003e Renderer: NVIDIA GeForce RTX 5060/PCIe/SSE2",
+                     "INFO:     \u003e Version:  3.3.0 NVIDIA 617.14"
+                 ],
+    "steps":  [
+                  "Jogar.exe 240 quadros",
+                  "percurso",
+                  "atualizar-copia",
+                  "saude-copia",
+                  "retomar-partida-recebida",
+                  "partida-local-write",
+                  "partida-local-read"
+              ],
+    "error":  "",
+    "human":  "Pendente"
+}

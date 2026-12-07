@@ -1,0 +1,529 @@
+{
+  "version": 13,
+  "name": "Laboratorio de interacoes T19",
+  "spawn": [
+    0,
+    0,
+    4
+  ],
+  "sun": [
+    0.4,
+    1,
+    0.3
+  ],
+  "background": [
+    42,
+    52,
+    65
+  ],
+  "lighting": {
+    "sun_enabled": true,
+    "sun_color": [
+      255,
+      255,
+      255
+    ],
+    "sun_intensity": 0.12,
+    "ambient_color": [
+      180,
+      200,
+      230
+    ],
+    "ambient_intensity": 0.16,
+    "shadow_quality": 2,
+    "shadow_distance": 40,
+    "shadow_bias": 0.0005,
+    "shadow_normal_bias": 0.02,
+    "shadow_strength": 0.85
+  },
+  "assets": [
+    {
+      "id": "box",
+      "file": "Resources/Box.glb",
+      "min": [
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "max": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "id": "floor",
+      "name": "Piso de testes",
+      "values": {
+        "color": [
+          90,
+          105,
+          110,
+          255
+        ],
+        "texture": "",
+        "tiling": [
+          1,
+          1
+        ],
+        "roughness": 0.8,
+        "metallic": 0
+      }
+    },
+    {
+      "id": "switch",
+      "name": "Interruptor | mire e pressione E",
+      "values": {
+        "color": [
+          192,
+          137,
+          65,
+          255
+        ],
+        "texture": "",
+        "tiling": [
+          1,
+          1
+        ],
+        "roughness": 0.8,
+        "metallic": 0
+      }
+    },
+    {
+      "id": "lamp",
+      "name": "Luz amarela do interruptor",
+      "values": {
+        "color": [
+          220,
+          195,
+          100,
+          255
+        ],
+        "texture": "",
+        "tiling": [
+          1,
+          1
+        ],
+        "roughness": 0.8,
+        "metallic": 0
+      }
+    },
+    {
+      "id": "blue",
+      "name": "Luz azul da area",
+      "values": {
+        "color": [
+          70,
+          130,
+          190,
+          255
+        ],
+        "texture": "",
+        "tiling": [
+          1,
+          1
+        ],
+        "roughness": 0.8,
+        "metallic": 0
+      }
+    },
+    {
+      "id": "marker",
+      "name": "Marca da area azul",
+      "values": {
+        "color": [
+          45,
+          85,
+          115,
+          255
+        ],
+        "texture": "",
+        "tiling": [
+          1,
+          1
+        ],
+        "roughness": 0.8,
+        "metallic": 0
+      }
+    }
+  ],
+  "objects": [
+    {
+      "id": "floor",
+      "name": "Piso de testes",
+      "local": true,
+      "components": {
+        "transform": {
+          "position": [
+            0,
+            -0.25,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            16,
+            0.5,
+            16
+          ]
+        },
+        "model": {
+          "asset": "box",
+          "enabled": true,
+          "materials": [
+            {
+              "slot": 0,
+              "material": "floor",
+              "override": null
+            }
+          ]
+        },
+        "box_collider": {
+          "enabled": true,
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "shape": "oriented_box"
+        }
+      }
+    },
+    {
+      "id": "switch",
+      "name": "Interruptor | mire e pressione E",
+      "local": true,
+      "components": {
+        "transform": {
+          "position": [
+            0,
+            1.25,
+            1.5
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1.8,
+            0.7,
+            0.4
+          ]
+        },
+        "model": {
+          "asset": "box",
+          "enabled": true,
+          "materials": [
+            {
+              "slot": 0,
+              "material": "switch",
+              "override": null
+            }
+          ]
+        },
+        "box_collider": {
+          "enabled": true,
+          "fit_model": true,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "shape": "oriented_box"
+        },
+        "behavior": {
+          "enabled": true,
+          "interactable": true,
+          "initial_state": false,
+          "once": false,
+          "player_only": true,
+          "prompt": "Alternar luz amarela",
+          "reach": 3,
+          "cooldown": 0.2,
+          "rules": [
+            {
+              "enabled": true,
+              "event": 0,
+              "condition": 2,
+              "actions": [
+                {
+                  "type": 1,
+                  "target": "lamp"
+                },
+                {
+                  "type": 3,
+                  "target": ""
+                },
+                {
+                  "type": 6,
+                  "target": ""
+                }
+              ]
+            },
+            {
+              "enabled": true,
+              "event": 0,
+              "condition": 1,
+              "actions": [
+                {
+                  "type": 2,
+                  "target": "lamp"
+                },
+                {
+                  "type": 3,
+                  "target": ""
+                },
+                {
+                  "type": 7,
+                  "target": ""
+                }
+              ]
+            }
+          ]
+        },
+        "audio_source": {
+          "enabled": true,
+          "looping": false,
+          "spatial": true,
+          "auto_play": false,
+          "file": "Resources/Click.wav",
+          "volume": 0.7,
+          "min_distance": 1,
+          "range": 10
+        }
+      }
+    },
+    {
+      "id": "lamp",
+      "name": "Luz amarela do interruptor",
+      "local": true,
+      "components": {
+        "transform": {
+          "position": [
+            0,
+            2.6,
+            -0.3
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            0.25,
+            0.25,
+            0.25
+          ]
+        },
+        "model": {
+          "asset": "box",
+          "enabled": true,
+          "materials": [
+            {
+              "slot": 0,
+              "material": "lamp",
+              "override": null
+            }
+          ]
+        },
+        "point_light": {
+          "enabled": false,
+          "color": [
+            255,
+            190,
+            80
+          ],
+          "intensity": 12,
+          "range": 9
+        }
+      }
+    },
+    {
+      "id": "sensor",
+      "name": "Area azul | acende ao entrar e apaga ao sair",
+      "local": true,
+      "components": {
+        "transform": {
+          "position": [
+            -3,
+            1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            3,
+            2,
+            3
+          ]
+        },
+        "box_collider": {
+          "enabled": true,
+          "fit_model": false,
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1,
+            1,
+            1
+          ],
+          "shape": "oriented_box",
+          "sensor": true,
+          "layer": 3,
+          "mask": 255
+        },
+        "behavior": {
+          "enabled": true,
+          "interactable": false,
+          "initial_state": false,
+          "once": false,
+          "player_only": true,
+          "prompt": "Interagir",
+          "reach": 3,
+          "cooldown": 0.2,
+          "rules": [
+            {
+              "enabled": true,
+              "event": 1,
+              "condition": 0,
+              "actions": [
+                {
+                  "type": 1,
+                  "target": "blue"
+                },
+                {
+                  "type": 6,
+                  "target": ""
+                }
+              ]
+            },
+            {
+              "enabled": true,
+              "event": 2,
+              "condition": 0,
+              "actions": [
+                {
+                  "type": 2,
+                  "target": "blue"
+                },
+                {
+                  "type": 7,
+                  "target": ""
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "blue",
+      "name": "Luz azul da area",
+      "local": true,
+      "components": {
+        "transform": {
+          "position": [
+            -3,
+            2.4,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            0.25,
+            0.25,
+            0.25
+          ]
+        },
+        "model": {
+          "asset": "box",
+          "enabled": true,
+          "materials": [
+            {
+              "slot": 0,
+              "material": "blue",
+              "override": null
+            }
+          ]
+        },
+        "point_light": {
+          "enabled": false,
+          "color": [
+            90,
+            170,
+            255
+          ],
+          "intensity": 12,
+          "range": 6
+        }
+      }
+    },
+    {
+      "id": "marker",
+      "name": "Marca da area azul",
+      "local": true,
+      "components": {
+        "transform": {
+          "position": [
+            -3,
+            0.015,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            3,
+            0.025,
+            3
+          ]
+        },
+        "model": {
+          "asset": "box",
+          "enabled": true,
+          "materials": [
+            {
+              "slot": 0,
+              "material": "marker",
+              "override": null
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
