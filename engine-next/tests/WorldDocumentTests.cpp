@@ -36,6 +36,24 @@ int main() {
     if (!world.removeEntity(*first) || world.createEntity("After deletion") != 3)
         return fail("Remover entidade reutilizou um ID antigo.");
 
+    Json version2 = Json::parse(encoded);
+    version2["version"] = 2;
+    for (auto& entity : version2["entities"]) { entity.erase("material_id"); entity.erase("procedural_graph_id"); }
+    auto migrated = WorldDocument::deserialize(version2.dump());
+    if (!migrated || !migrated.world->findEntity(*first) || !migrated.world->findEntity(*first)->materialId.empty())
+        return fail("Documento v2 não foi migrado para material vazio.");
+    world.findEntity(*second)->materialId = "material-test-guid";
+    world.findEntity(*second)->proceduralGraphId = "scatter-main";
+    const auto materialRoundtrip = WorldDocument::deserialize(world.serialize());
+    if (!materialRoundtrip || materialRoundtrip.world->findEntity(*second)->materialId != "material-test-guid" ||
+        materialRoundtrip.world->findEntity(*second)->proceduralGraphId != "scatter-main")
+        return fail("Referência de material ou graph procedural não foi preservada no documento v4.");
+    Json version3 = Json::parse(encoded); version3["version"] = 3;
+    for (auto& entity : version3["entities"]) entity.erase("procedural_graph_id");
+    const auto migratedV3 = WorldDocument::deserialize(version3.dump());
+    if (!migratedV3 || !migratedV3.world->findEntity(*first)->proceduralGraphId.empty())
+        return fail("Documento v3 não migrou para referência procedural vazia.");
+
     Json malformed = Json::parse(encoded);
     malformed["entities"][1]["id"] = malformed["entities"][0]["id"];
     if (WorldDocument::deserialize(malformed.dump())) return fail("ID duplicado foi aceito.");

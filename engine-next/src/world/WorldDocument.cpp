@@ -95,7 +95,8 @@ std::string WorldDocument::serialize() const {
     Json entities = Json::array();
     for (const auto& entity : entities_) {
         entities.push_back({
-            {"id", entity.id}, {"name", entity.name}, {"enabled", entity.enabled},
+            {"id", entity.id}, {"name", entity.name}, {"enabled", entity.enabled}, {"material_id", entity.materialId},
+            {"procedural_graph_id", entity.proceduralGraphId},
             {"transform", {
                 {"position", {entity.transform.position.x, entity.transform.position.y, entity.transform.position.z}},
                 {"rotation_quaternion", {entity.transform.rotation.w, entity.transform.rotation.x, entity.transform.rotation.y, entity.transform.rotation.z}},
@@ -126,7 +127,8 @@ LoadResult WorldDocument::deserialize(const std::string& text) {
     if (duplicateKey) return failure("Documento contém chaves JSON duplicadas.");
     if (!exactKeys(document, {"format", "version", "name", "next_entity_id", "entities"}) ||
         !document["format"].is_string() || document["format"] != "NovaWorld" ||
-        !document["version"].is_number_unsigned() || document["version"] != currentVersion ||
+        !document["version"].is_number_unsigned() ||
+        (document["version"] != 2 && document["version"] != 3 && document["version"] != currentVersion) ||
         !document["name"].is_string() || !document["next_entity_id"].is_number_unsigned() ||
         !document["entities"].is_array())
         return failure("Formato, versão ou campos do documento não são compatíveis.");
@@ -138,8 +140,14 @@ LoadResult WorldDocument::deserialize(const std::string& text) {
 
     std::set<EntityId> ids;
     EntityId maxId = 0;
+    const auto documentVersion = document["version"].get<std::uint32_t>();
     for (const auto& source : document["entities"]) {
-        if (!exactKeys(source, {"id", "name", "enabled", "transform"}) ||
+        const bool entityKeysValid = documentVersion == 2
+            ? exactKeys(source, {"id", "name", "enabled", "transform"})
+            : documentVersion == 3
+                ? exactKeys(source, {"id", "name", "enabled", "material_id", "transform"})
+                : exactKeys(source, {"id", "name", "enabled", "material_id", "procedural_graph_id", "transform"});
+        if (!entityKeysValid ||
             !source["id"].is_number_unsigned() || !source["name"].is_string() ||
             !source["enabled"].is_boolean() || !exactKeys(source["transform"], {"position", "rotation_quaternion", "scale"}))
             return failure("Entidade contém campos ausentes ou inválidos.");
@@ -147,6 +155,14 @@ LoadResult WorldDocument::deserialize(const std::string& text) {
         entity.id = source["id"].get<EntityId>();
         entity.name = source["name"].get<std::string>();
         entity.enabled = source["enabled"].get<bool>();
+        if (documentVersion >= 3) {
+            if (!source["material_id"].is_string()) return failure("Referência de material inválida.");
+            entity.materialId = source["material_id"].get<std::string>();
+        }
+        if (documentVersion >= 4) {
+            if (!source["procedural_graph_id"].is_string()) return failure("Referência de graph procedural inválida.");
+            entity.proceduralGraphId = source["procedural_graph_id"].get<std::string>();
+        }
         if (entity.id == 0 || !ids.insert(entity.id).second || !validName(entity.name) ||
             !readVec3(source["transform"]["position"], entity.transform.position) ||
             !source["transform"]["rotation_quaternion"].is_array() || source["transform"]["rotation_quaternion"].size() != 4 ||

@@ -34,13 +34,15 @@ struct Entity {
     std::string name;
     Transform transform{};
     bool enabled{true};
+    std::string materialId;
+    std::string proceduralGraphId;
 };
 
 struct LoadResult;
 
 class WorldDocument {
 public:
-    static constexpr std::uint32_t currentVersion = 2;
+    static constexpr std::uint32_t currentVersion = 4;
 
     explicit WorldDocument(std::string name = "World");
     const std::string& name() const noexcept { return name_; }

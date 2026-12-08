@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <limits>
 
 namespace nova::editor {
 namespace {
@@ -93,10 +94,68 @@ void drawGrid3D(ImDrawList* draw, const CameraProjection& camera, ImVec2 minimum
     draw->PopClipRect();
 }
 
+void drawMaterialSphere(ImDrawList* draw, ImVec2 center, float radius,
+                        const world::Material* material, const world::WorldLighting& lighting) {
+    const world::Color4 base = material ? material->baseColor : world::Color4{0.62, 0.67, 0.70, 1.0};
+    const world::Color4 emission = material ? material->emissiveColor : world::Color4{0, 0, 0, 1};
+    const double metallic = material ? material->metallic : 0.0;
+    const double roughness = material ? std::clamp(material->roughness, 0.04, 1.0) : 0.72;
+    const double emissionStrength = material ? material->emissiveStrength : 0.0;
+    const double azimuth = lighting.sunAzimuth * 3.14159265358979323846 / 180.0;
+    const double elevation = lighting.sunElevation * 3.14159265358979323846 / 180.0;
+    const Vec3 light{std::cos(elevation) * std::sin(azimuth), std::sin(elevation), std::cos(elevation) * std::cos(azimuth)};
+    const double ambient = lighting.ambientIntensity *
+        (lighting.ambientColor.r + lighting.ambientColor.g + lighting.ambientColor.b) / 3.0;
+    const double sun = lighting.sunIntensity *
+        (lighting.sunColor.r + lighting.sunColor.g + lighting.sunColor.b) / 3.0;
+    const float step = std::clamp(radius / 12.0f, 1.25f, 3.0f);
+    for (float y = -radius; y < radius; y += step) {
+        for (float x = -radius; x < radius; x += step) {
+            const double nx = x / radius, ny = -y / radius;
+            const double r2 = nx * nx + ny * ny;
+            if (r2 > 1.0) continue;
+            const double nz = std::sqrt(1.0 - r2);
+            const double diffuseLight = ambient + sun * std::max(0.0, nx*light.x + ny*light.y + nz*light.z) * (1.0 - metallic);
+            const double reflected = std::max(0.0, nx*light.x + ny*light.y + nz*light.z);
+            const double specularPower = 2.0 + (1.0 - roughness) * 96.0;
+            const double specularColor = (0.04 * (1.0 - metallic) + metallic * (base.r + base.g + base.b) / 3.0) *
+                std::pow(reflected, specularPower) * sun;
+            const auto channel = [&](double value, double glow) {
+                return static_cast<int>(std::clamp(value * diffuseLight + specularColor + glow * emissionStrength, 0.0, 1.0) * 255.0);
+            };
+            const ImU32 color = IM_COL32(channel(base.r, emission.r), channel(base.g, emission.g),
+                                         channel(base.b, emission.b), 255);
+            draw->AddRectFilled({center.x + x, center.y + y},
+                                {center.x + x + step + 0.5f, center.y + y + step + 0.5f}, color);
+        }
+    }
+    draw->AddCircle(center, radius, IM_COL32(225, 231, 233, 150), 32, 1.0f);
+}
+
 ImVec2 canvasSize(ImVec2 available) {
     const float w = std::max(40.0f, available.x);
     const float h = std::max(40.0f, available.y);
     return {w, h};
+}
+
+double distanceToSegment(ImVec2 point, ImVec2 start, ImVec2 end) {
+    const double dx = end.x - start.x, dy = end.y - start.y;
+    const double lengthSquared = dx * dx + dy * dy;
+    if (lengthSquared < 1.0) return std::hypot(point.x - start.x, point.y - start.y);
+    const double t = std::clamp(((point.x - start.x) * dx + (point.y - start.y) * dy) / lengthSquared, 0.0, 1.0);
+    return std::hypot(point.x - (start.x + t * dx), point.y - (start.y + t * dy));
+}
+
+world::Quaternion multiply(world::Quaternion a, world::Quaternion b) {
+    return {a.w*b.w - a.x*b.x - a.y*b.y - a.z*b.z,
+            a.w*b.x + a.x*b.w + a.y*b.z - a.z*b.y,
+            a.w*b.y - a.x*b.z + a.y*b.w + a.z*b.x,
+            a.w*b.z + a.x*b.y - a.y*b.x + a.z*b.w};
+}
+
+world::Quaternion normalized(world::Quaternion q) {
+    const double length = std::sqrt(q.w*q.w + q.x*q.x + q.y*q.y + q.z*q.z);
+    return length > 1.0e-9 ? world::Quaternion{q.w/length, q.x/length, q.y/length, q.z/length} : world::Quaternion{};
 }
 }
 
@@ -128,6 +187,195 @@ void drawViewport3D(Viewport3DState& state) {
     }
     drawGrid3D(draw, makeProjection(state, minimum, size), minimum, maximum);
     draw->AddText({minimum.x + 12.0f, minimum.y + 10.0f}, IM_COL32(223, 228, 230, 190), "Vista 3D  |  mundo vazio");
+}
+
+void drawWorldViewport3D(Viewport3DState& state, world::WorldDocument& world,
+                         const std::vector<world::Material>& materials,
+                         const world::WorldLighting& lighting,
+                         std::optional<world::EntityId>& selected, TransformTool tool,
+                         const std::function<void()>& beginEdit,
+                         const std::function<void()>& endEdit) {
+    ImGui::TextDisabled("MMB orbita | Shift+MMB move | scroll zoom | gizmo no objeto selecionado");
+    const ImVec2 available = canvasSize(ImGui::GetContentRegionAvail());
+    ImGui::InvisibleButton("##world-viewport-input", available,
+                           ImGuiButtonFlags_MouseButtonMiddle | ImGuiButtonFlags_MouseButtonLeft);
+    const ImVec2 minimum = ImGui::GetItemRectMin();
+    const ImVec2 maximum = ImGui::GetItemRectMax();
+    const ImVec2 size{maximum.x - minimum.x, maximum.y - minimum.y};
+    ImDrawList* draw = ImGui::GetWindowDrawList();
+    draw->AddRectFilled(minimum, maximum, IM_COL32(43, 49, 53, 255));
+    const bool hovered = ImGui::IsItemHovered();
+    if (hovered && std::abs(ImGui::GetIO().MouseWheel) > 0.0f)
+        state.distance = std::clamp(state.distance * std::exp(-ImGui::GetIO().MouseWheel * 0.12), 2.0, 120.0);
+    if (hovered && ImGui::IsMouseDragging(ImGuiMouseButton_Middle)) {
+        const ImVec2 delta = ImGui::GetIO().MouseDelta;
+        if (ImGui::GetIO().KeyShift) {
+            const auto camera = makeProjection(state, minimum, size);
+            const double scale = state.distance / std::max(1.0f, size.y) * 1.35;
+            const auto pan = camera.right * (-delta.x * scale) + camera.up * (delta.y * scale);
+            state.targetX += pan.x; state.targetY += pan.y; state.targetZ += pan.z;
+        } else {
+            state.yaw -= delta.x * 0.008;
+            state.pitch = std::clamp(state.pitch + delta.y * 0.008, -1.48, 1.48);
+        }
+    }
+    const auto camera = makeProjection(state, minimum, size);
+    drawGrid3D(draw, camera, minimum, maximum);
+    draw->PushClipRect(minimum, maximum, true);
+    const ImVec2 mouse = ImGui::GetIO().MousePos;
+
+    if (lighting.shadowsEnabled && lighting.sunIntensity > 0.01 && lighting.sunElevation > 1.0) {
+        const double azimuth = lighting.sunAzimuth * 3.14159265358979323846 / 180.0;
+        const double elevation = lighting.sunElevation * 3.14159265358979323846 / 180.0;
+        const double lx = std::cos(elevation) * std::sin(azimuth);
+        const double ly = std::sin(elevation);
+        const double lz = std::cos(elevation) * std::cos(azimuth);
+        for (const auto& entity : world.entities()) {
+            if (!entity.enabled || entity.transform.position.y <= 0.05) continue;
+            const double height = entity.transform.position.y;
+            const Vec3 ground{entity.transform.position.x - lx * height / ly, 0.015,
+                              entity.transform.position.z - lz * height / ly};
+            ImVec2 shadowCenter;
+            if (!camera.project(ground, shadowCenter)) continue;
+            std::array<ImVec2, 20> ellipse{};
+            const double worldRadius = std::clamp(std::max(std::abs(entity.transform.scale.x),
+                std::abs(entity.transform.scale.z)) * (0.35 + height * 0.06), 0.12, 2.5);
+            bool visible = true;
+            for (std::size_t i = 0; i < ellipse.size(); ++i) {
+                const double angle = 2.0 * 3.14159265358979323846 * i / ellipse.size();
+                const Vec3 edge{ground.x + std::cos(angle) * worldRadius, ground.y,
+                                ground.z + std::sin(angle) * worldRadius * 0.65};
+                if (!camera.project(edge, ellipse[i])) { visible = false; break; }
+            }
+            if (!visible) continue;
+            draw->PathClear();
+            for (const auto& point : ellipse) draw->PathLineTo(point);
+            const int alpha = static_cast<int>(std::clamp(54.0 / (1.0 + height * 0.15), 10.0, 54.0));
+            draw->PathFillConvex(IM_COL32(15, 19, 21, alpha));
+        }
+    }
+
+    bool clickedOnSelectedGizmo = false;
+    if (selected && ImGui::IsMouseClicked(ImGuiMouseButton_Left)) {
+        const auto* entity = world.findEntity(*selected);
+        if (entity) {
+            const Vec3 origin{entity->transform.position.x, entity->transform.position.y, entity->transform.position.z};
+            ImVec2 pivot;
+            if (camera.project(origin, pivot)) {
+                const std::array<Vec3, 3> axes{{{1,0,0},{0,1,0},{0,0,1}}};
+                for (const auto& axis : axes) {
+                    ImVec2 projected;
+                    if (!camera.project(origin + axis, projected)) continue;
+                    const double dx = projected.x - pivot.x, dy = projected.y - pivot.y;
+                    const double length = std::hypot(dx, dy);
+                    if (length < 1.0) continue;
+                    const ImVec2 endpoint{pivot.x + static_cast<float>(dx / length * 62.0),
+                                          pivot.y + static_cast<float>(dy / length * 62.0)};
+                    if (distanceToSegment(mouse, pivot, endpoint) < 8.0) { clickedOnSelectedGizmo = true; break; }
+                }
+            }
+        }
+    }
+    if (hovered && ImGui::IsMouseClicked(ImGuiMouseButton_Left) && state.activeGizmoAxis < 0 && !clickedOnSelectedGizmo) {
+        const world::Entity* nearest = nullptr;
+        double nearestDepth = std::numeric_limits<double>::max();
+        double nearestDistance = 12.0;
+        for (const auto& entity : world.entities()) {
+            ImVec2 screen;
+            const Vec3 point{entity.transform.position.x, entity.transform.position.y, entity.transform.position.z};
+            const double depth = camera.depth(point);
+            if (depth <= 0.25 || !camera.project(point, screen)) continue;
+            const double distance = std::hypot(mouse.x - screen.x, mouse.y - screen.y);
+            if (distance <= nearestDistance && depth < nearestDepth) {
+                nearest = &entity; nearestDepth = depth; nearestDistance = distance;
+            }
+        }
+        if (nearest) selected = nearest->id;
+        else selected.reset();
+    }
+
+    for (const auto& entity : world.entities()) {
+        ImVec2 screen;
+        const Vec3 position{entity.transform.position.x, entity.transform.position.y, entity.transform.position.z};
+        const double depth = camera.depth(position);
+        if (!camera.project(position, screen)) continue;
+        const bool isSelected = selected && *selected == entity.id;
+        const auto foundMaterial = std::find_if(materials.begin(), materials.end(), [&](const auto& material) {
+            return material.id == entity.materialId;
+        });
+        const world::Material* material = foundMaterial == materials.end() ? nullptr : &*foundMaterial;
+        const double maxScale = std::max({std::abs(entity.transform.scale.x), std::abs(entity.transform.scale.y),
+                                          std::abs(entity.transform.scale.z), 0.1});
+        const float radius = static_cast<float>(std::clamp(camera.focal * maxScale * 0.38 / std::max(0.25, depth), 8.0, 42.0));
+        const ImU32 tint = !entity.enabled ? IM_COL32(150, 155, 158, 150) :
+                           isSelected ? IM_COL32(255, 235, 185, 255) : IM_COL32(255, 255, 255, 255);
+        if (entity.enabled) drawMaterialSphere(draw, screen, radius, material, lighting);
+        else draw->AddCircleFilled(screen, radius * 0.72f, tint, 20);
+        if (isSelected) draw->AddCircle(screen, radius + 2.0f, IM_COL32(246, 187, 77, 255), 32, 2.0f);
+        draw->AddText({screen.x + radius + 4.0f, screen.y - 7.0f}, tint, entity.name.c_str());
+    }
+
+    if (selected) {
+        auto* entity = world.findEntity(*selected);
+        if (entity) {
+            const Vec3 origin{entity->transform.position.x, entity->transform.position.y, entity->transform.position.z};
+            ImVec2 pivot;
+            if (camera.project(origin, pivot)) {
+                const std::array<Vec3, 3> axes{{{1,0,0},{0,1,0},{0,0,1}}};
+                const std::array<ImU32, 3> colors{{IM_COL32(232,82,82,255), IM_COL32(87,203,121,255), IM_COL32(85,151,242,255)}};
+                std::array<ImVec2, 3> ends{};
+                for (int i = 0; i < 3; ++i) {
+                    ImVec2 projected;
+                    if (!camera.project(origin + axes[static_cast<std::size_t>(i)], projected)) continue;
+                    const double dx = projected.x - pivot.x, dy = projected.y - pivot.y;
+                    const double length = std::hypot(dx, dy);
+                    if (length < 1.0) continue;
+                    ends[static_cast<std::size_t>(i)] = {pivot.x + static_cast<float>(dx / length * 62.0),
+                                                         pivot.y + static_cast<float>(dy / length * 62.0)};
+                    draw->AddLine(pivot, ends[static_cast<std::size_t>(i)], colors[static_cast<std::size_t>(i)], 3.0f);
+                    draw->AddCircleFilled(ends[static_cast<std::size_t>(i)], 5.0f, colors[static_cast<std::size_t>(i)]);
+                    draw->AddText({ends[static_cast<std::size_t>(i)].x + 5.0f, ends[static_cast<std::size_t>(i)].y - 6.0f},
+                                  colors[static_cast<std::size_t>(i)], i == 0 ? "X" : i == 1 ? "Y" : "Z");
+                }
+                if (hovered && ImGui::IsMouseClicked(ImGuiMouseButton_Left) && state.activeGizmoAxis < 0) {
+                    for (int i = 0; i < 3; ++i) if (distanceToSegment(mouse, pivot, ends[static_cast<std::size_t>(i)]) < 8.0) {
+                        state.activeGizmoAxis = i; beginEdit(); break;
+                    }
+                }
+                if (state.activeGizmoAxis >= 0 && ImGui::IsMouseDown(ImGuiMouseButton_Left)) {
+                    const auto i = static_cast<std::size_t>(state.activeGizmoAxis);
+                    const double axisX = ends[i].x - pivot.x, axisY = ends[i].y - pivot.y;
+                    const double axisLengthSquared = axisX * axisX + axisY * axisY;
+                    if (axisLengthSquared > 1.0) {
+                        const ImVec2 delta = ImGui::GetIO().MouseDelta;
+                        const double amount = (delta.x * axisX + delta.y * axisY) / axisLengthSquared;
+                        if (tool == TransformTool::Move) {
+                            entity->transform.position.x += axes[i].x * amount;
+                            entity->transform.position.y += axes[i].y * amount;
+                            entity->transform.position.z += axes[i].z * amount;
+                        } else if (tool == TransformTool::Scale) {
+                            const double factor = std::max(0.01, 1.0 + amount);
+                            entity->transform.scale.x *= axes[i].x != 0 ? factor : 1.0;
+                            entity->transform.scale.y *= axes[i].y != 0 ? factor : 1.0;
+                            entity->transform.scale.z *= axes[i].z != 0 ? factor : 1.0;
+                        } else {
+                            const double halfAngle = amount;
+                            const world::Quaternion rotation{std::cos(halfAngle), axes[i].x * std::sin(halfAngle),
+                                                             axes[i].y * std::sin(halfAngle), axes[i].z * std::sin(halfAngle)};
+                            entity->transform.rotation = normalized(multiply(rotation, entity->transform.rotation));
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (state.activeGizmoAxis >= 0 && !ImGui::IsMouseDown(ImGuiMouseButton_Left)) {
+        state.activeGizmoAxis = -1; endEdit();
+    }
+    draw->AddText({minimum.x + 12.0f, minimum.y + 10.0f}, IM_COL32(223, 228, 230, 190),
+                  world.entities().empty() ? "Cena vazia | use + Entidade no painel Mundo" :
+                                             "Prévia esférica e sombras aproximadas no plano | X vermelho, Y verde, Z azul");
+    draw->PopClipRect();
 }
 
 void drawViewport2D(Viewport2DState& state) {

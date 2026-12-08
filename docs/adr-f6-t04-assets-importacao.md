@@ -1,6 +1,6 @@
 # ADR F6-T04 — Catálogo de assets e importação local
 
-- **Estado:** implementada; aguardando validação do usuário.
+- **Estado:** concluída; usuário avançou para a tarefa seguinte.
 - **Data:** 07/12/2026.
 - **Contexto:** projetos vazios precisam de uma biblioteca própria de arquivos, com referências que continuem válidas ao mover o projeto para outra pasta. O pipeline de importação tipada e a renderização dos recursos serão construídos em etapas posteriores.
 
