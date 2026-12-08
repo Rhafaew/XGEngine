@@ -1411,8 +1411,12 @@ void EditorApp::frame(float dt) {
     };
     const bool control = io.KeyCtrl || IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_RIGHT_CONTROL);
     const bool shift = io.KeyShift || IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT);
-    if (allowed(EditorShortcut::Play) && (pressed(KEY_F5) || editorKey(KEY_F5, ImGuiKey_F5)))
-        play();
+    if (pressed(KEY_F5) || editorKey(KEY_F5, ImGuiKey_F5)) {
+        if (simulation_.active())
+            stop();
+        else if (allowed(EditorShortcut::Play))
+            play();
+    }
     if (allowed(EditorShortcut::Save) && control && (pressed(KEY_S) || editorKey(KEY_S, ImGuiKey_S)))
         save(shift);
     if (allowed(EditorShortcut::Undo) && control && (pressed(KEY_Z) || editorKey(KEY_Z, ImGuiKey_Z)))

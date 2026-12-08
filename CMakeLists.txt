@@ -90,25 +90,6 @@ add_library(sandbox_support STATIC
 target_link_libraries(sandbox_support PUBLIC mini_engine)
 target_include_directories(sandbox_support SYSTEM PRIVATE third_party)
 include(cmake/EmbedCharacter.cmake)
-add_executable(sandbox src/main.cpp src/game/SandboxGame.cpp)
-target_link_libraries(sandbox PRIVATE sandbox_support)
-set_target_properties(sandbox PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
-
-if(WIN32)
-    # Abre somente a janela do jogo, mantendo main() e seus argumentos para testes.
-    set_target_properties(sandbox PROPERTIES WIN32_EXECUTABLE TRUE)
-    if(MSVC)
-        target_link_options(sandbox PRIVATE /ENTRY:mainCRTStartup)
-    elseif(MINGW)
-        target_link_options(sandbox PRIVATE -Wl,--entry,mainCRTStartup)
-    endif()
-endif()
-
-# O executavel pode rodar sem adicionar o compilador ao PATH.
-if(MINGW)
-    target_link_options(sandbox PRIVATE -static)
-endif()
-
 function(project_warnings target)
     if(MSVC)
         target_compile_options(${target} PRIVATE /W4 /permissive- /utf-8)
@@ -118,7 +99,6 @@ function(project_warnings target)
 endfunction()
 project_warnings(mini_engine)
 project_warnings(sandbox_support)
-project_warnings(sandbox)
 
 include(CTest)
 if(BUILD_TESTING)

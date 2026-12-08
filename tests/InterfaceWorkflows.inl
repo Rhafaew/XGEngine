@@ -1,5 +1,5 @@
 {"F2-T07 HUD ancora persiste e runtime respeita as margens em varias resolucoes",[&]{
-  auto f=makePickupFixture(folder/"HudCanvas");f.a.interface=engine::GameInterface{};f.a.interface->hud[2].color=MAGENTA;f.a.save(f.beach);
+  auto f=makePickupFixture(folder/"HudCanvas");f.a.interface=engine::GameInterface{};makeTestHud(*f.a.interface);f.a.interface->hud[2].color=MAGENTA;f.a.save(f.beach);
   EditorApp app(f.project.file,folder/"hud-canvas/layout.json");app.layout_.inspectorTab=5;frame(app);
   auto anchored=app.document_.interface->hud[2];anchored.anchor=engine::UiAnchor::BottomRight;anchored.offset={-16,-16};app.commitHudPlacement(anchored);
   require(app.document_.interface->hud[2].anchor==engine::UiAnchor::BottomRight,"Ancora HUD nao foi persistida.");
@@ -14,7 +14,7 @@
     for(int y=int(r.y);y<int(r.y+r.height);++y)for(int x=int(r.x);x<int(r.x+r.width);++x){const auto c=GetImageColor(image,x,y);if(c.r>160&&c.b>160&&c.g<90)++pixels;}
     UnloadImage(image);UnloadRenderTexture(texture);require(pixels>25,"Texto do inventario nao apareceu nos limites esperados no runtime.");
     const auto margin="Pacote perdeu margem: w="+std::to_string(w)+" rect="+std::to_string(r.x)+","+std::to_string(r.y)+","+std::to_string(r.width)+","+std::to_string(r.height)+" offset="+std::to_string(doc.interface->hud[2].offset.x)+","+std::to_string(doc.interface->hud[2].offset.y);
-    require(std::abs(w-r.x-r.width-16)<.01f&&std::abs(720-r.y-r.height-16)<.01f,margin.c_str());
+    require(std::abs(w-r.x-r.width-24)<.01f&&std::abs(720-r.y-r.height-24)<.01f,margin.c_str());
   }
 }},
 {"compatibilidade UI legada removida e aba Editor 2D selecionavel",[&]{
@@ -31,7 +31,7 @@
   engine::UiCanvasElement button;button.id="botao-voltar";button.name="Voltar";button.text="Continuar";button.kind=engine::UiElementKind::Button;button.action=engine::UiAction::CloseScreen;button.layout={engine::UiAnchor::TopLeft,{100,100},{280,68}};screen.elements.push_back(button);
   engine::UiCanvasElement slot;slot.id="slot-1";slot.name="Slot 1";slot.kind=engine::UiElementKind::Slot;slot.slotIndex=0;slot.action=engine::UiAction::None;slot.layout={engine::UiAnchor::TopLeft,{430,100},{78,78}};screen.elements.push_back(slot);
   f.a.interface->screens.push_back(screen);f.a.save(f.beach);
-  EditorApp app(f.project.file,folder/"f5-authored/layout.json");app.layout_.inspectorTab=5;app.interface2d_=true;app.interfaceScreen_=3;app.interfaceCanvasScreen_=0;frame(app);frame(app);
+  EditorApp app(f.project.file,folder/"f5-authored/layout.json");app.layout_.inspectorTab=5;app.interface2d_=true;app.interfaceCanvasScreen_=0;frame(app);frame(app);
   for(int preset=0;preset<5;++preset){app.interfaceResolution_=preset;frame(app);frame(app);const auto *canvas=child("CanvasInterface");require(canvas&&canvas->Size.x>0&&canvas->Size.y>0,"Canvas autoral indisponivel em uma proporcao.");}
   app.interfaceResolution_=0;frame(app);frame(app);const auto *canvas=child("CanvasInterface");const ImVec2 canvasOrigin=canvas->DC.CursorStartPos;const float zoom=canvas->Size.x/1280.f;
   const auto before=engine::uiWidgetBounds(app.document_.interface->screens[0].elements[0].layout,{1280,720});ImVec2 from{canvasOrigin.x+(before.x+20)*zoom,canvasOrigin.y+(before.y+20)*zoom},to{from.x+72,from.y+36};
@@ -50,7 +50,7 @@
   auto f=makePickupFixture(folder/"InterfaceEdit");f.a.interface=engine::GameInterface{};f.a.save(f.beach);EditorApp current(f.project.file,folder/"interface-edit/layout.json");current.layout_.inspectorTab=5;frame(current);
   auto *w=ImGui::FindWindowByName("Propriedades");require(w&&w->Active,"Painel Interface nao abriu.");
   auto *legacy=ImGui::FindWindowByName("MenusInterface");require(!legacy||!legacy->Active,"Controles antigos reapareceram.");
-  require(current.document_.interface->menuTitle=="Partidas"&&current.document_.interface->menu[0].action==engine::MenuAction::Continue,"Remover os controles do editor alterou o menu padrao do jogo.");
+  require(current.document_.interface->menuTitle=="Pausa"&&current.document_.interface->menu[0].action==engine::MenuAction::Continue,"Remover os controles do editor alterou o menu padrao do jogo.");
   require(current.save(false),"Salvar configuracao de interface falhou.");
 }},
 {"T23 inventario do editor move item pelo teclado e preserva pausa",[&]{
@@ -61,8 +61,14 @@
   auto f=makePickupFixture(folder/"InterfaceMenu");f.a.interface=engine::GameInterface{};f.a.interface->menuTitle="Acampamento";f.a.interface->scale=.8f;f.a.interface->accent={91,192,220,255};f.a.interface->menuLayout.panel.offset={48,-20};f.a.interface->menuLayout.actions.offset={45,112};f.a.interface->menuLayout.actions.size={500,45};f.a.interface->menuLayout.actionGap=12;std::swap(f.a.interface->menu[0],f.a.interface->menu[2]);f.a.interface->menu[0].label="Registrar viagem";f.a.save(f.beach);EditorApp current(f.project.file,folder/"interface-menu/layout.json");frame(current);current.play();pressKey(current,ImGuiKey_F8);
   const auto *w=child("Teste |");const float width=float(current.viewport_.texture.width),height=float(current.viewport_.texture.height),scale=engine::interfaceScale({width,height},{700,600},.8f);const Vector2 logical{width/scale,height/scale};const auto panel=engine::uiWidgetBounds(f.a.interface->menuLayout.panel,logical);const auto actions=engine::uiWidgetBounds(f.a.interface->menuLayout.actions,{panel.width,panel.height});const ImVec2 save{w->WorkRect.Min.x+(panel.x+actions.x+actions.width*.5f)*scale,w->WorkRect.Max.y-height+(panel.y+actions.y+actions.height*.5f)*scale};click(current,save);require(!current.simulation_.progress.currentId().empty()&&current.simulation_.progress.visible(),"Menu personalizado ignorou layout, escala ou acao.");if(!qa.empty())TakeScreenshot((qa/"t23-pausa.png").u8string().c_str());pressKey(current,ImGuiKey_DownArrow);pressKey(current,ImGuiKey_DownArrow);pressKey(current,ImGuiKey_Enter);require(!current.simulation_.progress.visible()&&current.simulation_.active(),"Ordem configurada nao ativou Continuar.");current.stop();
 }},
+{"F5 inicia e encerra teste; Esc controla menu do jogo",[&]{
+  auto f=makePickupFixture(folder/"PlayHotkey");EditorApp current(f.project.file,folder/"play-hotkey/layout.json");frame(current);current.play();require(current.simulation_.active(),"Teste nao iniciou.");
+  pressKey(current,ImGuiKey_Escape);require(current.simulation_.active()&&current.simulation_.progress.visible(),"Esc encerrou o teste em vez de abrir o menu.");
+  pressKey(current,ImGuiKey_Escape);require(current.simulation_.active()&&!current.simulation_.progress.visible(),"Esc nao fechou o menu do jogo.");
+  auto &io=ImGui::GetIO();io.AddKeyEvent(ImGuiKey_F5,true);frame(current);require(!current.simulation_.active(),"F5 nao encerrou o teste.");frame(current);require(!current.simulation_.active(),"Segurar F5 reiniciou o teste.");io.AddKeyEvent(ImGuiKey_F5,false);frame(current);current.stop();
+}},
 {"T23 pacote aplica tema HUD vinculos e inventario no runtime real",[&]{
-  auto f=makePickupFixture(folder/"InterfaceRuntime");f.a.interface=engine::GameInterface{};f.a.interface->menuTitle="Acampamento T23";f.a.interface->inventoryTitle="Minha bolsa";f.a.interface->accent={91,192,220,255};f.a.interface->hud[0].text="{scene} | {camera}";f.a.interface->hud[2].text="Bolsa {used}/{capacity} | {volume}%";f.a.save(f.beach);
+  auto f=makePickupFixture(folder/"InterfaceRuntime");f.a.interface=engine::GameInterface{};makeTestHud(*f.a.interface);f.a.interface->menuTitle="Acampamento T23";f.a.interface->inventoryTitle="Minha bolsa";f.a.interface->accent={91,192,220,255};f.a.interface->hud[0].text="{scene} | {camera}";f.a.interface->hud[2].text="Bolsa {used}/{capacity} | {volume}%";f.a.save(f.beach);
   const auto target=qa.empty()?folder/"InterfaceExport":qa/"t23-export";engine::exportProject(f.project,fs::path(GetApplicationDirectory())/"bin/game_runtime.exe",target);const auto project=engine::ProjectDocument::load(target/"game.json");
   const auto draw=[](game::SceneGame &g){BeginDrawing();g.draw();EndDrawing();};const auto key=[&](game::SceneGame &g,int code){PlayAutomationEvent({0,2,{code,0,0,0}});g.update(1.f/60);draw(g);PlayAutomationEvent({0,1,{code,0,0,0}});g.update(1.f/60);draw(g);};
   game::SceneGame game(project.startScene,true,target,&project,folder/"interface-runtime-saves");draw(game);require(game.session().interface().menuTitle=="Acampamento T23","Pacote perdeu tema.");key(game,KEY_ENTER);key(game,KEY_E);key(game,KEY_F4);key(game,KEY_TAB);key(game,KEY_ENTER);key(game,KEY_RIGHT);key(game,KEY_ENTER);require(!game.session().inventory().slot(0)&&game.session().inventory().slot(1),"Runtime nao moveu item pelo teclado.");key(game,KEY_ESCAPE);key(game,KEY_F4);

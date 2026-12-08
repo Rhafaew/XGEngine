@@ -216,17 +216,17 @@ void InventoryView::draw(const Inventory &inventory, const UiTheme &ui,
     DrawCircleLines(detailCenterX, detailCenterY, 38, Fade(accent, 0.2f));
     DrawPolyLines({float(detailCenterX), float(detailCenterY)}, 4, 20, 0,
                   Fade(accent, 0.65f));
-    text("O que a viagem trouxer", {detailX + 0.0f, detailCenterY+67.0f}, 23,
+    text("Nenhum item selecionado", {detailX + 0.0f, detailCenterY+67.0f}, 23,
          UiTheme::paper, true);
-    text("Use Interagir para coletar.", {detailX + 0.0f, detailCenterY+114.0f}, 16, muted);
-    text("Selecione um item para ver detalhes.", {detailX + 0.0f, detailCenterY+142.0f},
+    text("Os detalhes do item aparecerão aqui.", {detailX + 0.0f, detailCenterY+114.0f}, 16, muted);
+    text("Adicione itens à interface do jogo.", {detailX + 0.0f, detailCenterY+142.0f},
          14, muted);
   }
   DrawLine(x + instructions.x, y + instructions.y-20, x + instructions.x+instructions.width, y + instructions.y-20, {71, 92, 84, 255});
   text(movingSlot_ >= 0 ? "Escolha um espaço para mover ou trocar."
                         : "Selecione um item e escolha seu destino.",
        {x + instructions.x, y + instructions.y}, 15, muted);
-  text(style ? "Setas / Enter   Mover itens | Esc   Voltar" : "Tab / Esc   Voltar à exploração", {x + footer.x, y + footer.y}, 14, accent);
+  text(style ? "Setas / Enter   Mover itens | Esc   Voltar" : "Tab / Esc   Voltar ao jogo", {x + footer.x, y + footer.y}, 14, accent);
   if (movingSlot_ >= 0 && inventory.slot(movingSlot_)) {
     icon(*inventory.slot(movingSlot_), {mouse.x + 20, mouse.y + 20}, 0.8f);
   }

@@ -67,7 +67,7 @@ std::filesystem::path applicationFile() {
 #elif defined(__linux__)
   return std::filesystem::read_symlink("/proc/self/exe");
 #else
-  return std::filesystem::u8path(GetApplicationDirectory()) / "Jogar.exe";
+  return std::filesystem::u8path(GetApplicationDirectory()) / "Editor.exe";
 #endif
 }
 std::filesystem::path applicationDirectory() {

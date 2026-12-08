@@ -93,8 +93,10 @@ void EditorApp::updatePlayInput(float dt, bool hovered, Vector2 origin, int widt
             session.pauseAudio(false);
             DisableCursor();
             lookWarmup_ = 3;
-        } else
-            stop();
+        } else {
+            simulation_.openProgress();
+            EnableCursor();
+        }
     } else if (session.inventoryOpen()) {
         if (session.controls.pressed(engine::Action::Inventory, gameKey)) {
             session.toggleInventory();

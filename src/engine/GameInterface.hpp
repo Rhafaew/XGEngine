@@ -8,7 +8,7 @@ struct GameControls;
 enum class HudKind { Text, Panel };
 enum class UiAnchor { TopLeft, Top, TopRight, Left, Center, Right, BottomLeft, Bottom, BottomRight };
 enum class MenuAction { Continue, NewGame, Save, SaveCopy, Load, Quit };
-// Author-created UI is separate from the demo's legacy HUD/menu/inventory.
+// Author-created UI is saved with its scene and remains separate from engine tools.
 enum class UiElementKind { Panel, Text, Button, Slot, Image };
 // UI behavior is reusable: navigation, dismissing an overlay, or dispatching
 // a scene object's authored behavior. It does not prescribe a game genre.
@@ -72,18 +72,15 @@ struct GameInterface {
   float scale = 1;
   Color text{239,234,216,255}, muted{179,189,175,255}, accent{205,183,128,255},
         panel{23,36,32,244}, overlay{12,23,24,180};
-  std::string menuTitle = "Partidas", inventoryTitle = "Seus pertences";
+  std::string menuTitle = "Pausa", inventoryTitle = "Inventário";
   MenuScreenLayout menuLayout{};
   InventoryScreenLayout inventoryLayout{};
-  bool crosshair = true, interaction = true, notifications = true, water = true;
+  bool crosshair = false, interaction = false, notifications = false, water = false;
   std::array<MenuButton,6> menu{{
     {MenuAction::Continue,"Continuar"},{MenuAction::NewGame,"Novo jogo"},
     {MenuAction::Save,"Salvar partida"},{MenuAction::SaveCopy,"Salvar como nova partida"},
     {MenuAction::Load,"Carregar partida"},{MenuAction::Quit,"Sair do jogo"}}};
-  std::vector<HudElement> hud{
-    {"area","{scene}",HudKind::Text,UiAnchor::TopLeft,{24,24},{460,30},22},
-    {"ajuda","{key:forward}/{key:left}/{key:back}/{key:right} Mover | {key:sprint} Correr | {key:crouch} Agachar | {key:jump} Pular | {key:camera} Camera",HudKind::Text,UiAnchor::BottomLeft,{24,-20},{850,26},16},
-    {"inventario","{key:inventory} Inventario | {key:interact} Interagir | F8 Partidas",HudKind::Text,UiAnchor::BottomLeft,{24,-52},{650,24},16}};
+  std::vector<HudElement> hud;
   std::vector<UiCanvasScreen> screens;
 };
 struct HudData {

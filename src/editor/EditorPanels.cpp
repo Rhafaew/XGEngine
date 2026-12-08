@@ -162,7 +162,7 @@ void EditorApp::commandToolbar() {
     ImGui::SameLine();
     ImGui::BeginDisabled(transformDrag_.active() || terrainBefore_ || modelDrag_);
     ImGui::PushStyleColor(ImGuiCol_Button, simulation_.active() ? ImVec4{.45f,.22f,.20f,1} : ImVec4{.23f,.36f,.29f,1});
-    if (ImGui::Button(simulation_.active() ? "Parar (Esc)" : "Testar (F5)")) {
+    if (ImGui::Button(simulation_.active() ? "Parar (F5)" : "Testar (F5)")) {
         if (simulation_.active()) stop(); else play();
     }
     ImGui::PopStyleColor();

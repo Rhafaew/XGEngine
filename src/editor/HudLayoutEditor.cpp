@@ -1,194 +1,85 @@
 #include "editor/EditorApp.hpp"
-#include "game/SceneInterface.hpp"
-#include "game/InventoryView.hpp"
-#include "game/SceneProgress.hpp"
 #include "editor/NumericControls.hpp"
+#include "game/SceneInterface.hpp"
 #include "imgui.h"
 #include <algorithm>
 #include <cstring>
+#include <cmath>
 
 namespace editor {
 namespace {
-const char *uiAnchors = "Topo esquerda\0Topo centro\0Topo direita\0Meio esquerda\0Centro\0Meio direita\0Base esquerda\0Base centro\0Base direita\0";
-bool same(const engine::UiWidgetLayout &a,const engine::UiWidgetLayout &b){return a.anchor==b.anchor&&a.offset.x==b.offset.x&&a.offset.y==b.offset.y&&a.size.x==b.size.x&&a.size.y==b.size.y;}
-void fullWidthLabel(const char *label){ImGui::TextUnformatted(label);ImGui::SetNextItemWidth(-1);}
-bool uiColor(const char *label, Color &c) {
-  float v[]{c.r/255.f,c.g/255.f,c.b/255.f,c.a/255.f};
-  if (!ImGui::ColorEdit4(label,v,ImGuiColorEditFlags_NoInputs)) return false;
-  c={static_cast<unsigned char>(v[0]*255+.5f),static_cast<unsigned char>(v[1]*255+.5f),static_cast<unsigned char>(v[2]*255+.5f),static_cast<unsigned char>(v[3]*255+.5f)};
-  return true;
+const char *anchors="Topo esquerda\0Topo centro\0Topo direita\0Meio esquerda\0Centro\0Meio direita\0Base esquerda\0Base centro\0Base direita\0";
+bool uiColor(const char *label,Color &c){float v[]{c.r/255.f,c.g/255.f,c.b/255.f,c.a/255.f};if(!ImGui::ColorEdit4(label,v,ImGuiColorEditFlags_NoInputs))return false;c={static_cast<unsigned char>(v[0]*255+.5f),static_cast<unsigned char>(v[1]*255+.5f),static_cast<unsigned char>(v[2]*255+.5f),static_cast<unsigned char>(v[3]*255+.5f)};return true;}
+Rectangle bounds(const engine::UiWidgetLayout &l){return engine::uiWidgetBounds(l,{1280,720});}
+engine::UiWidgetLayout fromBounds(engine::UiWidgetLayout l,Rectangle r){const float ax=float(int(l.anchor)%3)*.5f,ay=float(int(l.anchor)/3)*.5f;l.offset={r.x-(1280-r.width)*ax,r.y-(720-r.height)*ay};l.size={std::clamp(r.width,24.f,2400.f),std::clamp(r.height,16.f,1800.f)};return l;}
+std::string uniqueName(const engine::UiCanvasScreen &s,const std::string &base){int n=1;std::string name;do{name=base+" "+std::to_string(n++);}while(std::any_of(s.elements.begin(),s.elements.end(),[&](const auto &e){return e.name==name;}));return name;}
 }
-}
-
-void EditorApp::commitHudPlacement(const engine::HudElement &element) {
-  auto ui=document_.interface.value_or(engine::defaultInterface());
-  auto it=std::find_if(ui.hud.begin(),ui.hud.end(),[&](const auto &h){return h.id==element.id;});
-  if(it==ui.hud.end()||(it->anchor==element.anchor&&it->offset.x==element.offset.x&&it->offset.y==element.offset.y))return;
-  it->anchor=element.anchor;it->offset=element.offset;engine::validateInterface(ui);
-  history(document_);document_.interface=std::move(ui);dirty_=true;
-}
-
-void EditorApp::hudLayoutEditor() {
-  if (!document_.interface) {
-    if (ImGui::Button("Criar interface do zero")) {
-      history(document_);
-      document_.interface=engine::GameInterface{};
-      document_.interface->hud.clear();
-      engine::UiCanvasScreen first;first.id=engine::newSceneId();first.name="Tela inicial";
-      document_.interface->screens.push_back(std::move(first));interfaceScreen_=3;interfaceCanvasScreen_=0;
-      dirty_=true;
-    }
-    return;
-  }
-  auto ui=*document_.interface;
-  bool changed=false;
+void EditorApp::commitHudPlacement(const engine::HudElement &element){auto ui=document_.interface.value_or(engine::defaultInterface());auto it=std::find_if(ui.hud.begin(),ui.hud.end(),[&](const auto &h){return h.id==element.id;});if(it==ui.hud.end())return;it->anchor=element.anchor;it->offset=element.offset;engine::validateInterface(ui);history(document_);document_.interface=std::move(ui);dirty_=true;}
+void EditorApp::hudLayoutEditor(){
+  if(!document_.interface){if(ImGui::Button("Criar interface do zero")){history(document_);document_.interface=engine::GameInterface{};engine::UiCanvasScreen s;s.id=engine::newSceneId();s.name="Tela 1";document_.interface->screens.push_back(std::move(s));interfaceCanvasScreen_=0;interfaceCanvasElement_=-1;interfaceSelectedElements_.clear();dirty_=true;}return;}
+  auto ui=*document_.interface;bool changed=false;
   ImGui::SeparatorText("Telas e proporção");
-  static constexpr const char *screenNames[]{"HUD","Menu","Inventario","Telas autorais"};
-  fullWidthLabel("Prévia");
-  ImGui::Combo("##PreviaInterface",&interfaceScreen_,screenNames,4);
-  static constexpr const char *ratios[]{"16:9 • 1280 × 720","16:9 • 1920 × 1080","4:3 • 1024 × 768","Retrato • 720 × 1280","4:3 • 800 × 600"};
-  fullWidthLabel("Resolução de referência");
-  ImGui::Combo("##ResolucaoReferencia",&interfaceResolution_,ratios,5);
-  ImGui::TextDisabled("A viewport usa proporção fixa; redimensionar a janela não altera a posição lógica dos elementos.");
-
-  engine::UiCanvasScreen *screen=nullptr;
-  engine::UiCanvasElement *element=nullptr;
-  if(interfaceScreen_==3) {
-    if(ImGui::Button("+ Tela")){engine::UiCanvasScreen s;s.id=engine::newSceneId();s.name="Tela "+std::to_string(ui.screens.size()+1);ui.screens.push_back(std::move(s));interfaceCanvasScreen_=int(ui.screens.size())-1;interfaceCanvasElement_=0;changed=true;}
-    if(ui.screens.empty()) {
-      ImGui::TextWrapped("Nenhuma tela autoral criada.");
-    } else {
-      interfaceCanvasScreen_=std::clamp(interfaceCanvasScreen_,0,int(ui.screens.size())-1);
-      screen=&ui.screens[interfaceCanvasScreen_];
-      fullWidthLabel("Tela autoral");
-      if(ImGui::BeginCombo("##TelaAutoral",screen->name.c_str())) {for(int i=0;i<int(ui.screens.size());++i) if(ImGui::Selectable(ui.screens[i].name.c_str(),i==interfaceCanvasScreen_)){interfaceCanvasScreen_=i;screen=&ui.screens[i];interfaceCanvasElement_=0;} ImGui::EndCombo();}
-      char name[128]{};std::strncpy(name,screen->name.c_str(),sizeof(name)-1);
-      fullWidthLabel("Nome da tela");
-      if(ImGui::InputText("##NomeTela",name,sizeof(name))&&name[0]){screen->name=name;changed=true;}
-      int trigger=int(screen->trigger);const char *triggers[]={"Manual","HUD sempre","Pausa","Inventario"};
-      fullWidthLabel("Ativação");
-      if(ImGui::Combo("##AtivacaoTela",&trigger,triggers,4)){screen->trigger=engine::UiScreenTrigger(trigger==0?3:trigger==1?0:trigger==2?1:2);changed=true;}
-      changed|=uiColor("Fundo",screen->background);
-      ImGui::SeparatorText("Elementos");
-      if(ImGui::Button("+ Texto")){engine::UiCanvasElement e;e.id=engine::newSceneId();e.name="Texto";e.kind=engine::UiElementKind::Text;e.text="Novo texto";e.layout.size={260,42};screen->elements.push_back(e);interfaceCanvasElement_=int(screen->elements.size())-1;changed=true;} ImGui::SameLine();
-      if(ImGui::Button("+ Botão")){engine::UiCanvasElement e;e.id=engine::newSceneId();e.name="Botão";e.text="Novo botão";screen->elements.push_back(e);interfaceCanvasElement_=int(screen->elements.size())-1;changed=true;} ImGui::SameLine();
-      if(ImGui::Button("+ Painel")){engine::UiCanvasElement e;e.id=engine::newSceneId();e.name="Painel";e.kind=engine::UiElementKind::Panel;e.text="";e.layout.size={360,180};screen->elements.push_back(e);interfaceCanvasElement_=int(screen->elements.size())-1;changed=true;}
-      ImGui::SameLine();
-      if(ImGui::Button("+ Slot")){engine::UiCanvasElement e;e.id=engine::newSceneId();e.name="Slot";e.kind=engine::UiElementKind::Slot;e.text="";e.layout.size={72,72};for(const auto &old:screen->elements)if(old.kind==engine::UiElementKind::Slot)e.slotIndex=std::max(e.slotIndex,old.slotIndex+1);screen->elements.push_back(e);interfaceCanvasElement_=int(screen->elements.size())-1;changed=true;}
-      if(!screen->elements.empty()) {
-        interfaceCanvasElement_=std::clamp(interfaceCanvasElement_,0,int(screen->elements.size())-1);
-        fullWidthLabel("Elemento selecionado");
-        if(ImGui::BeginCombo("##ElementoSelecionado",screen->elements[interfaceCanvasElement_].name.c_str())){for(int i=0;i<int(screen->elements.size());++i)if(ImGui::Selectable(screen->elements[i].name.c_str(),interfaceCanvasElement_==i))interfaceCanvasElement_=i;ImGui::EndCombo();}
-        element=&screen->elements[interfaceCanvasElement_];
-        ImGui::BeginDisabled(screen->elements.size()>=128);if(ImGui::Button("Duplicar")){auto copy=*element;copy.id=engine::newSceneId();copy.name+=" copia";copy.layout.offset.x+=24;copy.layout.offset.y+=24;screen->elements.push_back(copy);interfaceCanvasElement_=int(screen->elements.size())-1;changed=true;}ImGui::EndDisabled();ImGui::SameLine();
-        if(ImGui::Button("Excluir")){screen->elements.erase(screen->elements.begin()+interfaceCanvasElement_);interfaceCanvasElement_=std::max(0,interfaceCanvasElement_-1);element=nullptr;changed=true;}
-        if(element) {
-          int kind=int(element->kind);const char *kinds[]={"Painel","Texto","Botão","Slot","Imagem"};
-          if(ImGui::Combo("Tipo",&kind,kinds,5)){element->kind=engine::UiElementKind(kind);changed=true;}
-          changed|=ImGui::Checkbox("Visível",&element->visible);
-          char text[260]{};std::strncpy(text,element->text.c_str(),sizeof(text)-1);if(ImGui::InputText("Texto",text,sizeof(text))){element->text=text;changed=true;}
-          if(element->kind==engine::UiElementKind::Slot)changed|=numeric::SliderInt("Índice do slot",&element->slotIndex,0,255,"%d");
-          const char *actions[]={"Nenhuma","Abrir tela","Fechar tela","Ativar comportamento","Sair do jogo"};int action=int(element->action);
-          if(ImGui::Combo("Ação",&action,actions,5)){element->action=engine::UiAction(action);if(action!=1&&action!=3)element->target.clear();changed=true;}
-          if(action==1&&!ui.screens.empty()){fullWidthLabel("Tela destino");if(ImGui::BeginCombo("##TelaDestino",element->target.empty()?"Selecionar":element->target.c_str())){for(const auto &target:ui.screens)if(target.id!=screen->id&&ImGui::Selectable(target.name.c_str(),target.id==element->target)){element->target=target.id;changed=true;}ImGui::EndCombo();}}
-          if(action==3){fullWidthLabel("Objeto com comportamento");if(ImGui::BeginCombo("##ComportamentoObjeto",element->target.empty()?"Selecionar":element->target.c_str())){for(const auto &object:document_.objects)if(object.behavior&&ImGui::Selectable(object.name.c_str(),object.id==element->target)){element->target=object.id;changed=true;}ImGui::EndCombo();}}
-          changed|=uiColor("Preenchimento",element->fill);changed|=uiColor("Cor do texto",element->color);
-          int anchor=int(element->layout.anchor);if(ImGui::Combo("Âncora",&anchor,uiAnchors,9)){element->layout.anchor=engine::UiAnchor(anchor);changed=true;}
-          float pos[]{element->layout.offset.x,element->layout.offset.y},size[]{element->layout.size.x,element->layout.size.y};
-          if(numeric::drag<2>("Posição",pos,1,-2000,2000,"%.0f",ImGuiSliderFlags_AlwaysClamp)){element->layout.offset={pos[0],pos[1]};changed=true;}
-          if(numeric::drag<2>("Tamanho",size,1,24,2400,"%.0f",ImGuiSliderFlags_AlwaysClamp)){element->layout.size={size[0],size[1]};changed=true;}
-        }
-      }
+  static constexpr const char *ratios[]={"16:9 • 1280 × 720","16:9 • 1920 × 1080","4:3 • 1024 × 768","Retrato • 720 × 1280","4:3 • 800 × 600"};
+  ImGui::SetNextItemWidth(-1);ImGui::Combo("Resolução de referência##UI",&interfaceResolution_,ratios,5);
+  ImGui::TextWrapped("A tela mantém coordenadas lógicas próprias. Redimensionar a janela não desloca os elementos.");
+  if(ImGui::Button("+ Tela")&&ui.screens.size()<32){engine::UiCanvasScreen s;s.id=engine::newSceneId();s.name=uniqueName(engine::UiCanvasScreen{},"Tela");ui.screens.push_back(std::move(s));interfaceCanvasScreen_=int(ui.screens.size())-1;interfaceSelectedElements_.clear();interfaceCanvasElement_=-1;changed=true;}
+  if(ui.screens.empty()){ImGui::TextDisabled("Canvas vazio. Crie uma tela para começar.");}
+  else {
+    interfaceCanvasScreen_=std::clamp(interfaceCanvasScreen_,0,int(ui.screens.size())-1);auto &screen=ui.screens[interfaceCanvasScreen_];
+    ImGui::SetNextItemWidth(-1);if(ImGui::BeginCombo("Tela##UI",screen.name.c_str())){for(int i=0;i<int(ui.screens.size());++i){ImGui::PushID(ui.screens[i].id.c_str());if(ImGui::Selectable(ui.screens[i].name.c_str(),i==interfaceCanvasScreen_)){interfaceCanvasScreen_=i;interfaceSelectedElements_.clear();interfaceCanvasElement_=-1;changed=true;}ImGui::PopID();}ImGui::EndCombo();}
+    char name[128]{};std::strncpy(name,screen.name.c_str(),sizeof(name)-1);ImGui::SetNextItemWidth(-1);if(ImGui::InputText("Nome da tela##UI",name,sizeof(name))&&name[0]){screen.name=name;changed=true;}
+    int trigger=int(screen.trigger);const char *triggers[]={"Sempre","Pausa","Inventário","Manual"};ImGui::SetNextItemWidth(-1);if(ImGui::Combo("Ativação##UI",&trigger,triggers,4)){screen.trigger=engine::UiScreenTrigger(trigger);changed=true;}
+    changed|=uiColor("Fundo##UI",screen.background);
+    ImGui::SeparatorText("Adicionar elementos");
+    auto add=[&](engine::UiElementKind kind,const char *label,const char *text,Vector2 size){if(ImGui::Button(label)&&screen.elements.size()<128){engine::UiCanvasElement e;e.id=engine::newSceneId();e.name=uniqueName(screen,label+2);e.kind=kind;e.text=text;e.layout.size=size;screen.elements.push_back(e);interfaceCanvasElement_=int(screen.elements.size())-1;interfaceSelectedElements_={interfaceCanvasElement_};changed=true;}};
+    add(engine::UiElementKind::Text,"+ Texto","Texto",{260,42});ImGui::SameLine();add(engine::UiElementKind::Button,"+ Botão","Botão",{220,48});ImGui::SameLine();add(engine::UiElementKind::Panel,"+ Painel","",{360,180});ImGui::SameLine();add(engine::UiElementKind::Slot,"+ Slot","",{72,72});
+    ImGui::SeparatorText("Camadas · arraste para reordenar");
+    if(interfaceSelectedElements_.empty()&&interfaceCanvasElement_>=0)interfaceSelectedElements_.push_back(interfaceCanvasElement_);
+    interfaceSelectedElements_.erase(std::remove_if(interfaceSelectedElements_.begin(),interfaceSelectedElements_.end(),[&](int i){return i<0||i>=int(screen.elements.size());}),interfaceSelectedElements_.end());
+    if(ImGui::BeginChild("CamadasUI",{0,145},ImGuiChildFlags_Borders)){
+      for(int n=int(screen.elements.size())-1;n>=0;--n){auto &e=screen.elements[n];ImGui::PushID(e.id.c_str());std::string label=(e.visible?"◉ ":"○ ")+e.name;if(ImGui::Selectable(label.c_str(),std::find(interfaceSelectedElements_.begin(),interfaceSelectedElements_.end(),n)!=interfaceSelectedElements_.end())){const bool ctrl=ImGui::GetIO().KeyCtrl;if(!ctrl)interfaceSelectedElements_.clear();auto it=std::find(interfaceSelectedElements_.begin(),interfaceSelectedElements_.end(),n);if(ctrl&&it!=interfaceSelectedElements_.end())interfaceSelectedElements_.erase(it);else interfaceSelectedElements_.push_back(n);interfaceCanvasElement_=n;}
+        if(ImGui::BeginDragDropSource()){ImGui::SetDragDropPayload("UI_LAYER",&n,sizeof(n));ImGui::TextUnformatted(e.name.c_str());ImGui::EndDragDropSource();}
+        if(ImGui::BeginDragDropTarget()){if(const auto *p=ImGui::AcceptDragDropPayload("UI_LAYER")){const int from=*static_cast<const int*>(p->Data);if(from>=0&&from<int(screen.elements.size())&&from!=n){auto moved=std::move(screen.elements[from]);screen.elements.erase(screen.elements.begin()+from);int to=n;if(from<n)--to;screen.elements.insert(screen.elements.begin()+std::clamp(to,0,int(screen.elements.size())),std::move(moved));for(auto &i:interfaceSelectedElements_){if(i==from)i=to;else if(from<i&&i<=to)--i;else if(to<=i&&i<from)++i;}if(interfaceCanvasElement_==from)interfaceCanvasElement_=to;changed=true;}}ImGui::EndDragDropTarget();}ImGui::PopID();}
+    }ImGui::EndChild();
+    if(!interfaceSelectedElements_.empty()){
+      const int primary=std::clamp(interfaceCanvasElement_,0,int(screen.elements.size())-1);auto &e=screen.elements[primary];ImGui::Text("%d selecionado(s)",int(interfaceSelectedElements_.size()));
+      ImGui::BeginDisabled(interfaceSelectedElements_.size()!=1);char ename[128]{};std::strncpy(ename,e.name.c_str(),sizeof(ename)-1);ImGui::SetNextItemWidth(-1);if(ImGui::InputText("Nome do elemento##UI",ename,sizeof(ename))&&ename[0]){e.name=ename;changed=true;}ImGui::EndDisabled();
+      bool visible=e.visible;if(ImGui::Checkbox("Visível##UI",&visible)){for(int i:interfaceSelectedElements_)screen.elements[i].visible=visible;changed=true;}
+      int kind=int(e.kind);const char *kinds[]={"Painel","Texto","Botão","Slot","Imagem"};ImGui::SetNextItemWidth(-1);if(ImGui::Combo("Tipo##UI",&kind,kinds,5)){for(int i:interfaceSelectedElements_)screen.elements[i].kind=engine::UiElementKind(kind);changed=true;}
+      char text[260]{};std::strncpy(text,e.text.c_str(),sizeof(text)-1);ImGui::SetNextItemWidth(-1);if(ImGui::InputText("Texto##UI",text,sizeof(text))){for(int i:interfaceSelectedElements_)screen.elements[i].text=text;changed=true;}
+      const char *actions[]={"Nenhuma","Abrir tela","Fechar tela","Ativar comportamento","Sair do jogo"};int action=int(e.action);ImGui::SetNextItemWidth(-1);if(ImGui::Combo("Ação##UI",&action,actions,5)){for(int i:interfaceSelectedElements_){screen.elements[i].action=engine::UiAction(action);if(action!=1&&action!=3)screen.elements[i].target.clear();}changed=true;}
+      Color fill=e.fill,color=e.color;if(uiColor("Preenchimento##UI",fill)){for(int i:interfaceSelectedElements_)screen.elements[i].fill=fill;changed=true;}if(uiColor("Cor do texto##UI",color)){for(int i:interfaceSelectedElements_)screen.elements[i].color=color;changed=true;}
+      if(ImGui::Button("Duplicar")&&screen.elements.size()<128){auto copy=e;copy.id=engine::newSceneId();copy.name=uniqueName(screen,e.name+" copia");copy.layout.offset.x+=24;copy.layout.offset.y+=24;screen.elements.push_back(copy);interfaceCanvasElement_=int(screen.elements.size())-1;interfaceSelectedElements_={interfaceCanvasElement_};changed=true;}ImGui::SameLine();if(ImGui::Button("Excluir selecionado")){auto ids=interfaceSelectedElements_;std::sort(ids.rbegin(),ids.rend());for(int i:ids)if(i>=0&&i<int(screen.elements.size()))screen.elements.erase(screen.elements.begin()+i);interfaceSelectedElements_.clear();interfaceCanvasElement_=-1;changed=true;}
+      ImGui::SeparatorText(interfaceSelectedElements_.size()>1?"Transformação do grupo":"Transformação");
+      int anchor=int(e.layout.anchor);if(ImGui::Combo("Âncora##UI",&anchor,anchors,9)){for(int i:interfaceSelectedElements_){auto r=bounds(screen.elements[i].layout);auto l=screen.elements[i].layout;l.anchor=engine::UiAnchor(anchor);screen.elements[i].layout=fromBounds(l,r);}changed=true;}
+      float pos[]{e.layout.offset.x,e.layout.offset.y},sz[]{e.layout.size.x,e.layout.size.y};if(numeric::drag<2>("Posição##UI",pos,1,-2000,2000,"%.0f",ImGuiSliderFlags_AlwaysClamp)){const float dx=pos[0]-e.layout.offset.x,dy=pos[1]-e.layout.offset.y;for(int i:interfaceSelectedElements_){screen.elements[i].layout.offset.x+=dx;screen.elements[i].layout.offset.y+=dy;}changed=true;}
+      if(numeric::drag<2>("Tamanho##UI",sz,1,24,2400,"%.0f",ImGuiSliderFlags_AlwaysClamp)){const float sx=sz[0]/std::max(1.f,e.layout.size.x),sy=sz[1]/std::max(1.f,e.layout.size.y);for(int i:interfaceSelectedElements_){auto r=bounds(screen.elements[i].layout);r.width*=sx;r.height*=sy;screen.elements[i].layout=fromBounds(screen.elements[i].layout,r);}changed=true;}
     }
-  } else {
-    if(interfaceScreen_==0)ImGui::TextWrapped("Prévia do HUD. Edite seus elementos na seção Elementos do HUD.");
-    else ImGui::TextWrapped("Prévia do menu ou inventário padrão do runtime. Para criar uma interface própria, selecione Telas autorais e adicione uma tela.");
   }
   if(changed){engine::validateInterface(ui);if(!interfacePropertiesBefore_)interfacePropertiesBefore_=document_;document_.interface=std::move(ui);dirty_=true;}
-  else if(interfacePropertiesBefore_&&!ImGui::IsAnyItemActive()){history(*interfacePropertiesBefore_);interfacePropertiesBefore_.reset();}
-  ImGui::TextDisabled("Ctrl+Z desfaz alterações | F5 testa a interface no jogo.");
+  else if(interfacePropertiesBefore_&&interfaceGesture_==InterfaceGesture::None&&!ImGui::IsAnyItemActive()){history(*interfacePropertiesBefore_);interfacePropertiesBefore_.reset();}
+  ImGui::TextDisabled("Ctrl+clique seleciona vários · arraste na tela para mover · Shift ao redimensionar proporcionalmente · Ctrl+Z desfaz.");
 }
 
-void EditorApp::interfaceViewport() {
-  static constexpr Vector2 targets[]={{1280,720},{1920,1080},{1024,768},{720,1280},{800,600}};
-  const Vector2 target=targets[std::clamp(interfaceResolution_,0,4)];
-  const float designScale=std::min(target.x/1280.f,target.y/720.f);
-  const Vector2 letterbox{(target.x-1280*designScale)*.5f,(target.y-720*designScale)*.5f};
-  ImGui::TextDisabled("Canvas 2D   •   %d × %d   •   Arraste elementos para posicioná-los",int(target.x),int(target.y));
-  const ImVec2 avail=ImGui::GetContentRegionAvail();
-  const float scale=std::max(.05f,std::min(avail.x/target.x,avail.y/target.y));
-  const ImVec2 size{target.x*scale,target.y*scale};
-  ImGui::SetCursorPosX(ImGui::GetCursorPosX()+std::max(0.f,(avail.x-size.x)*.5f));
-  ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding,{0,0});
-  ImGui::BeginChild("CanvasInterface",size,ImGuiChildFlags_None,ImGuiWindowFlags_NoScrollbar|ImGuiWindowFlags_NoScrollWithMouse);
-  ImGui::PopStyleVar();
-  const ImVec2 origin=ImGui::GetCursorScreenPos();
-  if(hudCanvas_.id&&(hudCanvas_.texture.width!=int(target.x)||hudCanvas_.texture.height!=int(target.y))){UnloadRenderTexture(hudCanvas_);hudCanvas_={};}
-  if(!hudCanvas_.id){hudCanvas_=LoadRenderTexture(int(target.x),int(target.y));if(hudCanvas_.id)SetTextureFilter(hudCanvas_.texture,TEXTURE_FILTER_BILINEAR);}
-  const auto ui=document_.interface.value_or(engine::defaultInterface());
-  if(hudCanvas_.id){
-    BeginTextureMode(hudCanvas_);ClearBackground(document_.background);
-    if(interfaceScreen_==3&&interfaceCanvasScreen_>=0&&interfaceCanvasScreen_<int(ui.screens.size())){
-      if(!interfaceTheme_)interfaceTheme_=std::make_unique<game::UiTheme>();
-      const auto &screen=ui.screens[interfaceCanvasScreen_];
-      game::drawAuthorScreen(screen,ui,*interfaceTheme_,int(target.x),int(target.y));
-    } else if(interfaceScreen_==0){if(!interfaceTheme_)interfaceTheme_=std::make_unique<game::UiTheme>();game::drawSceneInterface(ui,{document_.name,"","",0,16,70},*interfaceTheme_,int(target.x),int(target.y),project_?project_->controls:engine::GameControls{});}
-    else if(interfaceScreen_==1){if(!interfaceMenuPreview_)interfaceMenuPreview_=std::make_unique<game::SceneProgress>();interfaceMenuPreview_->draw(int(target.x),int(target.y),{},ui,.7f,true,game::SceneProgress::Page(std::clamp(interfaceMenuPage_,0,3)),interfaceMenuSelection_);}
-    else {game::Inventory sample(16);game::InventoryView view;if(!interfaceTheme_)interfaceTheme_=std::make_unique<game::UiTheme>();view.draw(sample,*interfaceTheme_,target,{-1,-1},&ui);}
-    EndTextureMode();
-  }
-  ImGui::InvisibleButton("Canvas 2D",size);
-  if(hudCanvas_.id)ImGui::GetWindowDrawList()->AddImage((ImTextureID)(intptr_t)hudCanvas_.texture.id,origin,{origin.x+size.x,origin.y+size.y},{0,1},{1,0});
-  else ImGui::GetWindowDrawList()->AddRectFilled(origin,{origin.x+size.x,origin.y+size.y},IM_COL32(35,42,48,255));
-  ImGui::GetWindowDrawList()->AddRect(origin,{origin.x+size.x,origin.y+size.y},IM_COL32(130,150,160,255));
-  if(!document_.interface||ui.screens.empty())ImGui::GetWindowDrawList()->AddText({origin.x+18,origin.y+18},IM_COL32(230,230,230,255),"Canvas vazio  |  Use Interface > + Tela e adicione elementos.");
-  if(interfaceScreen_==3&&interfaceCanvasScreen_>=0&&interfaceCanvasScreen_<int(ui.screens.size())){
-    const auto &screen=ui.screens[interfaceCanvasScreen_];
-    const auto point=ImGui::GetIO().MousePos;
-    if(interfaceWidgetDrag_&&(ImGui::IsKeyPressed(ImGuiKey_Escape)||ImGui::GetIO().AppFocusLost)){
-      if(interfacePropertiesBefore_)document_=*interfacePropertiesBefore_;
-      interfaceWidgetDrag_.reset();interfaceWidgetBefore_.reset();interfacePropertiesBefore_.reset();interfaceResizing_=false;
-    }
-    if(ImGui::IsItemClicked(ImGuiMouseButton_Left)) {
-      const Vector2 pixel{(point.x-origin.x)/scale,(point.y-origin.y)/scale};
-      for(int i=int(screen.elements.size())-1;i>=0;--i) {
-        const auto bounds=engine::uiWidgetViewportBounds(screen.elements[i].layout,target);
-        if(CheckCollisionPointRec(pixel,bounds)){interfaceCanvasElement_=i;interfaceWidgetDrag_=screen.elements[i].layout;interfaceWidgetBefore_=interfaceWidgetDrag_;if(!interfacePropertiesBefore_)interfacePropertiesBefore_=document_;const Rectangle handle{bounds.x+bounds.width-12,bounds.y+bounds.height-12,18,18};interfaceResizing_=CheckCollisionPointRec(pixel,handle);hudGrab_={(pixel.x-bounds.x)/designScale,(pixel.y-bounds.y)/designScale};break;}
-      }
-    }
-    std::optional<engine::UiWidgetLayout> previewLayout;
-    if(interfaceWidgetDrag_&&interfaceCanvasElement_>=0&&interfaceCanvasElement_<int(screen.elements.size())){
-      auto moved=*interfaceWidgetDrag_;const auto m=ImGui::GetIO().MousePos;
-      const float px=(m.x-origin.x)/scale,py=(m.y-origin.y)/scale;
-      if(interfaceResizing_){const auto old=engine::uiWidgetViewportBounds(moved,target);moved.size={std::clamp((px-old.x)/designScale,24.f,2400.f),std::clamp((py-old.y)/designScale,16.f,1800.f)};}
-      else {moved.anchor=engine::UiAnchor::TopLeft;moved.offset={std::clamp((px-letterbox.x)/designScale-hudGrab_.x,-2000.f,2000.f),std::clamp((py-letterbox.y)/designScale-hudGrab_.y,-2000.f,2000.f)};}
-      previewLayout=moved;
-      if(ImGui::IsMouseDown(ImGuiMouseButton_Left)){
-        auto live=document_.interface.value_or(engine::defaultInterface());
-        if(interfaceCanvasScreen_<int(live.screens.size())&&interfaceCanvasElement_<int(live.screens[interfaceCanvasScreen_].elements.size())){
-          live.screens[interfaceCanvasScreen_].elements[interfaceCanvasElement_].layout=moved;
-          document_.interface=std::move(live);dirty_=true;
-        }
-      }
-      if(ImGui::IsMouseReleased(ImGuiMouseButton_Left)){
-        auto next=document_.interface.value_or(engine::defaultInterface());
-        if(interfaceCanvasScreen_<int(next.screens.size())&&interfaceCanvasElement_<int(next.screens[interfaceCanvasScreen_].elements.size())){
-          next.screens[interfaceCanvasScreen_].elements[interfaceCanvasElement_].layout=moved;engine::validateInterface(next);
-          if(interfaceWidgetBefore_&&!same(*interfaceWidgetBefore_,moved)&&interfacePropertiesBefore_)history(*interfacePropertiesBefore_);
-          document_.interface=std::move(next);dirty_=true;
-        }
-        interfaceWidgetDrag_.reset();interfaceWidgetBefore_.reset();interfacePropertiesBefore_.reset();interfaceResizing_=false;
-      }
-    }
-    if(interfaceCanvasElement_>=0&&interfaceCanvasElement_<int(screen.elements.size())){
-      const auto &layout=previewLayout?*previewLayout:screen.elements[interfaceCanvasElement_].layout;
-      auto r=engine::uiWidgetViewportBounds(layout,target);
-      const ImVec2 a{origin.x+r.x*scale,origin.y+r.y*scale},b{a.x+r.width*scale,a.y+r.height*scale};
-      ImGui::GetWindowDrawList()->AddRect(a,b,IM_COL32(255,190,70,255),0.0f,2.0f,0);
-      ImGui::GetWindowDrawList()->AddRectFilled({b.x-7,b.y-7},{b.x+5,b.y+5},IM_COL32(255,190,70,255));
-    }
+void EditorApp::interfaceViewport(){
+  static constexpr Vector2 targets[]={{1280,720},{1920,1080},{1024,768},{720,1280},{800,600}};const Vector2 target=targets[std::clamp(interfaceResolution_,0,4)];const float dscale=std::min(target.x/1280.f,target.y/720.f);const Vector2 letter{(target.x-1280*dscale)*.5f,(target.y-720*dscale)*.5f};
+  ImGui::TextDisabled("Canvas 2D  ·  %d × %d  ·  Ctrl+clique seleciona vários",int(target.x),int(target.y));const ImVec2 avail=ImGui::GetContentRegionAvail();const float zoom=std::max(.05f,std::min(avail.x/target.x,avail.y/target.y));const ImVec2 size{target.x*zoom,target.y*zoom};ImGui::SetCursorPosX(ImGui::GetCursorPosX()+std::max(0.f,(avail.x-size.x)*.5f));ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding,{0,0});ImGui::BeginChild("CanvasInterface",size,ImGuiChildFlags_None,ImGuiWindowFlags_NoScrollbar|ImGuiWindowFlags_NoScrollWithMouse);ImGui::PopStyleVar();const ImVec2 origin=ImGui::GetCursorScreenPos();
+  if(hudCanvas_.id&&(hudCanvas_.texture.width!=int(target.x)||hudCanvas_.texture.height!=int(target.y))){UnloadRenderTexture(hudCanvas_);hudCanvas_={};}if(!hudCanvas_.id){hudCanvas_=LoadRenderTexture(int(target.x),int(target.y));if(hudCanvas_.id)SetTextureFilter(hudCanvas_.texture,TEXTURE_FILTER_BILINEAR);}auto ui=document_.interface.value_or(engine::defaultInterface());
+  if(hudCanvas_.id){BeginTextureMode(hudCanvas_);ClearBackground({37,43,47,255});if(interfaceCanvasScreen_>=0&&interfaceCanvasScreen_<int(ui.screens.size())){if(!interfaceTheme_)interfaceTheme_=std::make_unique<game::UiTheme>();game::drawAuthorScreen(ui.screens[interfaceCanvasScreen_],ui,*interfaceTheme_,int(target.x),int(target.y));}EndTextureMode();}
+  ImGui::InvisibleButton("Canvas 2D",size);auto *draw=ImGui::GetWindowDrawList();if(hudCanvas_.id)draw->AddImage((ImTextureID)(intptr_t)hudCanvas_.texture.id,origin,{origin.x+size.x,origin.y+size.y},{0,1},{1,0});else draw->AddRectFilled(origin,{origin.x+size.x,origin.y+size.y},IM_COL32(35,42,48,255));draw->AddRect(origin,{origin.x+size.x,origin.y+size.y},IM_COL32(130,150,160,255));
+  if(interfaceCanvasScreen_>=0&&interfaceCanvasScreen_<int(ui.screens.size())){auto &screen=ui.screens[interfaceCanvasScreen_];auto &io=ImGui::GetIO();auto toDesign=[&](ImVec2 p){return Vector2{((p.x-origin.x)/zoom-letter.x)/dscale,((p.y-origin.y)/zoom-letter.y)/dscale};};
+    if(interfaceGesture_!=InterfaceGesture::None&&(ImGui::IsKeyPressed(ImGuiKey_Escape)||io.AppFocusLost)){if(interfacePropertiesBefore_)document_=*interfacePropertiesBefore_;interfaceGesture_=InterfaceGesture::None;interfacePropertiesBefore_.reset();}
+    if(ImGui::IsItemClicked(ImGuiMouseButton_Left)&&!ImGui::IsMouseDragging(ImGuiMouseButton_Left)){const auto p=toDesign(io.MousePos);int hit=-1;for(int i=int(screen.elements.size())-1;i>=0;--i)if(CheckCollisionPointRec(p,bounds(screen.elements[i].layout))){hit=i;break;}if(hit<0){interfaceGesture_=InterfaceGesture::Marquee;interfaceGestureStart_=p;interfaceGestureCurrent_=p;if(!io.KeyCtrl)interfaceSelectedElements_.clear();}else{if(io.KeyCtrl){auto it=std::find(interfaceSelectedElements_.begin(),interfaceSelectedElements_.end(),hit);if(it==interfaceSelectedElements_.end())interfaceSelectedElements_.push_back(hit);else interfaceSelectedElements_.erase(it);}else if(std::find(interfaceSelectedElements_.begin(),interfaceSelectedElements_.end(),hit)==interfaceSelectedElements_.end())interfaceSelectedElements_={hit};interfaceCanvasElement_=hit;}}
+    if(ImGui::IsMouseClicked(ImGuiMouseButton_Left)&&ImGui::IsItemHovered()){const auto p=toDesign(io.MousePos);Rectangle group{};bool first=true;for(int i:interfaceSelectedElements_)if(i>=0&&i<int(screen.elements.size())){auto r=bounds(screen.elements[i].layout);if(first){group=r;first=false;}else{const float x=std::min(group.x,r.x),y=std::min(group.y,r.y),right=std::max(group.x+group.width,r.x+r.width),bottom=std::max(group.y+group.height,r.y+r.height);group={x,y,right-x,bottom-y};}}
+      int handle=-1;if(!first){const float hs=10/zoom/dscale;const Vector2 pts[]={{group.x,group.y},{group.x+group.width*.5f,group.y},{group.x+group.width,group.y},{group.x+group.width,group.y+group.height*.5f},{group.x+group.width,group.y+group.height},{group.x+group.width*.5f,group.y+group.height},{group.x,group.y+group.height},{group.x,group.y+group.height*.5f}};for(int i=0;i<8;++i)if(std::abs(p.x-pts[i].x)<=hs&&std::abs(p.y-pts[i].y)<=hs){handle=i;break;}}
+      if(handle>=0){interfaceGesture_=InterfaceGesture::Resize;interfaceResizeHandle_=handle;interfaceGestureBounds_=group;}else if(!first&&CheckCollisionPointRec(p,group)){interfaceGesture_=InterfaceGesture::Move;interfaceGestureBounds_=group;}else if(interfaceSelectedElements_.empty()){interfaceGesture_=InterfaceGesture::Marquee;interfaceGestureStart_=p;}
+      if(interfaceGesture_!=InterfaceGesture::None&&interfaceGesture_!=InterfaceGesture::Marquee){interfaceGestureStart_=p;interfaceGestureLayouts_.clear();for(int i:interfaceSelectedElements_)interfaceGestureLayouts_.push_back(screen.elements[i].layout);if(!interfacePropertiesBefore_)interfacePropertiesBefore_=document_;}}
+    if(interfaceGesture_!=InterfaceGesture::None&&ImGui::IsMouseDown(ImGuiMouseButton_Left)){const auto p=toDesign(io.MousePos);interfaceGestureCurrent_=p;const float dx=p.x-interfaceGestureStart_.x,dy=p.y-interfaceGestureStart_.y;if(interfaceGesture_==InterfaceGesture::Move){for(std::size_t n=0;n<interfaceSelectedElements_.size();++n){auto l=interfaceGestureLayouts_[n];l.offset.x+=dx;l.offset.y+=dy;screen.elements[interfaceSelectedElements_[n]].layout=l;}}else if(interfaceGesture_==InterfaceGesture::Resize){auto g=interfaceGestureBounds_;float left=g.x,right=g.x+g.width,top=g.y,bottom=g.y+g.height;const int h=interfaceResizeHandle_;if(h==0||h==6||h==7)left+=dx;if(h==2||h==3||h==4)right+=dx;if(h==0||h==1||h==2)top+=dy;if(h==4||h==5||h==6)bottom+=dy;if(io.KeyShift){const float sx=(right-left)/std::max(1.f,g.width),sy=(bottom-top)/std::max(1.f,g.height);const float k=std::abs(sx-1)>std::abs(sy-1)?sx:sy;right=left+g.width*k;bottom=top+g.height*k;}const float sx=std::max(.02f,(right-left)/std::max(1.f,g.width)),sy=std::max(.02f,(bottom-top)/std::max(1.f,g.height));for(std::size_t n=0;n<interfaceSelectedElements_.size();++n){auto l=interfaceGestureLayouts_[n];auto r=bounds(l);r.x=left+(r.x-g.x)*sx;r.y=top+(r.y-g.y)*sy;r.width*=sx;r.height*=sy;screen.elements[interfaceSelectedElements_[n]].layout=fromBounds(l,r);}ImGui::SetTooltip("%.0f × %.0f",g.width*sx,g.height*sy);}document_.interface=ui;dirty_=true;}
+    if(interfaceGesture_!=InterfaceGesture::None&&ImGui::IsMouseReleased(ImGuiMouseButton_Left)){if(interfaceGesture_==InterfaceGesture::Marquee){const float x=std::min(interfaceGestureStart_.x,interfaceGestureCurrent_.x),y=std::min(interfaceGestureStart_.y,interfaceGestureCurrent_.y);Rectangle m{x,y,std::abs(interfaceGestureCurrent_.x-interfaceGestureStart_.x),std::abs(interfaceGestureCurrent_.y-interfaceGestureStart_.y)};for(int i=0;i<int(screen.elements.size());++i){auto r=bounds(screen.elements[i].layout);if(CheckCollisionRecs(m,r)&&std::find(interfaceSelectedElements_.begin(),interfaceSelectedElements_.end(),i)==interfaceSelectedElements_.end())interfaceSelectedElements_.push_back(i);}if(!interfaceSelectedElements_.empty())interfaceCanvasElement_=interfaceSelectedElements_.back();}else if(interfacePropertiesBefore_){bool changed=false;for(std::size_t n=0;n<interfaceSelectedElements_.size()&&n<interfaceGestureLayouts_.size();++n){const auto &a=interfaceGestureLayouts_[n];const auto &b=screen.elements[interfaceSelectedElements_[n]].layout;changed|=a.anchor!=b.anchor||a.offset.x!=b.offset.x||a.offset.y!=b.offset.y||a.size.x!=b.size.x||a.size.y!=b.size.y;}if(changed)history(*interfacePropertiesBefore_);}interfaceGesture_=InterfaceGesture::None;interfaceGestureLayouts_.clear();interfacePropertiesBefore_.reset();}
+    Rectangle group{};bool groupFirst=true;for(int i=0;i<int(screen.elements.size());++i){auto r=bounds(screen.elements[i].layout);if(std::find(interfaceSelectedElements_.begin(),interfaceSelectedElements_.end(),i)!=interfaceSelectedElements_.end()){if(groupFirst){group=r;groupFirst=false;}else{const float x=std::min(group.x,r.x),y=std::min(group.y,r.y),right=std::max(group.x+group.width,r.x+r.width),bottom=std::max(group.y+group.height,r.y+r.height);group={x,y,right-x,bottom-y};}ImVec2 a{origin.x+(letter.x+r.x*dscale)*zoom,origin.y+(letter.y+r.y*dscale)*zoom},b{origin.x+(letter.x+(r.x+r.width)*dscale)*zoom,origin.y+(letter.y+(r.y+r.height)*dscale)*zoom};draw->AddRect(a,b,IM_COL32(255,190,70,255),0.0f,1.5f,ImDrawFlags_None);}}
+    if(!groupFirst){const ImVec2 a{origin.x+(letter.x+group.x*dscale)*zoom,origin.y+(letter.y+group.y*dscale)*zoom},b{origin.x+(letter.x+(group.x+group.width)*dscale)*zoom,origin.y+(letter.y+(group.y+group.height)*dscale)*zoom};draw->AddRect(a,b,IM_COL32(255,220,120,230),0.0f,2.0f,ImDrawFlags_None);const float h=6;for(auto q:{ImVec2{a.x,a.y},ImVec2{(a.x+b.x)/2,a.y},ImVec2{b.x,a.y},ImVec2{b.x,(a.y+b.y)/2},ImVec2{b.x,b.y},ImVec2{(a.x+b.x)/2,b.y},ImVec2{a.x,b.y},ImVec2{a.x,(a.y+b.y)/2}})draw->AddRectFilled({q.x-h,q.y-h},{q.x+h,q.y+h},IM_COL32(255,190,70,255));}
+    if(interfaceGesture_==InterfaceGesture::Marquee){const auto a=ImVec2{origin.x+(letter.x+std::min(interfaceGestureStart_.x,interfaceGestureCurrent_.x)*dscale)*zoom,origin.y+(letter.y+std::min(interfaceGestureStart_.y,interfaceGestureCurrent_.y)*dscale)*zoom};const auto b=ImVec2{origin.x+(letter.x+std::max(interfaceGestureStart_.x,interfaceGestureCurrent_.x)*dscale)*zoom,origin.y+(letter.y+std::max(interfaceGestureStart_.y,interfaceGestureCurrent_.y)*dscale)*zoom};draw->AddRect(a,b,IM_COL32(100,170,240,255));}
   }
   ImGui::EndChild();
 }
 }
-

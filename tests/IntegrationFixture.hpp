@@ -1,6 +1,15 @@
 #pragma once
 #include "CollectibleFixture.hpp"
 #include "engine/SceneResources.hpp"
+inline void makeTestHud(engine::GameInterface &ui) {
+  ui.hud.clear();
+  for (const auto &[id,text] : {std::pair<const char*,const char*>("scene", "{scene} | {camera}"),
+                                {"help", "{key:forward} mover | {key:jump} pular"},
+                                {"status", "{key:inventory} bolsa | {key:interact} usar"}}) {
+    engine::HudElement h; h.id=id; h.text=text; h.offset={24,24};
+    ui.hud.push_back(std::move(h));
+  }
+}
 // Test data entered through the editor's document model. No user project is modified.
 inline TravelFixture integratedScenes(const engine::ProjectDocument &project) {
   namespace fs = std::filesystem;
@@ -14,6 +23,7 @@ inline TravelFixture integratedScenes(const engine::ProjectDocument &project) {
   f.a.source.clear(); f.a.blender.clear();
   f.a.lighting.emplace();
   f.a.interface.emplace();
+  makeTestHud(*f.a.interface);
   f.a.interface->menuTitle = "Exploracao integrada";
   f.a.interface->inventoryTitle = "Bolsa de teste";
   f.a.interface->hud[0].text = "{scene} | {camera}";

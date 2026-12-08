@@ -187,14 +187,18 @@ int main() {
       {"limites de HUD e identificadores impedem dados ambiguos",
        [] {
          GameInterface ui;
-         ui.hud.resize(33, ui.hud[0]);
+         HudElement validHud; validHud.id="hud"; ui.hud.resize(33, validHud);
          require(fails([&] { validateInterface(ui); }),
                  "Aceitou 33 elementos.");
          ui = {};
+         ui.hud.resize(2);
+         ui.hud[0].id="hud-a"; ui.hud[1].id="hud-b";
          ui.hud[1].id = ui.hud[0].id;
          require(fails([&] { validateInterface(ui); }),
                  "Aceitou IDs repetidos.");
          ui = {};
+         ui.hud.emplace_back();
+         ui.hud[0].id="hud";
          ui.hud[0].text = std::string(257, 'a');
          require(fails([&] { validateInterface(ui); }), "Aceitou texto longo.");
        }},
@@ -202,6 +206,8 @@ int main() {
        [] {
          for (int type = 0; type < 5; ++type) {
            GameInterface ui;
+           ui.hud.emplace_back();
+           ui.hud[0].id="hud";
            auto &h = ui.hud[0];
            if (type == 0)
              h.offset.x = NAN;
@@ -226,7 +232,7 @@ int main() {
          j["menu"][0]["action"] = .7;
          require(fails([&] { readInterface(j); }), "Aceitou acao fracionaria.");
          j = interfaceJson({});
-         j["hud"][0]["anchor"] = -256;
+         j["menu_layout"]["panel"]["anchor"] = -256;
          require(fails([&] { readInterface(j); }), "Aceitou ancora invalida.");
        }},
       {"HUD ancora e limita todos os elementos em varias resolucoes",
@@ -346,6 +352,8 @@ int main() {
              game::captureProgress(context, s, travel), context);
          f.a.interface = GameInterface{};
          f.a.interface->menuTitle = "Tema novo";
+         f.a.interface->hud.push_back(HudElement{});
+         f.a.interface->hud[0].id = "progress-hud";
          f.a.interface->hud[0].text = "{volume}%";
          f.a.save(f.beach);
          const auto fresh = game::ProgressContext::create(

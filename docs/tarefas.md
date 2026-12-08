@@ -7,15 +7,15 @@ Este é o registro principal do andamento do projeto. Os números das tarefas s�
 - **Versão de referência:** **0.50.0**, com editor, jogo e runtime publicados.
 - **Última entrega implementada:** F4-T03 (percurso no jogo exportado). Entregas anteriores: F4-T02, F4-T01, F3-T11, F3-T10, F3-T09, F3-T08, F3-T07, F3-T06, F3-T05, F3-T04, F3-T03, F3-T02, F3-T01, F2-T10, F2-T09, F2-T08, F2-T07, F2-T06, F2-T05, F2-T04, F2-T03, F2-T02, F2-T01 e T31 — [Revisão integrada e usabilidade do editor](revisao-integrada-t31.md).
 - **Validação de referência:** 46/46 grupos Release na F4-T03. Na F2-T10, o ensaio integrado passou nas 6/6 etapas entre processos e o jogo extraído do ZIP executou 240 quadros.
-- **Situação atual:** Todas as entregas das Fases 1, 2 e 3 estão aprovadas pelo usuário em 23/11/2026. F4-T01, F4-T02 e F4-T03 também aprovadas. F5-T01 foi reaberta em 07/12/2026 para corrigir o escopo para autoria completa de telas e ações, independente do jogo de demonstração.
-- **Fase atual:** Fase 5 — ferramentas visuais do editor. A tarefa atual é F5-T01; o usuário corrigiu a localização da pasta do projeto para `D:\DEV\GAME`.
+- **Situação atual:** Fases 1–4 são histórico do ramo derivado do protótipo. Em 07/12/2026, o usuário determinou reformular a Engine do zero, sem manter nem usar o jogo-base. F5 foi suspensa; a Fase 6 define uma implementação limpa e independente.
+- **Fase atual:** Fase 6 — Reinício da Engine. **F6-T04 — Projeto, assets e importação: Aguardando validação.** T01–T03 aprovadas. Ver [plano da Fase 6](fase-6-reinicio.md) e ADRs vinculados.
 - **Revisão geral antes da Etapa E:** [diagnóstico da base 0.45.0](revisao-geral-pre-etapa-e.md) preservado como histórico; [consolidação 0.46.0](consolidacao-pre-etapa-e.md) registra as correções, melhorias, evidências e limites.
-- **Última alteração deste plano:** 23/11/2026 — aceite geral registrado. Os relatos históricos descrevem o estado de cada entrega na época.
+- **Última alteração deste plano:** 07/12/2026 — registro da F6-T04 e progresso da reformulação independente. Os relatos históricos descrevem o estado de cada entrega na época.
 - **Revisão antes da Etapa B:** [Revisão da Etapa A](revisao-etapa-a.md) concluída em 17/11/2026: 280 verificações existentes passaram; cinco ensaios adicionais reproduziram lacunas de persistência/troca entre projetos/janelas. As cinco correções foram implementadas posteriormente na consolidação 0.26.0, com 24 regressões adicionais; histórico e numeração preservados.
 
 ## O que significa concluir a primeira versão da engine
 
-A meta é uma engine funcional para criar, editar, testar, salvar e distribuir jogos de diferentes gêneros. O estado atual é um protótipo 3D para exploração no Windows, e não oferece ainda ferramentas completas para todos os gêneros. A primeira versão estará pronta quando um projeto de demonstração puder ser construído pelo editor, usar as funcionalidades previstas abaixo e gerar uma pasta jogável independente, validada em uma instalação limpa. Por orientação posterior do usuário, a T27 valida a base atual; outra fase será executada antes de consolidar 1.0. Os ensaios locais não encerram o projeto.
+O objetivo agora é uma engine dinâmica para criar jogos de diferentes gêneros, com mundo procedural/editável, terreno em runtime, voxel, personagem/animação, materiais/shaders/iluminação, autoria 3D/2D/código, lógica visual, Geometry Nodes e partículas. O plano Fase 6 substitui a meta derivada do jogo de exploração. A implementação deve iniciar num alvo independente e abrir projetos vazios.
 
 O escopo inclui ambiente, objetos, personagens animados, física, áudio, interações, interface, persistência e distribuição. Não exige paridade com Unreal, Unity ou Godot. Multiplayer, consoles, renderização avançada como ray tracing, grandes mundos com carregamento contínuo, terreno volumétrico com cavernas editáveis e sistemas específicos como crafting ficam como extensões posteriores. Não vamos impor objetivos, missões ou contadores de coleta ao jogo.
 
@@ -231,11 +231,13 @@ A suíte Release passou nos 46 grupos, incluindo destino removido durante a simu
 
 A Fase 4 está aprovada. A análise e proposta para a Fase 5 estão em [Revisão do editor antes da Fase 5](revisao-editor-pre-fase-5.md). F5-T01 iniciada em 06/12/2026.
 
-### Fase 5 — Ferramentas visuais do editor
+### Fase 5 — Ferramentas visuais do editor (suspensa)
+
+**Estado:** suspensa por decisão do usuário em 07/12/2026. As entregas abaixo partiram da arquitetura anterior e não são a sequência ativa. Consulte o [reinício na Fase 6](fase-6-reinicio.md); não continue F5-T01/T02 até nova orientação.
 
 | Tarefa | Estado | Entrega e critério de aceite |
 |---|---|---|
-| **F5-T01 — Editor visual de interface do jogo** | **Aguardando validação** | Criar interfaces 100% do zero: telas e elementos independentes do jogo de demonstração, tipos como painel/texto/botão/slot, edição visual/propriedades, definição de comportamento por elemento, persistência, prévia e execução no jogo. Não usar as telas fixas da demonstração como modelo obrigatório. |
+| **F5-T01 — Editor visual de interface do jogo** | **Suspensa** | Escopo substituído pela arquitetura independente da Fase 6; a interface será reprojetada sem herdar runtime/menu do jogo-base. |
 | **F5-T02 — Iluminação e sombras no viewport** | Planejada | Editar visualmente a direção/posição do sol; gizmos, limites de cobertura, prévia e diagnóstico do custo/sombras. |
 | **F5-T03 — Ferramentas de escultura do terreno** | Planejada | Operações de nivelar, achatar, rampa e ruído, configuração da grade e feedback; undo e colisão coerentes. |
 | **F5-T04 — Camadas de superfície do terreno** | Planejada | Pintar/misturar materiais e texturas por camadas; salvar, reabrir e exportar. |
@@ -244,7 +246,28 @@ A Fase 4 está aprovada. A análise e proposta para a Fase 5 estão em [Revisão
 | **F5-T07 — Materiais e aparência da cena** | Planejada | Prévia e edição de materiais/mapas/canais e biblioteca visual; avaliar renderizador antes de definir nós. |
 | **F5-T08 — Revisão integrada do editor** | Planejada | Repetir fluxos das ferramentas da fase, corrigir inconsistências e registrar validações/limites. |
 
-**Ponto atual:** F5-T01 — editor de interface autoral, criado do zero; aguardando validação visual e funcional do usuário. Não iniciar automaticamente F5-T02 antes da aprovação.
+### Fase 6 — Reinício da Engine
+
+O usuário solicitou uma Engine dinâmica criada sem o jogo-base. A sequência, critérios e arquitetura estão em [Fase 6 — Reinício da Engine](fase-6-reinicio.md).
+
+| Tarefa | Estado | Entrega |
+|---|---|---|
+| **F6-T01 — Contrato e fronteira limpa** | **Concluída** | `engine-next/` compila isoladamente, shell SDL3/ImGui e projeto vazio versionado; CTest + CLI + smoke gráfico aprovados. Backend de renderização segue para avaliação na T03. |
+| **F6-T02 — Fundação e documento de mundo** | **Concluída** | Entidades com IDs persistentes e Transform intrínseco, JSON versionado, validação estrita, gravação atômica e leitura compatível de projeto vazio T01. 2 CTests aprovados; usuário autorizou avançar. |
+| **F6-T03 — Renderização mínima e viewports 3D/2D** | **Concluída** | SDL_GPU + backend SDL_GPU oficial do ImGui; abas Visão 3D e Editor 2D, navegação de câmera/canvas, grid editor-only, diagnóstico do driver; smoke tests automático, Direct3D 12 e Vulkan. Ainda não desenha malhas do mundo. Usuário aprovou ao solicitar a próxima tarefa. [ADR T03](adr-f6-t03-renderizador-viewports.md). |
+| **F6-T04 — Projeto, assets e importação** | **Aguardando validação** | Catálogo JSON por projeto, GUIDs persistentes, caminhos relativos, cópia/importação, busca/tipo/tamanho, reimportação mantendo ID, detecção de arquivos ausentes/alterados e miniaturas por tipo. Sem decodificação/preview real de formatos nesta etapa. [ADR T04](adr-f6-t04-assets-importacao.md). |
+| **F6-T05 — Editor de mundo** | Planejada | Hierarquia, seleção, gizmos, propriedades, undo/redo e persistência. |
+| **F6-T06 — Materiais, shaders e iluminação** | Planejada | Editor de materiais/shaders, luzes, sombras e diagnóstico. |
+| **F6-T07 — Geração procedural** | Planejada | Graph determinístico, seeds, execução incremental e cache. |
+| **F6-T08 — Terreno editável em runtime** | Planejada | Cavar, elevar e aplainar com atualização de render/colisão e persistência. |
+| **F6-T09 — Mundo voxel** | Planejada | Chunks, geração, meshing, materiais, colisão, edição e salvamento regional. |
+| **F6-T10 — Personagens e animação** | Planejada | Rig, retarget, timeline/graph e prévia. |
+| **F6-T11 — Editor de código e lógica visual** | Planejada | Scripts, diagnósticos, bindings e graphs executáveis/depuráveis. |
+| **F6-T12 — Geometry Nodes** | Planejada | Graph procedural tipado para malhas e instâncias. |
+| **F6-T13 — Partículas** | Planejada | Autoria, simulação, prévia e runtime. |
+| **F6-T14 — Integração e primeira distribuição** | Planejada | Projeto criado do zero, exportação independente e validação em instalação limpa. |
+
+**Ponto atual:** F6-T04 — Projeto, assets e importação, aguardando validação do usuário. F5 está suspensa; não iniciar as antigas tarefas da Fase 5. Próximas três: F6-T05 — Editor de mundo; F6-T06 — Materiais, shaders e iluminação; F6-T07 — Geração procedural.
 
 **Escopo e base da F5-T01 (07/12/2026).** A primeira implementação editava apenas regiões predefinidas da demonstração e não satisfaz o requisito de criação independente; não foi aceita. O fluxo foi redirecionado para telas autorais sem copiar HUD/menu/inventário do exemplo. O modelo atual permite criar telas e elementos painel/texto/botão/slot, editar layout/cores/visibilidade, navegar entre telas e vincular botões/slots a comportamentos configurados em objetos da cena. Uma tela de pausa aceita mouse/teclado; slots de inventário exibem e movem itens reais. Os dados persistem em cenas v19.
 
@@ -255,6 +278,14 @@ A Fase 4 está aprovada. A análise e proposta para a Fase 5 estão em [Revisão
 **Publicação:** compilação Release completa concluída e `Editor.exe` publicado; o hash do executável publicado coincide com `build/Release/bin/engine_editor.exe`. A suíte não foi executada nesta atualização. F5-T01 aguarda sua avaliação visual/funcional antes de ser aprovada.
 
 **Correções após retorno visual (07/12/2026).** A seleção das abas da viewport não força mais a Visão 3D a cada quadro. Os botões de criação duplicados foram consolidados e a prévia de HUD aparece uma vez, eliminando IDs ImGui conflitantes. A seção limitada de renomear/reordenar o menu legado foi removida do inspetor; os padrões runtime são preservados para compatibilidade. Os textos da aba Interface explicam a diferença entre opções de HUD/telas padrão e o canvas autoral.
+
+**Refinamento após vídeo e captura (07/12/2026).** Substituí as abas ImGui instáveis por botões de seleção exclusivos no topo da viewport, mantendo um único estado de visão. Os combos do painel Interface agora exibem o rótulo acima e usam a largura integral disponível; a explicação da viewport quebra em linhas. Corrigi a contagem de opções de tipo de elemento e revisei os testes de alternância da viewport, canvas responsivo e HUD.
+
+**Refinamento e limpeza (07/12/2026).** O canvas agora lista camadas com nomes únicos, arrastar para reordenar e selecionar com Ctrl+clique ou por marquee. Mover, redimensionar e editar posição/tamanho aplica-se a todos os selecionados; oito alças ficam visíveis e Shift mantém proporções, com dimensão exibida durante o resize. Trocar âncora recalcula o offset para preservar o retângulo visível. A prévia de telas fixas foi retirada do editor de interface e as cenas novas não criam HUD; o estilo global começa neutro, sem mira, avisos ou indicadores ligados. O início do editor deixou de oferecer as demonstrações antigas. O alvo que gerava o `Jogar.exe` do protótipo foi removido do build e da publicação; os jogos criados usam o runtime exportado `Jogar.exe` dentro de cada projeto.
+
+**Validação desta correção:** Build Release e publicação de `Editor.exe`/runtime concluídas. Os alvos `editor_ui` e `game_interface` passaram (2/2). No grupo abrangente `editor_workflow`, os casos novos de F5-T01 passaram, incluindo alternância para Editor 2D e autoria/salvamento do canvas; o grupo global reportou falhas antigas em arrasto de modelos e menus (202/215 verificações), então não o registro como suíte aprovada. F5-T01 aguarda avaliação visual e funcional do usuário.
+
+**Atalho de teste (07/12/2026).** F5 alterna iniciar/encerrar a simulação num único ponto do ciclo do editor, evitando que o mesmo pressionamento pare e reinicie o teste. Esc abre e fecha o menu do jogo ou fecha o inventário sem encerrar a simulação. O botão da barra mostra **Testar (F5)** / **Parar (F5)**. O fluxo focado passou incluindo F5 mantido pressionado (1/1); `editor_ui` e `game_interface` também passaram (2/2).
 
 **Próximas três tarefas:** **F5-T02 — Iluminação e sombras no viewport; F5-T03 — Ferramentas de escultura do terreno; F5-T04 — Camadas de superfície do terreno.** Aguardar a avaliação desta entrega antes de iniciar a próxima tarefa.
 

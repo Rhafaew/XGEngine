@@ -1,4 +1,5 @@
 /build/
+/build-next/
 /.tools/
 /.cache/
 /.vs/

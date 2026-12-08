@@ -1,18 +1,10 @@
-# Primeira Engine — Editor e laboratório 3D
+# First Engine — reinício da arquitetura
 
-Engine pequena em **C++17, raylib e Jolt**, com editor de cenas e runtime Windows. O objetivo é atender a jogos de diferentes gêneros; a implementação atual se concentra em cenas 3D de exploração. A versão de referência atual é **0.50.0**. Desde a 0.49.0, o projeto inclui [verificação, atualização e recuperação de projetos](docs/atualizacao-e-recuperacao.md): diagnósticos em segundo plano, cópia atualizada com identidade preservada, leitura de JSON sem descarte silencioso e gravação protegida. Inclui [desempenho e inspeção](docs/desempenho.md), [compilação/distribuição](docs/distribuicao.md) e a base T01–T25.
+**O produto está sendo reformulado.** A versão 0.50.0 cresceu a partir de um protótipo de jogo e não corresponde à Engine de criação geral solicitada. A tela inicial, o menu de teste, os componentes do runtime e os projetos de demonstração dessa versão são legado; não são a experiência nem a arquitetura-alvo.
 
-Abra [Editor.exe](Editor.exe) e escolha **Demonstração integrada** para experimentar o projeto atual. O [Jogar.exe da raiz](Jogar.exe) conserva a ilha experimental anterior. As cenas editáveis são testadas no editor ou no jogo exportado.
+A nova direção e a sequência de trabalho estão em [Fase 6 — Reinício da Engine](docs/fase-6-reinicio.md), registradas em [tarefas](docs/tarefas.md). O requisito de entrada é um alvo de build independente, sem `src/game`/`sandbox_support`, que abre um projeto vazio. Sistemas de procedural, terreno editável, voxel, personagem/animação, materiais/shaders/luz, autoria 3D/2D/código, lógica visual, Geometry Nodes e partículas serão construídos como módulos da nova Engine.
 
-- [Início rápido](docs/inicio-rapido.md): criar, editar, testar, salvar e distribuir.
-- [Demonstração integrada](assets/engine-demo/README.md): duas áreas, personagem, terreno, água, física, interações, áudio, bolsa e partidas, sem objetivo imposto.
-- [Compilar e distribuir pela interface](docs/distribuicao.md).
-- [Formatos e compatibilidade](docs/compatibilidade.md).
-- [Verificar, atualizar em cópia e recuperar](docs/atualizacao-e-recuperacao.md).
-- [Consolidação pré-E e validação](docs/consolidacao-pre-etapa-e.md), após a [revisão geral](docs/revisao-geral-pre-etapa-e.md).
-- [Tarefas e ponto atual](docs/tarefas.md) — [Fase 3 — Evolução profissional](docs/tarefas.md#fase-3--evolução-profissional), com o estado e os critérios de aceite das 11 tarefas.
-- [Validação integrada e kit portátil](docs/validacao-integrada.md): ciclo completo, progresso entre processos e teste externo.
-- [Desempenho e inspeção](docs/desempenho.md): botão Inspeção/F7, colisões/F3 e [cena de referência](assets/performance-demo/Projeto.engine.json).
+O conteúdo restante deste README e os documentos de versões anteriores são **referência histórica da base suspensa**. Eles não descrevem como a nova Engine deve funcionar e não devem ser usados como template de projeto ou dependência de implementação.
 
 ## Referências das entregas anteriores
 

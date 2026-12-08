@@ -72,13 +72,6 @@ void EditorApp::homePanel() {
             request(Action::OpenProject);
         ImGui::TextWrapped("Selecione o arquivo .engine.json de um projeto existente.");
         ImGui::Spacing();
-        if (ImGui::Button("Abrir demonstracao", {width, 38}))
-            request(Action::Demo);
-        ImGui::TextWrapped("Experimente a clareira criada no Blender.");
-        ImGui::Spacing();
-        if (ImGui::Button("Demonstracao integrada", {width, 38}))
-            request(Action::IntegratedDemo);
-        ImGui::TextWrapped("Personagem, duas areas, terreno, agua, interacoes, audio, bolsa e partidas.");
         ImGui::EndChild();
         ImGui::PopStyleVar();
         if (hasDocument_) {

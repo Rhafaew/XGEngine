@@ -62,14 +62,7 @@ void drawSceneInterface(const engine::GameInterface &ui,
       continue;
     }
     const float font = std::min(r.height, std::max(12.f, h.fontSize * scale));
-    // Older projects stored these two built-in hints as literal text.
-    const auto &defaults = engine::defaultInterface().hud;
-    const std::string *pattern = &h.text;
-    if (h.id == "ajuda" && h.text == "WASD Mover | Shift Correr | Ctrl Agachar | Espaco Pular | C Camera")
-      pattern = &defaults[1].text;
-    else if (h.id == "inventario" && h.text == "Tab Inventario | E Interagir | F8 Partidas")
-      pattern = &defaults[2].text;
-    const auto text = engine::resolveHudText(*pattern, data, controls);
+    const auto text = engine::resolveHudText(h.text, data, controls);
     const auto label = fitInterfaceText(text,
                                         theme, font, r.width);
     theme.text(label.c_str(), {r.x, r.y + (r.height - font) * .5f}, font,
